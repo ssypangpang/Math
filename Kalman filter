@@ -64,17 +64,26 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Run the first paired historical evaluation using my completed multi-product worksheet at [internal file or worksheet reference].
+Use my latest reviewed workbook at [internal workbook path]. It contains my interpretations of actual chat windows. Reuse the answers I have already supplied. Work in this order.
 
-First check that the labels match the sampled source blocks, evidence IDs resolve, and each block is marked reviewed or unreviewed. Flag any incomplete labels and identify exactly what needs my input. Preserve my answers as entered. Freeze the reviewed labels and record the sample fingerprint and parser versions.
+1. Reconcile the workbook with the review packet.
+Map my answers to C01–C07, M01–M05 and P01–P06 using source IDs and conversation content. Preserve C02 and M04’s earlier confirmations unless my newer answer explicitly revises them. If I supplied prose, convert it to structured labels and show me only material ambiguities, conflicts or missing answers that require desk judgment. A blank is unreviewed. An explicitly reviewed window can contain zero, one or several RFQs.
 
-Run the existing baseline A and multi-product challenger B on the same approved source windows. Keep labels outside both inference paths. Score the frozen outputs before making any prompt or rule changes.
+For pasted transcripts, retain the embedded speaker and inquiry time as well as the person and time of posting. Track chat-supported outcomes separately from TRACE-derived information. Review the three flagged cross-room overlaps. Count a confirmed duplicate economic RFQ once, retain both source references, and flag uncertain links.
 
-Return a table by product family showing:
-- Human-labeled RFQs, RFQs detected, missed RFQs and extra predictions.
-- Complete correct records for A and B, each divided by all human-labeled RFQs in that family. Include missed events in the denominator.
-- On shared detected events, counts where A alone was correct, B alone was correct, both were correct or both were wrong.
+2. Establish the comparison before tuning.
+Record which examples were previously scored, discussed during development, selected to represent a product, or independently sampled. Keep related copies of the same RFQ together. Freeze confirmed labels and the versions of baseline A and challenger B (task05-v1). Reuse saved outputs where the source window and method version match; run the frozen methods on newly reviewed windows as needed. Keep reviewer answers outside inference.
 
-Explain the most consequential discrepancies: wrong product or leg, reversed client side, quote attached to another RFQ, quoted level treated as agreed, unsupported fill, or a supported field lost during verification. Where B depends on A’s discovery, identify shared misses explicitly. Report actual model calls, repairs and failed windows. Mark any product absent from the reviewed sample as unmeasured.
+Return counts by product and sample type: windows reviewed, distinct human RFQs, RFQs found, complete correct records, extra proposals, failed windows and unsupported fills. On matched RFQs, report correct fields retained, wrong fields populated and supported fields cleared. Distinguish B skipping a window because A proposed nothing from B failing to return a valid result. Report ordinary-flow and product-selected results separately.
 
-Return a sanitized summary and recommend one next change based on the observed errors.
+3. Build one revised challenger using R005 as a development case.
+Use the original exchange to reconsider the proposed product and distinguish Treasury tenors from MBS coupons using the surrounding instruments, quantities, units and wording. Support a TBA with two Treasury legs when evidenced. Allow an unresolved interpretation when the shorthand fits more than one structure.
+
+Verify quantity, instrument identity, leg assignment, side and outcome independently. Preserve a supported quantity with its source and the narrowest justified scope. Preserve a supported traded-away outcome with its evidence type. Keep a convention-derived settlement distinguishable from an explicit chat term. Use the existing model and deterministic checks for IDs, units and arithmetic. Avoid case-specific rules keyed to R005, “165mm,” or a universal interpretation of “5s/10s.”
+
+Test the change on R005, a genuine MBS butterfly, a Treasury benchmark mention without an executable Treasury leg, and an ambiguous example. Retain the existing roll, outright and coupon-swap regressions. Report any new false classifications or unsupported fields alongside recoveries.
+
+4. Evaluate the revised challenger.
+Freeze the revised version before opening any reserved evaluation cases. Compare A, B and the revision on independently reviewed cases that were kept out of development. If all current examples informed the change, report their results as development/regression results and identify the smallest fresh batch needed for an independent check.
+
+Return a sanitized scorecard, one example where the revision helped, any example where it hurt, and the most frequent remaining cause of an incomplete RFQ.
