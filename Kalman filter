@@ -64,26 +64,42 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Use my latest reviewed workbook at [internal workbook path]. It contains my interpretations of actual chat windows. Reuse the answers I have already supplied. Work in this order.
+Build research-v2.5 from research-v2.4. Use my confirmed Nov 10 three-room RFQ workbook, including my Dec 2 corrections and market conventions, to improve the economic terms in the final RFQ records. Implement the changes, run the evaluation, and report the results.
 
-1. Reconcile the workbook with the review packet.
-Map my answers to C01–C07, M01–M05 and P01–P06 using source IDs and conversation content. Preserve C02 and M04’s earlier confirmations unless my newer answer explicitly revises them. If I supplied prose, convert it to structured labels and show me only material ambiguities, conflicts or missing answers that require desk judgment. A blank is unreviewed. An explicitly reviewed window can contain zero, one or several RFQs.
+Use the same approved Sonnet model for this iteration. Keep model selection configurable through the existing adapter. Work in the research parser and preserve frozen A, B, R v2.4, the reviewed labels, and the existing score definitions.
 
-For pasted transcripts, retain the embedded speaker and inquiry time as well as the person and time of posting. Track chat-supported outcomes separately from TRACE-derived information. Review the three flagged cross-room overlaps. Count a confirmed duplicate economic RFQ once, retain both source references, and flag uncertain links.
+1. Find where the reviewed terms were lost.
 
-2. Establish the comparison before tuning.
-Record which examples were previously scored, discussed during development, selected to represent a product, or independently sampled. Keep related copies of the same RFQ together. Freeze confirmed labels and the versions of baseline A and challenger B (task05-v1). Reuse saved outputs where the source window and method version match; run the frozen methods on newly reviewed windows as needed. Keep reviewer answers outside inference.
+Use the existing 37 canonical windows and 29 distinct labeled RFQs as development data. Start from the saved v2.4 scorecard: 29/29 requests matched, 2/29 core-complete, 1/29 audited-complete, and 7 extra proposals. Reuse the saved responses to establish the baseline.
 
-Return counts by product and sample type: windows reviewed, distinct human RFQs, RFQs found, complete correct records, extra proposals, failed windows and unsupported fills. On matched RFQs, report correct fields retained, wrong fields populated and supported fields cleared. Distinguish B skipping a window because A proposed nothing from B failing to return a valid result. Report ordinary-flow and product-selected results separately.
+For each wrong or missing required field, compare my confirmed interpretation with the source messages available to R, the raw model proposal, and the final verified record. Identify the earliest stage where the answer went wrong. Distinguish missing context, wrong interpretation or evidence selection, verifier rejection, and scoring or representation issues. Count how many distinct RFQs each recurring problem affects. If several missing fields come from one upstream mistake, identify that shared cause.
 
-3. Build one revised challenger using R005 as a development case.
-Use the original exchange to reconsider the proposed product and distinguish Treasury tenors from MBS coupons using the surrounding instruments, quantities, units and wording. Support a TBA with two Treasury legs when evidenced. Allow an unresolved interpretation when the shorthand fits more than one structure.
+2. Turn my review notes into working parser behavior.
 
-Verify quantity, instrument identity, leg assignment, side and outcome independently. Preserve a supported quantity with its source and the narrowest justified scope. Preserve a supported traded-away outcome with its evidence type. Keep a convention-derived settlement distinguishable from an explicit chat term. Use the existing model and deterministic checks for IDs, units and arithmetic. Avoid case-specific rules keyed to R005, “165mm,” or a universal interpretation of “5s/10s.”
+Prioritize recurring changes that recover the most complete RFQs. Start with speaker-relative client/dealer side, later size clarifications and omitted units, Treasury leg identity and tenor, and settlement conventions. Confirm the priorities against the v2.4 outputs. Use the conventions I actually supplied, including their scope and exceptions. Keep explicit chat evidence distinguishable from convention-derived values.
 
-Test the change on R005, a genuine MBS butterfly, a Treasury benchmark mention without an executable Treasury leg, and an ambiguous example. Retain the existing roll, outright and coupon-swap regressions. Report any new false classifications or unsupported fields alongside recoveries.
+For example, trace the reviewed exchange containing “200 can sell.” Show which earlier request and leg the clarification belongs to, whose side “sell” describes, and what supports the quantity and unit. Make the final record reflect that interpretation. Pair it with a case where a later size or side belongs to a different inquiry. The implementation should generalize across wording, amounts, speakers, and message IDs.
 
-4. Evaluate the revised challenger.
-Freeze the revised version before opening any reserved evaluation cases. Compare A, B and the revision on independently reviewed cases that were kept out of development. If all current examples informed the change, report their results as development/regression results and identify the smallest fresh batch needed for an independent check.
+Change the component responsible for each failure. If the raw model misunderstood the exchange, improve the extraction instructions or add a short, representative worked example. If the raw model got it right and the verifier cleared it, repair the verifier. Preserve independently supported fields when another field is ambiguous. Keep genuinely unknown sides, prices, venues, and quantities unknown. Keep the answers to the case being parsed out of its inference input.
 
-Return a sanitized scorecard, one example where the revision helped, any example where it hurt, and the most frequent remaining cause of an incomplete RFQ.
+3. Address extra proposals while preserving discovery.
+
+Inspect all seven v2.4 extras, especially the six from the four ordinary-flow windows with no labeled RFQs. Identify what the parser mistook for a request. Use source context to distinguish a genuine inquiry from commentary, a benchmark reference, or a follow-up to an existing inquiry. Test any change against a terse genuine request and a multi-RFQ conversation. Continue sending the full prepared window to discovery.
+
+4. Verify the result end to end.
+
+Exercise the normal research extraction path through to the final RFQ record. Retain the multi-RFQ checks for C03, C04, and C06 and the R005 recovery of the TBA, both Treasury legs, quantities, and away outcome. Include cases where an unsupported fill must stay unknown and where similar wording has different meanings in context.
+
+Use saved-response replay to isolate verifier changes. If the extraction prompt changes, run fresh approved model inference on the development windows affected by that change. If it changes for every window, run it across all 37 for the final comparison. Record which results came from fresh calls and which came from replay. Use the same labels, denominators, and scorer as v2.4. Flag any suspected scoring defect separately so the before-and-after comparison remains interpretable.
+
+5. Lead the report with what improved for the desk.
+
+Return a compact v2.4 versus v2.5 table showing core-complete and audited-complete RFQs out of all 29, requests matched and missed, extra proposals, wrong populated fields, supported fields cleared, unsupported desk fills, and failed windows. Break out results by product and by direct-client, pasted/manual, and ordinary-flow windows. Mark families with zero labeled examples as unmeasured.
+
+Then show:
+- Which previously incomplete RFQs became complete, which regressed, and the reason.
+- Two or three representative before-and-after records tracing my review note through the model proposal to the final fields.
+- Which desk conventions you implemented, how you tested each, and which remain unresolved.
+- The largest remaining source of error and the next change the evidence supports.
+
+Treat these 29 RFQs as development examples. Keep fresh, nonoverlapping conversations reserved for a later independent evaluation. The existing worksheet is sufficient to begin. If one convention is genuinely ambiguous, identify the exact desk question and continue the other work.
