@@ -64,40 +64,32 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Implement research-v2.6 from v2.5. The objective is to assign prices to the correct RFQ and instrument, recover the two diagnosed request losses, and measure whether those changes improve the final records. Use the existing reviewed workbook and saved outputs. Work in the research parser with the same approved Sonnet model and the same 37 development windows. Preserve the v2.5 artifacts, frozen labels, and primary scorer for a paired comparison.
+Freeze research-v2.6 and run its first independent diagnostic evaluation. This task has two stages. Prepare the review packet now. Score the parser after I return and confirm my labels.
 
-1. Fix reference-price attribution.
+Approved historical source and scope: [internal source, date range, and permitted rooms].
 
-Trace the 11 reported discrepancies across 10 matched RFQs. For each, identify what the source establishes, what Sonnet proposed and cited, what the verifier retained, and the first stage that went wrong. Check whether the decisive message was inside the supplied window. Flag disputed or genuinely unreviewed labels separately.
+Stage 1 — Prepare a prediction-free review packet
 
-Implement the recurring fixes. Bind each price to the relevant request, instrument or benchmark, price role, and message. Preserve the original price notation. Distinguish a Treasury reference from an executable leg price, a quoted market from agreed or reported terms, and a corrected level from the level it supersedes. Use speaker, chronology, and linked messages where relevant. If ownership remains ambiguous, retain the supported facts and mark the price attribution unresolved.
+1. Record the current v2.6 prompt, verifier, model configuration, window preparation, and scorer versions. Use the frozen audit as the primary metric and retain the separately named summary-aware diagnostic.
 
-Include contrasting tests where two RFQs mention the same instrument or number, where a corrected reference supersedes an earlier one, and where a benchmark is mentioned without an executable hedge. Verify the normal extraction path through to the final record.
+2. Select fresh conversations from the approved scope. Check for overlap with all 37 development windows and the earlier reviewed or teaching examples, including copied, forwarded, or manually pasted versions of the same inquiry. Keep related copies together. If the specified source is unavailable or insufficient, tell me the exact source or scope needed and complete whatever packet preparation is possible.
 
-2. Recover P12 and P15 at the stage responsible.
+3. Aim for eight conversations in two groups:
+   - Four ordinary conversations sampled reproducibly from the eligible source without using model output or RFQ keywords. Keep ordinary conversations that contain no RFQ.
+   - Four separately identified challenges: a historical dollar roll, an MBS butterfly, two inquiries sharing an instrument, and a delayed or UTC-midnight follow-up. Record how each was selected. Mark any unavailable category as untested.
 
-P12 — Replay the saved v2.5 proposal first. Sonnet identified the agency swap, but its coupon citation pointed to a speaker header. Implement a general repair that can anchor a short numeric claim to a unique, source-supported instrument expression within the linked request. For shared-coupon shorthand such as “G2/FN 5,” preserve both evidenced coupons and record the corrected source location. Test a nearby decimal price containing 5, an expression with different coupons, and two competing requests. Ambiguous evidence should remain unresolved.
+4. Show the complete readable source context with stable message IDs. Preserve embedded speakers and inquiry times separately from the person and time of posting for manual transcripts. For the boundary challenge, include the adjacent same-room messages on both sides of the normal split in my review view. The parser will still receive its ordinary v2.6 inputs.
 
-P15 — Apply my confirmed desk definition for qualifying pasted transaction summaries. Support a summary-backed RFQ with the summary’s own source ID and the terms it actually reports. Preserve posting time separately. Original inquiry time, venue, preceding dialogue, and any unsupported execution details must remain unknown when absent. Test a qualifying summary against a market-color or trade mention that does not meet the definition. Also test a summary referring to an RFQ already represented in the input so it does not create a duplicate.
+5. Give me a simple narrative review format. For each conversation I should be able to say “no valid RFQ,” identify one or several RFQs, and describe each request, its legs and sides, sizes and units, quotes or reference prices, revisions, and outcome. Let me distinguish direct evidence, desk-convention inferences, and genuine unknowns. Where price ownership matters, ask which request, leg, benchmark, or package the price belongs to and whether it was quoted, referenced, agreed, or reported. Show sources without parser predictions or suggested answers.
 
-The frozen audit’s embedded-clock requirement may penalize a correctly represented P15. Keep the original score visible. If warranted, show a separately named diagnostic for summaries with genuinely unknown inquiry time and explain exactly which records it affects.
+Return the packet and wait for my review. Convert my narratives to structured labels for confirmation and freeze them before scoring.
 
-3. Verify the change in two stages.
+Stage 2 — After my labels are confirmed
 
-First replay the saved fresh v2.5 proposals through the v2.6 verifier. This isolates what the code fixes, especially P12 and the price errors. Next run fresh inference for the revised prompt through the final verifier across the 37 windows. Identify replay and fresh results separately. Use the ordinary inference and repair policy, record calls and failed windows, and report the full run without selecting the best answer per case.
+6. Run frozen v2.6 through its normal end-to-end path on the selected source. Keep raw proposals, final records, and repair/failure diagnostics. Keep labels out of inference. Report the first complete run using the normal retry policy.
 
-Preserve the C03 size/side correction, C04 corrected Treasury reference, R005 three-leg quantities and away outcome, and the behavior on the former seven extras. Check whether any genuine partial RFQ was suppressed as an extra. Keep individual worksheet answers out of inference.
+7. Report ordinary and targeted results separately, with counts and denominators: labeled RFQs, matched, missed, extras, core-complete, frozen audited-complete, and summary-aware complete. Include wrong sides, wrong price ownership or role, unsupported execution claims, and failed windows. Mark unreviewed fields and products with zero observations as unmeasured.
 
-4. Report the desk impact.
+8. For each consequential error, show the first point of failure: evidence outside the supplied window, model discovery, economic interpretation, verifier, or scoring contract. For the boundary case, identify the exact message the reviewer could see and whether it was visible to the parser handling the original request.
 
-Lead with one table: frozen fresh v2.5, v2.5 proposals replayed through the v2.6 verifier, and fresh end-to-end v2.6. Use all 29 labeled RFQs for request matching, core completeness, and frozen audited completeness. Include extras, failed windows, wrong populated fields, supported fields lost, and unsupported execution claims.
-
-Add a price-specific table. Show how many of the original 11 discrepancies were corrected, persisted, or became unresolved, plus any newly introduced errors. Give the denominator of reviewed, scoreable price fields. Verify price value, instrument/request ownership, and role wherever the labels support those checks. Identify unscored fields. Show P12 and P15 from raw proposal to final record, including the source evidence and any remaining scoring limitation. List previously complete records that regressed.
-
-5. Prepare the independent check.
-
-Once v2.6 is frozen, use any already reserved, authorized, nonoverlapping conversations to prepare a small prediction-free review packet. Include ordinary whole conversations and separately identified product challenges, especially historical rolls and butterflies where available. Keep copied or forwarded versions of the same inquiry together. If a suitable reserved sample is unavailable, finish the development comparison and specify the smallest additional sample needed. Supply a simple narrative review format so I can label the chats without building another worksheet.
-
-For the windowing question, report which observed errors are demonstrably caused by evidence beyond the 30-minute or UTC-day boundary, which had the evidence in-window, and which cannot be determined from the available source. Use that evidence to recommend whether a separate overlap experiment is justified.
-
-Finish with the files changed, the measured gains and regressions, and the single highest-priority remaining defect.
+Finish with the single next change best supported by these fresh results. Keep this run as the independent evaluation of v2.6. If we later use its cases to develop v2.7, identify them as development cases for that later version.
