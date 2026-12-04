@@ -64,42 +64,40 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Build research-v2.5 from research-v2.4. Use my confirmed Nov 10 three-room RFQ workbook, including my Dec 2 corrections and market conventions, to improve the economic terms in the final RFQ records. Implement the changes, run the evaluation, and report the results.
+Implement research-v2.6 from v2.5. The objective is to assign prices to the correct RFQ and instrument, recover the two diagnosed request losses, and measure whether those changes improve the final records. Use the existing reviewed workbook and saved outputs. Work in the research parser with the same approved Sonnet model and the same 37 development windows. Preserve the v2.5 artifacts, frozen labels, and primary scorer for a paired comparison.
 
-Use the same approved Sonnet model for this iteration. Keep model selection configurable through the existing adapter. Work in the research parser and preserve frozen A, B, R v2.4, the reviewed labels, and the existing score definitions.
+1. Fix reference-price attribution.
 
-1. Find where the reviewed terms were lost.
+Trace the 11 reported discrepancies across 10 matched RFQs. For each, identify what the source establishes, what Sonnet proposed and cited, what the verifier retained, and the first stage that went wrong. Check whether the decisive message was inside the supplied window. Flag disputed or genuinely unreviewed labels separately.
 
-Use the existing 37 canonical windows and 29 distinct labeled RFQs as development data. Start from the saved v2.4 scorecard: 29/29 requests matched, 2/29 core-complete, 1/29 audited-complete, and 7 extra proposals. Reuse the saved responses to establish the baseline.
+Implement the recurring fixes. Bind each price to the relevant request, instrument or benchmark, price role, and message. Preserve the original price notation. Distinguish a Treasury reference from an executable leg price, a quoted market from agreed or reported terms, and a corrected level from the level it supersedes. Use speaker, chronology, and linked messages where relevant. If ownership remains ambiguous, retain the supported facts and mark the price attribution unresolved.
 
-For each wrong or missing required field, compare my confirmed interpretation with the source messages available to R, the raw model proposal, and the final verified record. Identify the earliest stage where the answer went wrong. Distinguish missing context, wrong interpretation or evidence selection, verifier rejection, and scoring or representation issues. Count how many distinct RFQs each recurring problem affects. If several missing fields come from one upstream mistake, identify that shared cause.
+Include contrasting tests where two RFQs mention the same instrument or number, where a corrected reference supersedes an earlier one, and where a benchmark is mentioned without an executable hedge. Verify the normal extraction path through to the final record.
 
-2. Turn my review notes into working parser behavior.
+2. Recover P12 and P15 at the stage responsible.
 
-Prioritize recurring changes that recover the most complete RFQs. Start with speaker-relative client/dealer side, later size clarifications and omitted units, Treasury leg identity and tenor, and settlement conventions. Confirm the priorities against the v2.4 outputs. Use the conventions I actually supplied, including their scope and exceptions. Keep explicit chat evidence distinguishable from convention-derived values.
+P12 — Replay the saved v2.5 proposal first. Sonnet identified the agency swap, but its coupon citation pointed to a speaker header. Implement a general repair that can anchor a short numeric claim to a unique, source-supported instrument expression within the linked request. For shared-coupon shorthand such as “G2/FN 5,” preserve both evidenced coupons and record the corrected source location. Test a nearby decimal price containing 5, an expression with different coupons, and two competing requests. Ambiguous evidence should remain unresolved.
 
-For example, trace the reviewed exchange containing “200 can sell.” Show which earlier request and leg the clarification belongs to, whose side “sell” describes, and what supports the quantity and unit. Make the final record reflect that interpretation. Pair it with a case where a later size or side belongs to a different inquiry. The implementation should generalize across wording, amounts, speakers, and message IDs.
+P15 — Apply my confirmed desk definition for qualifying pasted transaction summaries. Support a summary-backed RFQ with the summary’s own source ID and the terms it actually reports. Preserve posting time separately. Original inquiry time, venue, preceding dialogue, and any unsupported execution details must remain unknown when absent. Test a qualifying summary against a market-color or trade mention that does not meet the definition. Also test a summary referring to an RFQ already represented in the input so it does not create a duplicate.
 
-Change the component responsible for each failure. If the raw model misunderstood the exchange, improve the extraction instructions or add a short, representative worked example. If the raw model got it right and the verifier cleared it, repair the verifier. Preserve independently supported fields when another field is ambiguous. Keep genuinely unknown sides, prices, venues, and quantities unknown. Keep the answers to the case being parsed out of its inference input.
+The frozen audit’s embedded-clock requirement may penalize a correctly represented P15. Keep the original score visible. If warranted, show a separately named diagnostic for summaries with genuinely unknown inquiry time and explain exactly which records it affects.
 
-3. Address extra proposals while preserving discovery.
+3. Verify the change in two stages.
 
-Inspect all seven v2.4 extras, especially the six from the four ordinary-flow windows with no labeled RFQs. Identify what the parser mistook for a request. Use source context to distinguish a genuine inquiry from commentary, a benchmark reference, or a follow-up to an existing inquiry. Test any change against a terse genuine request and a multi-RFQ conversation. Continue sending the full prepared window to discovery.
+First replay the saved fresh v2.5 proposals through the v2.6 verifier. This isolates what the code fixes, especially P12 and the price errors. Next run fresh inference for the revised prompt through the final verifier across the 37 windows. Identify replay and fresh results separately. Use the ordinary inference and repair policy, record calls and failed windows, and report the full run without selecting the best answer per case.
 
-4. Verify the result end to end.
+Preserve the C03 size/side correction, C04 corrected Treasury reference, R005 three-leg quantities and away outcome, and the behavior on the former seven extras. Check whether any genuine partial RFQ was suppressed as an extra. Keep individual worksheet answers out of inference.
 
-Exercise the normal research extraction path through to the final RFQ record. Retain the multi-RFQ checks for C03, C04, and C06 and the R005 recovery of the TBA, both Treasury legs, quantities, and away outcome. Include cases where an unsupported fill must stay unknown and where similar wording has different meanings in context.
+4. Report the desk impact.
 
-Use saved-response replay to isolate verifier changes. If the extraction prompt changes, run fresh approved model inference on the development windows affected by that change. If it changes for every window, run it across all 37 for the final comparison. Record which results came from fresh calls and which came from replay. Use the same labels, denominators, and scorer as v2.4. Flag any suspected scoring defect separately so the before-and-after comparison remains interpretable.
+Lead with one table: frozen fresh v2.5, v2.5 proposals replayed through the v2.6 verifier, and fresh end-to-end v2.6. Use all 29 labeled RFQs for request matching, core completeness, and frozen audited completeness. Include extras, failed windows, wrong populated fields, supported fields lost, and unsupported execution claims.
 
-5. Lead the report with what improved for the desk.
+Add a price-specific table. Show how many of the original 11 discrepancies were corrected, persisted, or became unresolved, plus any newly introduced errors. Give the denominator of reviewed, scoreable price fields. Verify price value, instrument/request ownership, and role wherever the labels support those checks. Identify unscored fields. Show P12 and P15 from raw proposal to final record, including the source evidence and any remaining scoring limitation. List previously complete records that regressed.
 
-Return a compact v2.4 versus v2.5 table showing core-complete and audited-complete RFQs out of all 29, requests matched and missed, extra proposals, wrong populated fields, supported fields cleared, unsupported desk fills, and failed windows. Break out results by product and by direct-client, pasted/manual, and ordinary-flow windows. Mark families with zero labeled examples as unmeasured.
+5. Prepare the independent check.
 
-Then show:
-- Which previously incomplete RFQs became complete, which regressed, and the reason.
-- Two or three representative before-and-after records tracing my review note through the model proposal to the final fields.
-- Which desk conventions you implemented, how you tested each, and which remain unresolved.
-- The largest remaining source of error and the next change the evidence supports.
+Once v2.6 is frozen, use any already reserved, authorized, nonoverlapping conversations to prepare a small prediction-free review packet. Include ordinary whole conversations and separately identified product challenges, especially historical rolls and butterflies where available. Keep copied or forwarded versions of the same inquiry together. If a suitable reserved sample is unavailable, finish the development comparison and specify the smallest additional sample needed. Supply a simple narrative review format so I can label the chats without building another worksheet.
 
-Treat these 29 RFQs as development examples. Keep fresh, nonoverlapping conversations reserved for a later independent evaluation. The existing worksheet is sufficient to begin. If one convention is genuinely ambiguous, identify the exact desk question and continue the other work.
+For the windowing question, report which observed errors are demonstrably caused by evidence beyond the 30-minute or UTC-day boundary, which had the evidence in-window, and which cannot be determined from the available source. Use that evidence to recommend whether a separate overlap experiment is justified.
+
+Finish with the files changed, the measured gains and regressions, and the single highest-priority remaining defect.
