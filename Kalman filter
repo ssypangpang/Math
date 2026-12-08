@@ -64,28 +64,3 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Continue the independent evaluation of research-v2.6. Since your last response, I added a Markdown file to the preparation folder you identified. It contains my manual review, comments, and notes for the samples selected across several days and chat rooms. Use the existing samples and my completed review.
-
-1. Reconcile my notes with the selected source conversations.
-
-Locate the new Markdown file and the corresponding source packet or selection records. Match each review entry to its exact conversation using the available sample ID, room, message date/timezone, and source-message IDs. Use the actual reviewed sample count. Check the existing exclusion index for overlap with development examples, including pasted or forwarded copies.
-
-If the earlier source-scope placeholder is still present, use the exact approved scope already documented in my follow-up or packet. If an entry cannot be matched uniquely, or necessary scope is genuinely missing, identify the specific ambiguity and continue reconciling the other entries. Do not silently substitute another conversation for one I reviewed.
-
-2. Convert my review into a compact answer key for confirmation.
-
-For each conversation, show its sample ID and my expected RFQ count, including explicit “no RFQ” cases. For each RFQ, summarize the product, legs, client sides, sizes and units, prices and what each price belongs to, revisions, outcome, and supporting message IDs where available. Preserve distinctions I made, especially benchmark versus executable leg, quoted versus agreed or reported price, and original inquiry time versus posting time.
-
-Distinguish an explicitly unknown field from one I simply did not review. If my file includes a suggestion for improving the parser, record it as a possible future change. Keep my review, expected answers, and improvement suggestions outside the model calls.
-
-Show me the compact answer key and flag only interpretations that could change the score. Pause for my confirmation before running inference or revealing predictions. If I have already explicitly confirmed this exact structured answer key, use that confirmation and proceed.
-
-3. After confirmation, freeze the labels and run v2.6.
-
-Use the frozen prompt, verifier, window preparation, model settings, retry policy, and primary scorer. Run the normal extraction path on the selected source conversations. Preserve the first complete run, including failed windows. For any delayed-follow-up case, record which supporting messages were actually visible to the parser handling the original inquiry.
-
-Report ordinary conversations and deliberately selected challenges separately. Lead with counts and denominators for expected RFQs, matched, missed, extra, core-complete, and frozen audited-complete. Show the summary-aware diagnostic separately. For small product groups, give case counts. List any wrong sides, quantities, price ownership, or unsupported fills.
-
-For each consequential mismatch, show my confirmed interpretation, the evidence visible to the parser, Sonnet’s raw proposal, and the final verified record. Identify the earliest stage responsible. If the disagreement comes from the scoring definition or an unreviewed field, make that visible.
-
-Finish with the single change most worth testing in v2.7 and the cases supporting it. Deliver the frozen v2.6 evaluation before implementing that change.
