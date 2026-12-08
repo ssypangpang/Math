@@ -64,32 +64,28 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Freeze research-v2.6 and run its first independent diagnostic evaluation. This task has two stages. Prepare the review packet now. Score the parser after I return and confirm my labels.
+Continue the independent evaluation of research-v2.6. Since your last response, I added a Markdown file to the preparation folder you identified. It contains my manual review, comments, and notes for the samples selected across several days and chat rooms. Use the existing samples and my completed review.
 
-Approved historical source and scope: [internal source, date range, and permitted rooms].
+1. Reconcile my notes with the selected source conversations.
 
-Stage 1 — Prepare a prediction-free review packet
+Locate the new Markdown file and the corresponding source packet or selection records. Match each review entry to its exact conversation using the available sample ID, room, message date/timezone, and source-message IDs. Use the actual reviewed sample count. Check the existing exclusion index for overlap with development examples, including pasted or forwarded copies.
 
-1. Record the current v2.6 prompt, verifier, model configuration, window preparation, and scorer versions. Use the frozen audit as the primary metric and retain the separately named summary-aware diagnostic.
+If the earlier source-scope placeholder is still present, use the exact approved scope already documented in my follow-up or packet. If an entry cannot be matched uniquely, or necessary scope is genuinely missing, identify the specific ambiguity and continue reconciling the other entries. Do not silently substitute another conversation for one I reviewed.
 
-2. Select fresh conversations from the approved scope. Check for overlap with all 37 development windows and the earlier reviewed or teaching examples, including copied, forwarded, or manually pasted versions of the same inquiry. Keep related copies together. If the specified source is unavailable or insufficient, tell me the exact source or scope needed and complete whatever packet preparation is possible.
+2. Convert my review into a compact answer key for confirmation.
 
-3. Aim for eight conversations in two groups:
-   - Four ordinary conversations sampled reproducibly from the eligible source without using model output or RFQ keywords. Keep ordinary conversations that contain no RFQ.
-   - Four separately identified challenges: a historical dollar roll, an MBS butterfly, two inquiries sharing an instrument, and a delayed or UTC-midnight follow-up. Record how each was selected. Mark any unavailable category as untested.
+For each conversation, show its sample ID and my expected RFQ count, including explicit “no RFQ” cases. For each RFQ, summarize the product, legs, client sides, sizes and units, prices and what each price belongs to, revisions, outcome, and supporting message IDs where available. Preserve distinctions I made, especially benchmark versus executable leg, quoted versus agreed or reported price, and original inquiry time versus posting time.
 
-4. Show the complete readable source context with stable message IDs. Preserve embedded speakers and inquiry times separately from the person and time of posting for manual transcripts. For the boundary challenge, include the adjacent same-room messages on both sides of the normal split in my review view. The parser will still receive its ordinary v2.6 inputs.
+Distinguish an explicitly unknown field from one I simply did not review. If my file includes a suggestion for improving the parser, record it as a possible future change. Keep my review, expected answers, and improvement suggestions outside the model calls.
 
-5. Give me a simple narrative review format. For each conversation I should be able to say “no valid RFQ,” identify one or several RFQs, and describe each request, its legs and sides, sizes and units, quotes or reference prices, revisions, and outcome. Let me distinguish direct evidence, desk-convention inferences, and genuine unknowns. Where price ownership matters, ask which request, leg, benchmark, or package the price belongs to and whether it was quoted, referenced, agreed, or reported. Show sources without parser predictions or suggested answers.
+Show me the compact answer key and flag only interpretations that could change the score. Pause for my confirmation before running inference or revealing predictions. If I have already explicitly confirmed this exact structured answer key, use that confirmation and proceed.
 
-Return the packet and wait for my review. Convert my narratives to structured labels for confirmation and freeze them before scoring.
+3. After confirmation, freeze the labels and run v2.6.
 
-Stage 2 — After my labels are confirmed
+Use the frozen prompt, verifier, window preparation, model settings, retry policy, and primary scorer. Run the normal extraction path on the selected source conversations. Preserve the first complete run, including failed windows. For any delayed-follow-up case, record which supporting messages were actually visible to the parser handling the original inquiry.
 
-6. Run frozen v2.6 through its normal end-to-end path on the selected source. Keep raw proposals, final records, and repair/failure diagnostics. Keep labels out of inference. Report the first complete run using the normal retry policy.
+Report ordinary conversations and deliberately selected challenges separately. Lead with counts and denominators for expected RFQs, matched, missed, extra, core-complete, and frozen audited-complete. Show the summary-aware diagnostic separately. For small product groups, give case counts. List any wrong sides, quantities, price ownership, or unsupported fills.
 
-7. Report ordinary and targeted results separately, with counts and denominators: labeled RFQs, matched, missed, extras, core-complete, frozen audited-complete, and summary-aware complete. Include wrong sides, wrong price ownership or role, unsupported execution claims, and failed windows. Mark unreviewed fields and products with zero observations as unmeasured.
+For each consequential mismatch, show my confirmed interpretation, the evidence visible to the parser, Sonnet’s raw proposal, and the final verified record. Identify the earliest stage responsible. If the disagreement comes from the scoring definition or an unreviewed field, make that visible.
 
-8. For each consequential error, show the first point of failure: evidence outside the supplied window, model discovery, economic interpretation, verifier, or scoring contract. For the boundary case, identify the exact message the reviewer could see and whether it was visible to the parser handling the original request.
-
-Finish with the single next change best supported by these fresh results. Keep this run as the independent evaluation of v2.6. If we later use its cases to develop v2.7, identify them as development cases for that later version.
+Finish with the single change most worth testing in v2.7 and the cases supporting it. Deliver the frozen v2.6 evaluation before implementing that change.
