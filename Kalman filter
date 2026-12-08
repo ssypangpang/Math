@@ -63,4 +63,16 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
+I confirm the proposed 18-RFQ answer key, subject to the T04-2 choice below. Please freeze the confirmed labels and run the existing v2.6 evaluation on the reconciled 11 conversations and 12 inputs.
 
+For T03, use coupon_swap as the primary family and retain the mixed-package description. Score all three executable legs, their client-side directions and their units, including the 1,015 TY contracts. Score price ownership where reviewed and leave the unreviewed price roles unscored.
+
+For T04-2, preserve COVERED as the business status. [Choose one: I confirm that TRADED_AWAY is the appropriate frozen-scorer mapping for this case. / My review establishes COVERED only. Execution elsewhere is unconfirmed. If the frozen scorer cannot represent that distinction, flag the limitation.]
+
+Run the frozen parser with its normal settings and retry policy. Use the source chats as inference input. Keep my review Markdown, expected records, and scoring choices outside the extraction call, including any automatically loaded instructions. Preserve the first complete run and its diagnostics.
+
+Lead the report with expected, matched, missed, extra, core-complete, and audited-complete RFQs. Include failed inputs, wrong sides or quantities, incorrect price ownership, and unsupported execution claims. Show ordinary and targeted results with their denominators. Describe this batch as model-assisted and human-reviewed and record whether parser predictions were visible during labeling.
+
+For O08, retain the official frozen-matcher result. Alongside it, show one row per reviewed coupon with the expected and extracted legs, approximate faces, quoted spread, reported spread, and outcome. Identify omissions, duplicates, and any shared-message-ID matching failures. Show the results for the ten RFQs outside O08 as well. Preserve the flagged source sign and distinguish unreviewed fields from explicit unknowns.
+
+For each consequential mismatch, show the source evidence available to v2.6, Sonnet’s raw proposal, the final verified record, and where the discrepancy first appeared. Finish with the single v2.7 change best supported by the run. Deliver the v2.6 results before making that change.
