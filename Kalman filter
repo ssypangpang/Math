@@ -60,37 +60,3 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-Please complete these two tasks in order. Our primary use case is client inquiry and flow analysis. We want to know what the client asked about, in what size, for which settlement, and when. An inquiry remains useful when direction, execution venue, or price is unknown.
-
-TASK 1 — Measure v2.5 versus v2.6 on the same RFQs
-
-Apply the existing flow-completeness scorer to both frozen versions. Report the 29-RFQ development set and the 18-RFQ evaluation batch separately. Use identical inputs, reviewed labels, scoring rules, and metadata-join rules for each paired comparison. Describe the 18-RFQ batch as model-assisted and human-reviewed, with predictions visible during labeling.
-
-1. Use saved final v2.5 outputs wherever available. If they are missing for the 18-RFQ batch, run the frozen v2.5 prompt and v2.5 verifier on the same 12 authorized inputs using the same approved Sonnet configuration. Identify archived outputs and fresh calls. If the frozen configuration cannot be reproduced, mark that comparison unavailable and continue to Task 2.
-
-2. For each dataset, show v2.5, v2.6, and the change in flow-complete RFQs over all expected RFQs. Give both the change in record count and the percentage-point change. Include incomplete, missed, insufficient-review, and extra counts. Show the stored-record score first, then the score after permitted metadata joins. Identify any gain attributable to a join.
-
-3. List which RFQs became flow-complete and which lost that status. For the 18-RFQ batch, show the eight O08 basket rows as a group and the ten RFQs outside O08 as a second group. Report known-side accuracy separately from unsigned flow completeness. Retain the original frozen core and audit scores for comparison.
-
-TASK 2 — Implement and test a focused v2.7 dollar-roll fix
-
-Trace O01, O06-2, and T01 from source chat to raw Sonnet proposal to final record. Identify where each lost a leg or settlement month, then fix the responsible stage. Implement a general rule that works on other chats. Use case IDs and reviewed answers only for evaluation and regression tests.
-
-Expected results:
-
-• O01 — One FN6 Nov/Dec roll. The client buys 250mm Nov and sells 250mm Dec.
-• O06-2 — One FN4.5 Nov/Dec roll, 107mm per leg. Absolute client direction stays unknown. Keep it distinct from O06-1 in the same conversation.
-• T01 — One FN5 front/back roll, 280.79mm per leg. Preserve distinct settlements as of the historical inquiry date. Absolute client direction stays unknown.
-
-Preserve source links, size units, and client inquiry time. Apply the front-month default only where settlement is genuinely omitted. Explicit Nov/Dec or front/back language must survive normalization. Test the rule against an outright, a coupon swap, and a benchmark-only mention to catch spurious second legs. Score direction, price, and execution status separately, and flag any newly invented side or fill.
-
-For verifier-only changes, replay saved proposals first. If the extraction prompt changes, run fresh inference across the same inputs for the end-to-end comparison. Score the resulting version across both full datasets, disclose calls and repairs, and identify any previously complete RFQ that regressed. Preserve the v2.6 artifacts and current production routing.
-
-FINAL REPORT
-
-Lead with two answers:
-
-1. How many additional flow-complete RFQs did v2.6 deliver over v2.5 on each dataset?
-2. How many did the v2.7 roll fix deliver over v2.6, and what regressed?
-
-The current evaluation baseline is 5/18 flow-complete. Reaching 8/18 requires all three rolls to become flow-complete while preserving the existing five. Report the observed result and show a before/after record for each roll. Leave basket decomposition and broader windowing changes for a separate experiment.
