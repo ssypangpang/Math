@@ -60,6 +60,42 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
+Rescore the saved research-v2.6 outputs against the desk’s primary objective: reconstructing client inquiries for flow analysis, including inquiries that traded away or whose execution is unknown.
+
+Use the 18-RFQ evaluation batch first. Apply the same scoring definition to the earlier 29-RFQ development set wherever its labels support the comparison. Report the two datasets separately. Use saved source inputs, predictions, final records, and confirmed labels. This is a scoring and diagnosis task. Make zero new model calls and preserve the original parser, labels, outputs, and frozen scorecards.
+
+1. Define a flow-complete RFQ.
+
+A flow-complete record must link to the correct client inquiry and reconstruct its reviewed economics:
+
+- Recover the correct RFQ structure and executable legs. Count each reviewed basket row as its own RFQ. Distinguish an executable Treasury hedge from a benchmark mentioned only to reference a price.
+- Identify each leg’s instrument kind: TBA, cash Treasury, or Treasury future. For TBA legs, check program and coupon. For Treasury legs, check the reviewed instrument identifier. A correctly identified Treasury can pass when a redundant tenor field is blank. A wrong tenor that identifies a different instrument is an economic error.
+- Attach the correct size and unit to each leg. Distinguish USD face from futures contracts. Preserve approximate sizes as approximate. State the comparison rule for approximate amounts before computing results.
+- Use the stated TBA settlement when present. When omitted, apply the desk’s front-month convention as of the historical inquiry date. Distinguish explicit and convention-derived settlement. Preserve distinct months on a roll.
+- Link the correct client and original inquiry time where reviewed and available. For pasted transcripts, distinguish the embedded client and inquiry time from the person and time of posting. A qualifying summary with genuinely unknown inquiry time can pass if the unknown is preserved. If client or time is recovered through an existing source-ID link, say so.
+
+Client direction is a separate signed-flow measure. An undisclosed side on a two-sided inquiry is valid. Quote prices, cover, execution price, venue, and whether JPM won are secondary attributes. They do not determine primary flow completeness. Count a recovered inquiry as inquiry flow; count it as executed flow only when execution is established.
+
+2. Make the scoring rules inspectable.
+
+For each expected RFQ, show the source case, matched final record, flow result, and every field responsible for failure. Distinguish correct, wrong, missing, explicitly unknown, unreviewed, and not applicable. A blank reviewer field supplies no evidence of either correctness or error. If missing labels prevent a verdict on a required attribute, mark the record “insufficient review” and identify the field. Keep all expected RFQs visible in the denominator.
+
+Report these measures with counts:
+- Flow-complete RFQs / all expected RFQs, with missed, incomplete, and insufficient-review counts alongside.
+- Correct client sides / all reviewed executable legs with known sides, including legs of missed RFQs. Show missing sides, reversed sides, and sides assigned to explicitly unknown legs separately.
+- Missed and extra inquiries, missing or extra executable legs, incorrect instrument identities, wrong or missing sizes/units, settlement errors, and inquiry-time errors.
+
+For the 18-RFQ batch, show all 18, the eight O08 basket rows, and the ten RFQs outside O08. Retain the ordinary/targeted breakdown. For O08, report both the eight-row impact and the fact that it came from one conversation.
+
+3. Explain what the new score changes.
+
+Place the new flow result alongside each record’s existing core-complete and audited-complete results. Use O08, T03, and T04-2 as concrete checks. O08 tests basket decomposition. T03 tests whether both TBA legs and the executable TY futures quantity survived. For T04-2, determine whether its inquiry economics were usable even though its COVERED status was lost. Let the saved outputs determine each verdict.
+
+4. Recommend the first v2.7 implementation task.
+
+For each recurring flow failure, trace the earliest stage at which it appeared: source preparation, Sonnet’s proposal, verifier evidence clipping, normalization, or scoring. Use the raw-to-final comparison to show what was already available to recover. For O08 specifically, distinguish the model’s single 16-leg proposal from the verifier’s subsequent rejection. Retaining that proposal alone would still leave the basket incorrectly structured.
+
+Rank the top fixes by distinct conversations affected, RFQs affected, and the economic fields at stake. Distinguish demonstrated recoveries from hypotheses and avoid counting the same RFQ twice in an estimated gain. Finish with one recommended v2.7 change and a concrete acceptance test. Stop after delivering the scorecard and recommendation.
 
 
 
