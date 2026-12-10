@@ -60,3 +60,38 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
+
+
+
+
+
+
+Implement research v2.8 for basket RFQ extraction. Our primary objective is usable client inquiry flow: the correct number of distinct inquiries, their executable legs, instrument identities, sizes and units, settlements, and reviewed client and inquiry time. Report direction, prices, venue, and execution separately.
+
+1. Diagnose the failure and implement the fix
+
+Trace O08 from the original source rows and shared header through Sonnet’s single 16-leg proposal, verifier evidence clipping, and final rejection. Identify which information remains available at each stage. Implement a general fix at the earliest stage that has enough evidence to identify the inquiries. Keep this revision focused on basket handling within the supplied conversation windows.
+
+Apply our desk convention of at most five executable legs per RFQ. Count each executable hedge instrument once. Exclude reference-only benchmarks and quote revisions from the leg count. An oversized proposal should trigger re-examination of the source. Use independently requested rows and shared instructions to determine the actual boundaries, including when a mistaken merge would still have five or fewer legs. If the evidence cannot support a unique grouping, retain a diagnostic with the source links. Avoid truncation and arbitrary splits.
+
+2. Preserve the economics of each row
+
+For O08, the reviewed expectation is eight separate November G2/FN agency swaps. Each has two same-coupon legs, client Sell G230 and Buy FN30, and the row’s approximate nominal face on each leg. Preserve the amount, its unit, and its approximate qualifier. Link each output to its own source row and the applicable shared header. Keep quoted and reported spreads distinct wherever supported, and preserve unknown execution. A missing quote should not discard an otherwise usable inquiry.
+
+Use case IDs and worksheet answers only for evaluation and regression tests. Read my “pls note” comments for reusable desk conventions. Record the scope of each convention used in this revision, honor explicit source terms, and identify any relevant notes still awaiting implementation.
+
+3. Test splitting and preservation
+
+Include controls for a basket with a different row count or order, two independent swaps whose combined leg count is four, a genuine three-leg fly, and a genuine four- or five-leg TBA/Treasury package. Also test a quote revision referring to an existing row. Check for lost rows, duplicates, incorrect pairings, quantities copied between rows, and unsupported sides or fills. Preserve the three v2.7 roll recoveries.
+
+4. Measure the result fairly
+
+Keep the frozen scorer and publish its result. Also score v2.7 and v2.8 with the same separate row-aware diagnostic for shared-parent baskets. Match each expected row to at most one output using its source location or equivalent stable evidence. Report ambiguous matches, omissions, and duplicates explicitly. Score field correctness after the row match.
+
+Replay saved proposals to isolate verifier-only effects. If the prompt or the input supplied to Sonnet changes, run fresh inference across both existing datasets for the end-to-end comparison. Disclose calls, repairs, and any replay-only results. Keep model settings and metadata-join rules consistent across comparisons.
+
+5. Report the decision
+
+Lead with how many O08 rows became flow-complete out of eight, how many RFQs were flow-complete outside O08 out of ten, and whether any previously complete RFQ regressed. Show stored-record results first for both the 18-RFQ and 29-RFQ datasets, followed by any metadata-join effects. Include an eight-row O08 before/after table with source anchors, plus extras and unsupported claims. Identify any incidental change to T03 or O07.
+
+Label gains on O08 as recovery of a known case. Close with a short plan to test the frozen candidate on fresh, nonoverlapping conversations, including another basket, a genuine multi-hedge package, and ordinary chats selected without looking at predictions. Keep production routing unchanged.
