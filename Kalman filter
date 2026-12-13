@@ -62,7 +62,634 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
+We are starting a new research phase for our Bloomberg (BBG) chat RFQ parsing project.
 
+Please complete Research Prompt 01: Architecture Audit, Baseline Freeze and Experimental Framework.
+
+Read the existing project implementation, research versions, previous evaluation reports, manually reviewed datasets, Markdown review notes and documented market conventions before proceeding.
+
+This is the beginning of a structured research program. Our objective is to determine the architecture and underlying LLM that achieve the highest extraction accuracy and generalization on unseen Bloomberg conversations.
+
+Accuracy is our first priority. Computational cost and latency are secondary considerations during research.
+
+============================================================
+1. BACKGROUND AND RESEARCH MOTIVATION
+============================================================
+
+Our existing research-v2.9 parser has achieved substantial improvements on previously reviewed RFQs.
+
+However, the current Python verifier has gradually accumulated substantial economic interpretation responsibilities, including regex-based instrument recognition, inquiry boundary reconstruction, quantity interpretation, product classification and market conventions.
+
+We have observed multiple cases where the underlying LLM correctly interpreted an inquiry but the downstream verifier incorrectly removed or modified information.
+
+Examples include:
+
+- T03: A coupon swap with a Treasury futures hedge was correctly proposed by the LLM but discarded because the verifier incorrectly separated a subsequent firming message.
+- O07: The LLM correctly extracted "45 ct10", but the verifier rejected the Treasury quantity because of a restrictive regex.
+- P12: An agency swap was correctly interpreted, but short numeric evidence was rejected.
+- O08: Eight independent agency swaps were merged into one 16-leg proposal.
+- In the separate Bedrock experiment, Opus 5.5 correctly supplied butterfly quantities but lost two wing quantities because the verifier rejected longer evidence citations.
+
+At the same time, our experimental LLM-led verifier v3.3 demonstrated that deterministic mechanical operations such as source-ID mapping, quantity conversion and arithmetic validation remain valuable.
+
+We now want to systematically investigate the optimal division of responsibility between LLM interpretation and deterministic processing.
+
+We also have access to a new Amazon Bedrock LLM API with additional model choices. Bedrock is our intended future API platform.
+
+We should evaluate these research questions through controlled experiments.
+
+============================================================
+2. PRIMARY BUSINESS OBJECTIVE
+============================================================
+
+Our primary application is historical client inquiry and flow analysis across Agency MBS conversations, regardless of whether the transaction was executed with our desk.
+
+The most important information is:
+
+- Identification of genuine client inquiries.
+- Correct separation of independent RFQs.
+- Correct economic leg structure.
+- Instrument kind: TBA, cash Treasury or Treasury futures.
+- Agency/program.
+- Coupon.
+- Face amount, quantity and correct units.
+- Futures contract quantity.
+- Settlement month.
+- Client identity.
+- Original inquiry time.
+
+Important conventions include:
+
+- Client direction may legitimately remain unknown.
+- Two-sided inquiries do not establish absolute client direction.
+- Missing TBA settlement generally defaults to the historical front month, subject to applicable desk conventions.
+- Explicit settlement information overrides defaults.
+- Treasury tenor is secondary when the exact Treasury identity is already established.
+- Dollar rolls must preserve two distinct settlement legs.
+- Coupon swaps can include additional Treasury hedge legs.
+- An individual RFQ should have no more than five executable legs under our current desk convention.
+- Reference-only instruments and quote revisions should not be counted as executable legs.
+- Multiple independent RFQs can appear in a single message.
+- An inquiry does not establish that a transaction occurred.
+- Original inquiry time, execution time, quote-refresh time and manual transcript posting time must remain distinct.
+
+Direction, price, quoted levels, execution status, execution venue, cover and quote rank are secondary analytical objectives.
+
+We expect future downstream TRACE matching to potentially enrich execution information.
+
+Preserve these distinctions in the research framework.
+
+============================================================
+3. ESTABLISH A PERMANENT RESEARCH ROADMAP
+============================================================
+
+Create a persistent research roadmap Markdown document in the appropriate research directory.
+
+This document should serve as the reference for subsequent research tasks, including tasks executed in separate Copilot chat sessions.
+
+Record the following planned phases:
+
+Research 01:
+Architecture audit, baseline freeze and experimental framework.
+
+Research 02:
+Bedrock API integration through a model-independent adapter.
+Compare existing API Sonnet 4.5 against Bedrock Sonnet 4.5.
+
+Research 03:
+Standardize model output contracts, evidence citations, units, source references and mechanical validation.
+
+Research 04:
+First exploratory full-day parsing pilot covering all authorized chat rooms for a selected historical day.
+
+Research 05:
+Analyze full-day results and establish fresh, independently reviewed evaluation samples.
+
+Research 06:
+Compare underlying LLMs, including available approved versions of:
+
+- Claude Sonnet 4.5
+- Claude Sonnet 5.5
+- Claude Opus 5.5
+- GPT-6.1 Sol
+
+Research 07:
+Implement a direct LLM extraction candidate without deterministic semantic reinterpretation.
+
+Research 08:
+Develop an improved LLM-led verification architecture using lessons from v3.3.
+
+Research 09:
+Conduct controlled model and extraction architecture comparisons.
+
+Research 10:
+Implement experimental context-aware segmentation, overlapping context and cross-window event linking.
+
+Research 11:
+Compare segmentation methods against the existing inactivity-based windowing method.
+
+Research 12:
+Develop a centralized, version-controlled market convention library derived from confirmed desk knowledge.
+
+Research 13:
+Evaluate dynamic retrieval of relevant conventions and reviewed development examples, including retrieval-augmented generation where appropriate.
+
+Research 14:
+Consolidate the empirically strongest components into a candidate architecture.
+
+Research 15:
+Independent validation across multiple untouched trading days and chat rooms.
+
+Research 16:
+Production readiness, reliability, monitoring, operational controls and integration.
+
+Treat this roadmap as a research plan that can evolve based on evidence.
+
+For every phase, record:
+
+- Research question.
+- Hypothesis.
+- Required inputs.
+- Proposed experiment.
+- Success criteria.
+- Dependencies.
+- Current status.
+- Results or decisions when available.
+
+Do not mark a phase complete merely because an implementation exists. Experimental phases require measured results.
+
+Only execute Research 01 in this task.
+
+============================================================
+4. AUDIT THE EXISTING ARCHITECTURE
+============================================================
+
+Inspect the actual source code and reconstruct the end-to-end processing path for:
+
+A. Existing application/production parser.
+
+B. Frozen research-v2.9 hybrid parser.
+
+C. Experimental v3.3 LLM-led verifier.
+
+D. The separate Bedrock compatibility experiment, if its files are accessible.
+
+For each architecture, document:
+
+- Raw data ingestion.
+- Message preprocessing.
+- Conversation segmentation.
+- Context construction.
+- LLM discovery and extraction.
+- Prompt construction.
+- Model configuration.
+- Response decoding.
+- Source evidence handling.
+- RFQ boundary identification.
+- Instrument interpretation.
+- Quantity and unit normalization.
+- Market convention application.
+- Client direction determination.
+- Price handling.
+- Execution determination.
+- Verification.
+- Repair and retry behavior.
+- Record rejection.
+- Duplicate handling.
+- Metadata joins.
+- Final output generation.
+- Evaluation and scoring.
+
+Provide an architecture diagram and exact source-file/function references for the relevant components.
+
+Clearly distinguish research-only implementations from application routing.
+
+Identify any discrepancies between documented behavior and actual implementation.
+
+============================================================
+5. CREATE A REGEX AND DETERMINISTIC-LOGIC INVENTORY
+============================================================
+
+This is a particularly important part of the task.
+
+Identify existing Python rules, regex patterns and deterministic logic that influence RFQ extraction or final records.
+
+Classify them into the following categories.
+
+CATEGORY A — Mechanical processing
+
+Examples:
+
+- JSON/schema validation.
+- Source-ID and alias mapping.
+- Timestamp normalization.
+- Explicit unit conversions.
+- Arithmetic.
+- Price notation conversion.
+- Exact source evidence checks.
+- Data type validation.
+
+CATEGORY B — Economic interpretation
+
+Examples:
+
+- Identifying an RFQ.
+- Determining product family.
+- Interpreting trader shorthand.
+- Inferring executable legs.
+- Deciding whether a Treasury is a hedge or reference.
+- Determining client direction.
+- Interpreting whether a message is a revision.
+- Inferring transaction completion.
+
+CATEGORY C — Market conventions
+
+Examples:
+
+- Front-month settlement defaults.
+- Roll equal-face assumptions.
+- Agency swap equal-face conventions.
+- Omitted quantity units.
+- Product-specific shorthand.
+- Maximum executable-leg conventions.
+
+CATEGORY D — Filtering and rejection
+
+Examples:
+
+- Removing LLM-proposed fields.
+- Rejecting incomplete records.
+- Clipping evidence boundaries.
+- Rejecting complete conversation windows.
+- Suppressing candidate inquiries.
+
+Allow multiple classifications when necessary.
+
+For each important rule or group of closely related rules, record:
+
+- File and function.
+- Purpose.
+- Classification.
+- Whether it can override an LLM interpretation.
+- Whether it can remove a field or entire RFQ.
+- Known examples of beneficial behavior.
+- Known examples of harmful behavior.
+- Existing regression coverage.
+- Proposed treatment in future architecture experiments.
+
+Specifically identify where deterministic logic acts as a second semantic extraction engine.
+
+Do not remove or rewrite these rules during this phase.
+
+============================================================
+6. AUDIT MARKET CONVENTION COVERAGE
+============================================================
+
+Review my existing Markdown notes, manually verified RFQs, corrections and market convention explanations.
+
+Statements such as "please note", "pls note", "usually", "in general" and similar explanations may express reusable market conventions.
+
+Separate:
+
+- General market conventions.
+- Product-specific conventions.
+- Room-specific conventions.
+- Context-dependent interpretation rules.
+- Case-specific corrections.
+- Unresolved or ambiguous interpretations.
+
+Create a convention coverage inventory.
+
+For each identified convention, document:
+
+- Description.
+- Applicability.
+- Exceptions or conflicting evidence.
+- Source of the convention.
+- Whether implemented in the LLM prompt.
+- Whether implemented in Python.
+- Whether covered by regression tests.
+- Whether partially implemented.
+- Whether still outstanding.
+
+Preserve explicit source evidence over defaults.
+
+Do not automatically generalize every individual correction.
+
+Do not change existing prompts, parser logic or reviewed labels during this audit.
+
+This inventory will become the foundation for the future centralized market convention library.
+
+============================================================
+7. FREEZE AND REPRODUCE THE CURRENT BENCHMARKS
+============================================================
+
+Preserve the existing v2.9 hybrid parser as the principal research benchmark.
+
+Also preserve the experimental v3.3 architecture as an alternative benchmark.
+
+Identify and record the existing:
+
+- Source-code versions.
+- Extraction prompts.
+- Verification prompts.
+- Model identifiers.
+- Model settings.
+- Output schemas.
+- Conversation preparation rules.
+- Frozen source inputs.
+- Reviewed labels.
+- Saved raw LLM proposals.
+- Final verified records.
+- Scoring implementations.
+- Metadata-join rules.
+- Evaluation reports.
+
+Create a reproducible manifest referencing these artifacts, using stable file hashes where practical.
+
+Verify the following previously reported flow-completeness results through offline rescoring of saved outputs where possible.
+
+v2.9:
+
+- Reviewed 18-RFQ batch: 18/18.
+- Development 29-RFQ batch, stored records: 24/29.
+- Development 29-RFQ batch, after existing joins: 26/29.
+
+v3.3:
+
+- Reviewed 18-RFQ batch: 17/18.
+- Development 29-RFQ batch, stored records: 23/29.
+- Development 29-RFQ batch, after existing joins: 24/29.
+
+Report any discrepancy and investigate its cause.
+
+Do not adjust labels, scoring definitions or parser outputs to reproduce expected scores.
+
+Preserve the original frozen scorer and the separate row-aware flow-completeness diagnostic.
+
+Explicitly document which scorer produces each reported result, particularly for O08's shared-parent-message matching limitation.
+
+Keep the two datasets separately identifiable.
+
+All 47 reviewed RFQs must be classified as development/regression data for future architecture research.
+
+They have already been exposed to development and cannot establish independent generalization.
+
+============================================================
+8. DEFINE THE COMMON EVALUATION FRAMEWORK
+============================================================
+
+Document the evaluation framework that future models and architectures will share.
+
+PRIMARY METRICS
+
+1. Flow-complete RFQs / all expected RFQs.
+
+2. Inquiry detection recall.
+
+3. Inquiry detection precision.
+
+4. Missed RFQs.
+
+5. Extra and duplicated RFQs.
+
+6. Correct executable leg structure.
+
+7. Correct instrument identities.
+
+8. Correct face amounts, contract quantities and units.
+
+9. Correct historical settlement.
+
+10. Correct reviewed client identity and inquiry time.
+
+11. Missing and duplicated inquiry volume by product.
+
+Preserve the distinction between flow-complete, incomplete, missed and insufficient-review records.
+
+Report stored-record performance separately from performance after metadata joins.
+
+For volume-based metrics:
+
+- Distinguish USD face amounts from futures contracts.
+- Avoid double-counting economic package volume.
+- Document how rolls, swaps, butterflies and hedged packages are aggregated.
+- Keep unsigned inquiry flow separate from signed flow and established executed flow.
+- Flag aggregation conventions requiring desk confirmation instead of inventing them.
+
+SECONDARY METRICS
+
+- Client direction when known.
+- Unsupported directions.
+- Reversed directions.
+- Quote and price accuracy.
+- Price ownership.
+- Execution outcome.
+- Unsupported execution claims.
+- Covered status.
+- Evidence quality.
+
+OPERATIONAL METRICS
+
+- Model calls.
+- Repair calls.
+- Retry counts.
+- Timeouts.
+- Failed inputs.
+- Token usage where available.
+- Runtime.
+- Cost where available.
+
+Accuracy remains the primary decision criterion.
+
+Report results by:
+
+- Product family.
+- Direct versus manually pasted conversations.
+- Single-RFQ versus multi-RFQ conversations.
+- Ordinary versus targeted samples.
+- Conversation-level and RFQ-level performance.
+
+Ensure a single large basket cannot conceal performance elsewhere.
+
+Retain reviewed unknowns, unreviewed fields and insufficient-review states as distinct concepts.
+
+Do not introduce a single arbitrary weighted score.
+
+============================================================
+9. DEFINE PIPELINE-LEVEL ERROR ATTRIBUTION
+============================================================
+
+Establish a reusable error taxonomy that allows us to identify the stage responsible for each failure.
+
+At a minimum, distinguish:
+
+- Relevant evidence outside the supplied context.
+- LLM discovery miss.
+- Incorrect grouping or segmentation.
+- Incorrect semantic interpretation.
+- Incorrect instrument or leg association.
+- Incorrect market convention application.
+- Incorrect numeric or unit representation.
+- Evidence citation incompatibility.
+- Correct LLM field removed by verification.
+- Incorrect verifier reconstruction.
+- Incorrect normalization.
+- Metadata lookup failure.
+- API or decoding failure.
+- Evaluation or matching limitation.
+- Insufficient or ambiguous reviewed labels.
+
+For future comparisons, we need visibility into:
+
+1. What the original source conversation contained.
+2. What the LLM proposed.
+3. What the verifier retained, changed or discarded.
+4. What the final RFQ record contained.
+5. What the reviewed answer expected.
+
+Audit whether the existing saved artifacts support these comparisons.
+
+Using existing artifacts, provide representative examples of both beneficial and harmful verifier interventions.
+
+Where the responsible stage cannot be established, classify it as unresolved.
+
+============================================================
+10. DESIGN THE FUTURE EXPERIMENT MATRIX
+============================================================
+
+Document the following candidate architecture families.
+
+Architecture A — Current hybrid
+
+Frozen v2.9 LLM extraction plus existing Python verifier.
+
+Architecture B — Direct LLM extraction
+
+LLM owns economic interpretation, RFQ identification, grouping and field association.
+
+Deterministic code handles mechanical validation, arithmetic, source tracking and consistency.
+
+No competing deterministic semantic extraction.
+
+Architecture C — LLM-led verification
+
+Build on the lessons from v3.3.
+
+Use independent or source-grounded LLM reasoning for semantic verification while preserving reliable deterministic mechanical processing.
+
+Architecture D — Selective LLM review
+
+Potential future candidate in which difficult, ambiguous or inconsistent records receive an additional LLM review, while straightforward records follow a simpler path.
+
+Document how these approaches could be compared across available Bedrock models.
+
+Also document the future segmentation alternatives:
+
+S1. Existing 30-minute inactivity and UTC-date windows.
+
+S2. Bounded overlapping context across existing boundaries.
+
+S3. LLM-based contextual event identification and linking across larger bounded room histories.
+
+Consider interleaved RFQs and noncontiguous inquiry messages.
+
+Identify which experiments can reuse saved model responses and which require fresh inference.
+
+Propose a staged comparison that avoids unnecessary combinations while ensuring the direct LLM approach receives a genuine controlled evaluation.
+
+Do not implement these alternative architectures or segmentation methods during Research 01.
+
+============================================================
+11. REQUIRED DELIVERABLES
+============================================================
+
+Create the following persistent research documents, using the existing project directory conventions where appropriate.
+
+1. RESEARCH_ROADMAP.md
+   Overall research plan and progress tracker.
+
+2. CURRENT_ARCHITECTURE.md
+   Actual implementation, component responsibilities and diagrams.
+
+3. DETERMINISTIC_RULE_INVENTORY.md
+   Regex, semantic rules, normalization and rejection logic.
+
+4. MARKET_CONVENTION_COVERAGE.md
+   Existing desk conventions and implementation coverage.
+
+5. BASELINE_MANIFEST.json
+   Reproducible references to frozen research artifacts.
+
+6. EVALUATION_FRAMEWORK.md
+   Metric definitions, denominators, error taxonomy and scoring methodology.
+
+7. EXPERIMENT_MATRIX.md
+   Candidate models, architectures and segmentation experiments.
+
+8. BASELINE_REPRODUCTION_REPORT.md
+   Offline verification of reported v2.9 and v3.3 results.
+
+Avoid duplicating large raw datasets or sensitive chat content in documentation.
+
+Use references to existing authorized artifacts where appropriate.
+
+If equivalent documents already exist, extend or reference them where practical.
+
+============================================================
+12. RESTRICTIONS FOR THIS PHASE
+============================================================
+
+This phase is an architecture audit and research preparation task.
+
+- No new LLM API calls.
+- No new historical conversation sampling.
+- No changes to production routing.
+- No changes to existing parser behavior.
+- No changes to the v2.9 or v3.3 extraction logic.
+- No modifications to frozen prompts, labels or previous results.
+- No implementation of future research phases.
+- No model training or fine-tuning.
+
+Offline inspection, existing tests, saved-output replay, reproducibility checks and isolated research documentation are permitted.
+
+If an artifact is unavailable, document the precise limitation and complete all remaining independent work.
+
+============================================================
+13. FINAL RESPONSE FORMAT
+============================================================
+
+At completion, summarize the findings in the following order.
+
+A. Current architecture
+
+Explain how much responsibility currently belongs to the LLM versus Python, with concrete implementation examples.
+
+B. Deterministic logic inventory
+
+Summarize the most consequential regex and deterministic rules, particularly those capable of overriding correct LLM interpretations.
+
+C. Market convention coverage
+
+Identify implemented, partially implemented and outstanding reusable conventions from my previous reviews.
+
+D. Benchmark reproduction
+
+Provide the reproduced v2.9 and v3.3 results and identify any discrepancies.
+
+E. Research gaps
+
+Identify which original architectural hypotheses remain untested or inadequately tested.
+
+F. Deliverables
+
+Provide the exact locations of the research documents and manifests.
+
+G. Readiness for Research 02
+
+Explain what needs to be done to integrate Bedrock through a common model-independent interface, including any concrete blockers already identified.
+
+Stop after completing Research 01.
 
 
 
