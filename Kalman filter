@@ -59,3 +59,1349 @@ The measurements' certainty-grading and current-state estimate are important con
 When performing the actual calculations for the filter (as discussed below), the state estimate and covariances are coded into matrices because of the multiple dimensions involved in a single set of calculations. This allows for a representation of linear relationships between different state variables (such as position, velocity, and acceleration) in any of the transition models or covariances.
 
 
+
+
+
+RESEARCH 02B — RESEARCH DESIGN CONSOLIDATION,
+METHODOLOGICAL REFINEMENT AND REPORTING RECONCILIATION
+
+We have completed Research 01 and Research 02. I have
+independently reviewed the research documents produced
+by both phases and identified additional recommendations,
+methodological refinements and reporting discrepancies.
+
+Before beginning Research 03, I want you to consolidate
+these findings into our persistent research program,
+investigate the identified discrepancies using existing
+artifacts, and update the future experimental design.
+
+Execute Research 02B only. Do not begin Research 03 or
+implement any subsequent research phase.
+
+========================================================
+0. SUBAGENT AND MODEL USAGE
+========================================================
+
+Accuracy, completeness and research correctness take
+priority over execution speed, token consumption and cost.
+
+Use the primary selected model for all substantive work,
+including:
+
+- Research methodology and experimental design.
+- Statistical analysis and interpretation.
+- Architecture decisions.
+- Economic and Agency MBS domain interpretation.
+- Substantive code analysis.
+- Research documentation and recommendations.
+- Final verification and conclusions.
+
+Avoid delegating substantive work to smaller or less
+capable models such as Haiku.
+
+Subagents may be used for narrowly scoped mechanical
+tasks such as file discovery, text searches, inventory
+collection and independent mechanical verification.
+
+Where supported, use the same primary model or an equally
+capable model for substantive subagent work.
+
+The primary model must independently verify all material
+subagent findings against the original source files and
+artifacts. Do not rely exclusively on subagent summaries.
+
+If subagent model selection cannot be controlled, retain
+substantive work in the primary agent.
+
+Disclose any limitations regarding model routing and
+summarize any subagent usage in the final report.
+
+========================================================
+1. OBJECTIVE AND RESTRICTIONS
+========================================================
+
+Our ultimate objective remains identifying the architecture
+and underlying LLM that maximize extraction accuracy and
+generalization on unseen Bloomberg Agency MBS conversations.
+
+The primary business objective is historical client inquiry
+and flow analysis, including genuine inquiries regardless
+of whether JPM ultimately executed the transaction.
+
+Accuracy is the primary decision criterion.
+
+Cost, latency and operational efficiency are secondary.
+This is delayed historical batch processing. We have no
+real-time processing requirement.
+
+Do not sacrifice extraction accuracy to reduce cost or
+latency without an explicit research decision.
+
+Research 02B restrictions:
+
+- Zero new parser or research inference API calls.
+- No new synthetic model probes.
+- No new historical-data processing experiments.
+- No changes to production applications or routing.
+- No changes to hosted application behavior.
+- No changes to shared production data stores.
+- No changes to frozen prompts, parsers, labels, scorers,
+  saved model responses or previous experimental results.
+- No retrospective modification of the R02 protocol.
+- No implementation of R03 or subsequent architectures.
+
+Offline computation using existing approved research
+artifacts is permitted.
+
+Small, separately versioned offline analysis scripts are
+permitted when necessary to reconcile reporting.
+
+Keep all existing frozen artifacts intact.
+
+Any corrections to previous findings must be published
+as separately versioned addenda or reconciliation reports.
+
+Keep client text and confidential source material within
+their existing approved restricted locations.
+
+========================================================
+2. CONTEXT RECOVERY AND EXECUTION MANAGEMENT
+========================================================
+
+Read the current canonical RESEARCH_ROADMAP.md first.
+
+Recover the existing research context from the canonical
+research area, including the following documents.
+
+Research 01:
+
+- CURRENT_ARCHITECTURE.md
+- DETERMINISTIC_RULE_INVENTORY.md
+- MARKET_CONVENTION_COVERAGE.md
+- EVALUATION_FRAMEWORK.md
+- EXPERIMENT_MATRIX.md
+- BASELINE_REPRODUCTION_REPORT.md
+- BASELINE_MANIFEST.json
+
+Research 02:
+
+- R02_EXPERIMENT_PROTOCOL.md
+- R02_BEDROCK_EQUIVALENCE_REPORT.md
+- R02_BASELINE_STABILITY_REPORT.md
+- R02_DISCREPANCY_ANALYSIS.md
+- R02_API_CAPABILITY_MATRIX.md
+- R02_ADAPTER_DESIGN.md
+- R02_EXPERIMENT_MANIFEST.json
+
+Use the existing analysis artifacts, workbook, experiment
+ledgers and source code as necessary.
+
+Do not load large source files or large JSON artifacts
+wholesale into context unnecessarily.
+
+Use targeted reads, searches, programmatic summaries
+and small sections.
+
+Create a persistent Research 02B progress checklist early
+and update it as major tasks are completed.
+
+Make the work resumable if the agent session is interrupted.
+
+Do not repeat completed analyses unnecessarily.
+
+========================================================
+3. RECONCILE R02 REPORTING DISCREPANCIES
+========================================================
+
+Investigate the following using the frozen R02 artifacts.
+
+3.1 Primary metric interpretation
+
+The R02 equivalence report states that Bedrock is never
+worse on any primary metric.
+
+However, EVALUATION_FRAMEWORK.md and section 9 of the
+R02 protocol classify detection precision (P3) and
+extras/duplicates (P5) as primary metrics.
+
+The reported results indicate:
+
+- LLM Suite precision approximately 99.28%.
+- Bedrock precision approximately 97.87%.
+- LLM Suite extras 1/0/0.
+- Bedrock extras 1/1/1.
+
+Verify these calculations.
+
+Determine whether the original conclusion conflated
+primary extraction metrics with the primary statistical
+equivalence endpoint.
+
+Publish a corrected and appropriately qualified
+interpretation.
+
+Preserve the original frozen statistical verdict.
+
+3.2 Cross-report metric reconciliation
+
+The following differences were calculated from section 3
+of R02_BASELINE_STABILITY_REPORT.md.
+
+Metric                       Calculated    Equivalence report
+Leg structure                  +1.67            +5.33
+Instrument identity            +2.67            +4.33
+Quantity and units             +2.67            +5.33
+Historical settlement          +1.67            +1.67
+Client and original time       +1.00            +2.00
+
+Recompute independently from saved artifacts.
+
+Determine whether these differences arise from:
+
+- Different units of analysis.
+- Component fields versus complete legs.
+- Complete legs versus complete RFQs.
+- Stored versus joined records.
+- Different denominators.
+- Different field projections.
+- Different aggregation methods.
+- Implementation or reporting errors.
+
+For every metric, document:
+
+- Exact definition.
+- Numerator and denominator.
+- Unit of analysis.
+- Source artifact.
+- Calculation method.
+- Per-run values.
+- Aggregation method.
+- Treatment of missing and unknown fields.
+
+Determine whether any discrepancy changes an R02
+decision criterion.
+
+If an error exists, publish corrected calculations
+separately without modifying frozen results.
+
+3.3 Direction-reversal reconciliation
+
+The discrepancy analysis indicates one affected LLM Suite
+direction reversal across P12/P17/P20.
+
+The verifier intervention table reports zero A1 fields
+classified as correct values changed incorrectly.
+
+Determine whether the original A1 direction was already
+wrong, whether attribution differs, or whether there is
+another explanation.
+
+Trace raw proposal, verifier intervention, final value
+and reviewed label for each affected leg.
+
+3.4 Other consistency checks
+
+Reconcile:
+
+- The 58 material cross-provider comparisons from
+  ten windows and the stated number affecting verdicts
+  or directions.
+- Differences between raw economic representation
+  changes and actual semantic differences.
+- Claims that every primary-field loss was an omission,
+  including the treatment of P05 pre-join client identity
+  and unscored inapplicable fields in R005.
+- Archived versus fresh model-call provenance.
+- Verified model identity versus identity resolved
+  indirectly through an inference profile.
+- Any other material inconsistencies found.
+
+Distinguish genuine discrepancies from differences in
+metric definitions.
+
+Do not manufacture inconsistencies where none exist.
+
+========================================================
+4. PERSISTENT RESEARCH GOVERNANCE
+========================================================
+
+Create two persistent canonical research documents:
+
+1. RESEARCH_DESIGN_ADDENDUM.md
+2. RESEARCH_DECISION_LOG.md
+
+The research design addendum should contain the
+methodological refinements from this request.
+
+The decision log should record:
+
+- Decision ID.
+- Date.
+- Research phase.
+- Decision or proposal.
+- Supporting evidence.
+- Rationale.
+- Alternatives considered.
+- Limitations.
+- Applicable future phases.
+- Status.
+- Conditions for reconsideration.
+
+Distinguish clearly between:
+
+- Confirmed project-owner decisions.
+- Experimentally established findings.
+- Research recommendations.
+- Unverified hypotheses.
+- Desk questions requiring confirmation.
+- Implementation work completed.
+- Implementation work planned.
+
+Do not present proposed future experiments as completed
+work or established conclusions.
+
+Update the persistent research roadmap using a new version.
+
+Preserve earlier versions and their identities.
+
+Future Copilot sessions should be instructed to read:
+
+- RESEARCH_ROADMAP.md
+- RESEARCH_DESIGN_ADDENDUM.md
+- RESEARCH_DECISION_LOG.md
+
+before beginning a research phase.
+
+Retain the existing Research 01–16 numbering wherever
+possible. Introduce subphases when appropriate instead
+of unnecessarily renumbering the entire program.
+
+========================================================
+5. ARCHITECTURE AND RESEARCH THESIS
+========================================================
+
+Our original research thesis remains open.
+
+Determine experimentally whether LLM-owned economic
+interpretation with deterministic mechanical processing
+can outperform the current hybrid parser on unseen data.
+
+Do not assume that more Python rules improve accuracy.
+
+Do not assume that removing all Python logic improves
+accuracy either.
+
+Separate deterministic responsibilities into:
+
+A. Mechanical processing
+
+- JSON and schema validation.
+- Source reference and alias resolution.
+- Literal citation validation.
+- Explicit unit conversion.
+- Numeric arithmetic.
+- Tick notation conversion.
+- Timestamp parsing.
+- Structural consistency checks.
+- Duplicate identity checks.
+
+B. Economic interpretation
+
+- RFQ identification and grouping.
+- Product and instrument interpretation.
+- Executable versus reference classification.
+- Hedge association.
+- Client direction.
+- Firming and revisions.
+- Pricing ownership.
+- Execution interpretation.
+
+C. Confirmed market conventions
+
+- Product-specific defaults.
+- Settlement conventions.
+- Equal-face conventions.
+- Leg ordering.
+- Product shorthand.
+- Explicitly approved derivation rules.
+
+D. Filtering and rejection
+
+- Field removal.
+- RFQ rejection.
+- Evidence clipping.
+- Whole-window rejection.
+- Candidate suppression.
+
+Document which responsibilities each future architecture
+owns and which are shared.
+
+Resolve the inconsistent architecture naming between
+CURRENT_ARCHITECTURE.md and EXPERIMENT_MATRIX.md.
+
+Use stable descriptive architecture identifiers going
+forward, with a mapping to previous names:
+
+- HOSTED_APP
+- HYBRID_V29
+- DIRECT_LLM
+- FULL_LLM_REVIEW
+- SELECTIVE_LLM_REVIEW
+- BEDROCK_ADAPTER
+
+Preserve all original references and frozen names.
+
+Include the following additional architecture as an
+experimental candidate:
+
+- INDEPENDENT_DUAL_EXTRACTION
+
+Two independent source-grounded extractions followed by
+a separate adjudication stage that reviews disagreements
+against the original conversation.
+
+The second independent extractor must not see the first
+extractor's draft.
+
+Consider both same-model and cross-model combinations.
+
+Evaluate its potential to reduce anchoring, omissions
+and correlated interpretation errors.
+
+Do not implement this architecture during R02B.
+
+========================================================
+6. BASELINE AND PROVIDER DECISIONS
+========================================================
+
+Adopt the following research references:
+
+A0 — Archived v2.9 replay
+Permanent historical reproducibility reference.
+
+A1 — Fresh LLM Suite v2.9
+Legacy API continuity reference.
+
+A2 — Fresh Bedrock Sonnet 4.5 v2.9
+Principal operational research baseline from R03 onward.
+
+Preserve A0 and A1.
+
+Use Bedrock as the principal research inference provider.
+
+The current authorization covers already dumped historical
+Bloomberg client chats through the approved internal
+Bedrock endpoint in the approved research environment.
+
+Raw data dumping remains a separate process and is
+outside this research task.
+
+Production deployment remains outside scope.
+
+Retain the formal R02 economic equivalence conclusion:
+
+INCONCLUSIVE DUE TO INSUFFICIENT EVIDENCE.
+
+Do not claim statistical superiority or generalization
+based on the 47 development RFQs.
+
+For the initial R03 controls, retain:
+
+- Bedrock Sonnet 4.5.
+- Temperature 0.
+- maxTokens 64000.
+- Extended thinking disabled.
+- Existing S1 segmentation.
+- Existing frozen v2.9 comparator.
+- At least three fresh runs for formal comparisons.
+
+Record requested model profile and resolved model identity.
+
+Distinguish settings that are:
+
+- Verified through an actual request.
+- Observed in deployment configuration.
+- Documented.
+- Inferred from behavior.
+- Unknown.
+
+Do not describe LLM Suite reasoning configuration or
+actual backend identity as verified when they remain
+uncertain.
+
+========================================================
+7. RESEARCH 03 DESIGN REFINEMENTS
+========================================================
+
+Update the planned R03 scope to address the following.
+
+7.1 Standardized economic output contract
+
+Design a model-independent contract with:
+
+- Stable event and leg identifiers.
+- Explicit instrument kinds.
+- Product-specific attributes.
+- Typed quantities.
+- Explicit source amount, unit and scale.
+- Normalized amount.
+- Approximate, range and exact quantity distinctions.
+- Integer futures contracts.
+- Separate executable and reference instruments.
+- Explicit source references.
+- Known, unknown, ambiguous and unavailable states.
+- Explicit-versus-convention-derived provenance.
+
+Never silently apply a universal million-to-dollar
+multiplier based solely on a mislabeled field.
+
+Retain deterministic arithmetic once the source amount,
+scale and unit are established.
+
+7.2 Citation and source-reference contract
+
+Address:
+
+- P05 longer valid quantity citations.
+- M03 event anchor disagreements.
+- C06 and T03 non-literal citations.
+- Valid short numeric evidence.
+- Alternative source aliases.
+- Multiple supporting messages.
+- Multi-line pasted conversations.
+- Missing or invalid message IDs.
+
+Support short model-facing references mapped mechanically
+to canonical source identities.
+
+Consider exact literals and source spans with mechanically
+resolved offsets.
+
+Avoid requiring the model to calculate character offsets
+when a unique literal can be resolved deterministically.
+
+Allow a precise quantity span inside longer valid evidence.
+
+Reject unsupported evidence with actionable diagnostics
+and controlled repair.
+
+Prevent recoverable citation problems from silently
+destroying otherwise valid economic records.
+
+7.3 Instrument-specific schema
+
+Define applicable, required and prohibited attributes
+by instrument kind.
+
+Distinguish TBA mortgage coupons from cash Treasury
+coupons.
+
+A cash Treasury may have a valid Treasury coupon and
+maturity.
+
+Prevent TBA-specific program and coupon attributes from
+remaining on Treasury legs after reclassification.
+
+Use C02/R005 as a required regression example.
+
+7.4 Direction and participant roles
+
+Preserve individual leg direction claims and evidence.
+
+Address P12, P17 and P20 direction reversals.
+
+Do not propagate one phrase-level direction indiscriminately
+across all legs.
+
+Support relative direction relationships and confirmed
+market conventions even where absolute direction remains
+unknown.
+
+Expose participant roles through source metadata wherever
+available.
+
+Distinguish:
+
+- Original client.
+- Dealer.
+- Broker.
+- Manual poster.
+- Embedded original speaker.
+
+Prevent dealer axes from becoming client RFQs.
+
+Do not exclude genuine client inquiries solely because
+a dealer or trader pasted the underlying conversation.
+
+7.5 Temporal semantics
+
+Represent separately where applicable:
+
+- Initial inquiry or prelude.
+- First usable sized inquiry.
+- Firming.
+- Quote refresh.
+- Latest active inquiry.
+- Execution.
+- Manual posting.
+
+Address the historical O07 and P15 regressions.
+
+Do not substitute posting or refresh time for unknown
+original inquiry time.
+
+7.6 Validation and repair
+
+Prefer field-level and record-level failure isolation.
+
+Preserve recoverable proposals with diagnostics.
+
+Keep partial or ambiguous records separately identifiable.
+
+Do not silently drop an entire window because of one
+invalid optional field.
+
+Collect all actionable mechanical validation errors for
+a repair attempt where practical.
+
+Track initial extraction, repair, validation and final
+acceptance separately.
+
+Preserve the five-executable-leg desk constraint.
+
+Over-cap events require decomposition or explicit
+unresolved handling. Do not truncate economic legs.
+
+7.7 Structured output mechanism experiment
+
+Add an explicit investigation of:
+
+K1a — Prompt-defined JSON with mechanical validation.
+
+K1b — Schema-defined tool output, where supported.
+
+K1c — Native schema-constrained structured output,
+where supported.
+
+Hold the economic schema and interpretation instructions
+constant to the extent possible.
+
+Verify actual internal endpoint support before relying on
+any capability.
+
+Investigate interactions with reasoning configurations,
+optional fields, unknown values and repair behavior.
+
+Ensure schemas do not force economic fabrication when
+source information is unavailable.
+
+Report schema compliance and economic accuracy separately.
+
+7.8 Citation robustness tests
+
+Plan an offline regression framework using equivalent
+evidence variations, including:
+
+- Short and long literal citations.
+- Alternate valid message references.
+- Different valid evidence spans.
+- Numeric representation variations.
+- Multi-message evidence.
+- Explicit and convention-supported quantities.
+- Invalid and ambiguous citations as negative controls.
+
+Equivalent supported economic interpretations should
+survive valid citation variations.
+
+Record any economic changes introduced by the verifier.
+
+========================================================
+8. RESEARCH 03B — EARLY MARKET CONVENTION STANDARDIZATION
+========================================================
+
+Introduce an early convention-standardization subphase
+before controlled model and architecture comparisons.
+
+R12 remains the later centralized production-quality
+convention-library phase.
+
+R03B should establish a common, versioned research
+specification of confirmed desk conventions so candidate
+architectures receive comparable domain knowledge.
+
+Use MARKET_CONVENTION_COVERAGE.md as the starting point.
+
+Incorporate confirmed conventions currently embedded
+only in Python or older prompts.
+
+Include:
+
+- FRONT settlement defaults using historical dates.
+- Product aliasing.
+- Dollar rolls and month-pair shorthand.
+- Coupon swaps.
+- G2/FN agency swaps.
+- Butterfly conventions.
+- Executable Treasury hedges and benchmarks.
+- Speaker-relative directions.
+- Equal-face rules and exceptions.
+- Independent basket rows.
+- Approximate sizes.
+- Firming and refresh relationships.
+- Client offers.
+- Acceptance and execution conventions.
+- Cover status and quote ranking.
+- Manual-room conventions.
+- Correction and duplicate relationships.
+
+Ensure explicit source evidence overrides defaults.
+
+Every convention should ultimately have:
+
+- Convention ID.
+- Product scope.
+- Preconditions.
+- Exceptions.
+- Source authority.
+- Positive examples.
+- Negative examples.
+- Regression tests.
+- Implementation ownership.
+
+Do not generalize case-specific corrections.
+
+Preserve the unresolved desk questions U1–U10.
+
+Identify additional ambiguities requiring desk confirmation.
+
+Do not assume hedge direction or quantity conventions
+for complex mixed-direction packages without support.
+
+========================================================
+9. EVALUATION FRAMEWORK EXTENSIONS
+========================================================
+
+Preserve the frozen scorers and reproduce their results.
+
+Plan separately versioned evaluation extensions.
+
+9.1 Multi-stage economic attribution
+
+Introduce the following stages:
+
+1. Submitted prompt and effective configuration.
+2. Raw model response.
+3. Decoded proposal.
+4A. Raw economic output.
+4B. Mechanically normalized economic output.
+5. Semantic verification and reconstruction.
+6. Final stored economic record.
+7. Joined economic record.
+8. Comparison against reviewed labels.
+
+Stages 4B and 6 must use a consistent economic projection.
+
+Mechanical normalization must be distinguished from
+economic interpretation and convention application.
+
+Do not count formatting differences, numeric string
+conversion or equivalent aliases as semantic improvements.
+
+Where raw events cannot be matched one-to-one to final
+events, preserve explicit split, merge and lineage
+relationships.
+
+Record per-field provenance and rule IDs for:
+
+- Proposed.
+- Retained.
+- Mechanically normalized.
+- Corrected.
+- Completed.
+- Removed.
+- Reclassified.
+- Repaired.
+- Rejected.
+- Unresolved.
+
+Quantify verifier benefits and damage separately.
+
+9.2 Error classifications
+
+Distinguish:
+
+- Missing RFQs.
+- Missing economic legs.
+- Missing fields.
+- Incorrect values.
+- Fabricated values.
+- False-positive inquiries.
+- Misattributed inquiries.
+- Duplicated inquiries.
+- Incorrect grouping.
+- Wrong direction.
+- Unsupported direction.
+- Unsupported execution.
+- Inapplicable attributes.
+- Evidence incompatibilities.
+- Operational failures.
+
+Preserve and extend the existing E01–E16 taxonomy.
+
+9.3 Primary metrics
+
+Retain existing P1–P11 metrics.
+
+Add a proposed P12 measuring usable primary TBA
+economic extraction independently of complete package
+recovery.
+
+For example, an RFQ with the correct TBA economics but
+a missing Treasury hedge should remain incomplete under
+strict P1 while receiving appropriate partial credit in
+a separate diagnostic.
+
+Report evidence-conditional extraction accuracy separately
+from full economic record completeness.
+
+Keep known unknowns separate from unreviewed fields.
+
+Report insufficient_review_with_failures alongside
+frozen verdicts.
+
+9.4 Volume metrics
+
+Explicitly address the absence of P11 volume reporting
+from R02.
+
+Plan reporting of:
+
+- Missing inquiry volume.
+- Excess or fabricated inquiry volume.
+- Duplicate volume.
+- Absolute quantity error.
+- Relative and volume-weighted absolute error.
+- Product-level volume accuracy.
+
+For matched legs, measure volume error using reviewed
+quantities; account separately for missing and extra legs
+and records so omission or duplication is not concealed.
+
+Separate USD face from futures contract counts.
+
+Separate:
+
+- Unsigned inquiry flow.
+- Signed inquiry flow.
+- Established executed flow.
+
+Until the desk confirms package aggregation, report
+leg-gross, primary-leg and product-specific views
+separately.
+
+Do not silently choose one aggregation convention.
+
+9.5 Negative controls
+
+Measure false-positive incidence in genuine zero-RFQ
+windows and ordinary non-targeted conversations.
+
+Include dealer axes, market color, broadcasts,
+cancellations, corrections, duplicate posts and other
+non-inquiry examples where appropriately reviewed.
+
+9.6 Reporting and uncertainty
+
+Continue reporting by:
+
+- Dataset.
+- Product family.
+- Direct versus manually pasted conversation.
+- Ordinary versus targeted selection.
+- Single versus multiple RFQs.
+- Conversation and RFQ level.
+- With and without the largest basket conversation.
+- Stored versus joined results.
+- Raw, mechanically normalized and final economics.
+
+Use explicit metric definitions, sample sizes,
+denominators and units of analysis in every report.
+
+========================================================
+10. STATISTICAL AND EXPERIMENTAL DESIGN
+========================================================
+
+Preserve the original frozen R02 decision rules.
+
+For future phases, distinguish:
+
+- Equivalence.
+- Non-inferiority.
+- Superiority.
+- Regression protection.
+- Operational reliability.
+
+Use predeclared decision thresholds appropriate to the
+research question.
+
+Do not automatically carry the R02 ±2-RFQ margin into
+new datasets of different sizes.
+
+Express future margins in meaningful business and
+statistical units, including rates and volume where
+appropriate.
+
+Retain paired conversation-level cluster bootstrap
+analysis and keep repeated runs of the same conversation
+together.
+
+Account for dependence among related conversations,
+duplicates and correction chains.
+
+For multi-day evaluation, investigate day-level and
+room-level clustering or sensitivity analysis.
+
+Treat the observed within-run range as a diagnostic.
+A three-run range is an uncertain estimate of variability.
+
+Plan:
+
+- At least three fresh repetitions per formal configuration.
+- Additional repetitions, potentially five to ten, for
+  close or unstable comparisons under predeclared rules.
+- No selective replacement of unfavorable successful runs.
+- No claiming significance from repeated measurements
+  treated as independent RFQs.
+
+Separate inference variability from uncertainty due to
+limited conversation samples.
+
+Require meaningful acceptance gates for:
+
+- Flow completeness.
+- Detection precision and recall.
+- Extras and duplicates.
+- Critical instrument and quantity errors.
+- Fabricated volume.
+- Direction reversals.
+- Unsupported execution claims.
+
+Avoid a single arbitrary weighted accuracy score.
+
+Predeclare how competing metrics will be resolved before
+examining independent validation results.
+
+========================================================
+11. RESEARCH 04–05 — DATASET AND LABELING DESIGN
+========================================================
+
+The existing 47 reviewed RFQs remain development and
+regression data.
+
+The current benchmark is approaching saturation and
+cannot establish generalization.
+
+Plan the first full-day exploratory run across all
+authorized rooms.
+
+Use this to investigate:
+
+- Ordinary conversations.
+- New products and shorthand.
+- Zero-RFQ conversations.
+- Cross-window evidence.
+- Interleaved inquiries.
+- Cross-room duplicates.
+- Manual versus direct-room duplicates.
+- Multi-RFQ messages.
+- Butterflies.
+- Complex Treasury hedges.
+- Unsolicited offers and broadcasts.
+- Unexpected input and output lengths.
+
+R04 remains exploratory.
+
+For R05, establish independently reviewed labels using
+source conversations without model proposals being
+visible to reviewers.
+
+Define a precommitted sampling frame containing both
+ordinary randomly sampled conversations and targeted
+difficult strata.
+
+Ensure sampling includes potential RFQs missed by every
+candidate parser.
+
+Do not rely exclusively on model-discovered events when
+constructing the evaluation sample.
+
+Keep the following partitions separately identifiable:
+
+- Existing regression data.
+- Additional development data.
+- Architecture/model selection validation data.
+- Untouched final independent test data.
+
+Reserve untouched trading days and rooms early for R15.
+
+Prevent leakage across partitions through duplicates,
+pasted conversations, correction chains, related source
+messages and retrieved examples.
+
+Propose practical sample-size targets using observed
+prevalence and paired disagreement rates.
+
+Document reviewer workload and identify which desk
+decisions are prerequisites.
+
+Do not generate new labels in R02B.
+
+========================================================
+12. RESEARCH 06 — MODEL AND REASONING COMPARISON
+========================================================
+
+Expand the planned model screening to include all six
+currently accessible Bedrock candidates:
+
+- Claude Sonnet 4.5.
+- Claude Sonnet 5.5.
+- Claude Opus 5.5.
+- GPT-6.1 Sol.
+- GPT-6 Luna.
+- Claude Haiku 5.5.
+
+Accessibility through a synthetic smoke call does not
+establish extraction quality or verify every documented
+configuration.
+
+Organize R06 into three subphases.
+
+R06A — Capability verification
+
+Validate actual reasoning controls, output limits,
+structured output behavior, parameter compatibility,
+decoding, truncation and token accounting.
+
+R06B — Standardized comparison
+
+Hold source inputs, architecture, segmentation, market
+conventions, economic output contract and scoring
+constant wherever possible.
+
+Record unavoidable configuration differences.
+
+R06C — Maximum achievable accuracy
+
+Evaluate each promising model under its strongest
+validated accuracy-oriented configurations.
+
+Investigate default, high and maximum reasoning settings
+where applicable.
+
+Do not assume maximum effort is necessarily optimal.
+Measure omissions, hallucinations, unsupported claims
+and economic interpretation accuracy.
+
+Cost and speed are secondary reporting metrics.
+
+Ensure model selection is not determined entirely by
+performance under one architecture.
+
+Investigate model-by-architecture interactions before
+eliminating a potentially strong model.
+
+Where feasible, include a controlled comparison of the
+principal four models across the hybrid, direct LLM and
+full LLM-review architectures.
+
+Estimate the required experiment sizes and call budgets.
+Do not execute these experiments now.
+
+========================================================
+13. RESEARCH 07–09 — ARCHITECTURE COMPARISONS
+========================================================
+
+Ensure DIRECT_LLM receives a fair, controlled experiment.
+
+It should own economic interpretation with deterministic
+mechanics only.
+
+Do not reintroduce semantic regex rules through validators
+without explicitly identifying and experimentally
+measuring them.
+
+Compare:
+
+A. Existing hybrid architecture.
+B. Direct LLM extraction.
+C. Full source-grounded LLM review.
+D. Selective LLM review.
+E. Independent dual extraction with adjudication.
+
+The direct extractor and full reviewer should use the
+same initial extraction stage wherever possible.
+
+Measure the second reviewer's incremental benefit and
+damage on the same first-pass proposals.
+
+Measure:
+
+- Incorrect drafts corrected.
+- Missing events recovered.
+- Missing fields recovered.
+- Correct draft fields damaged.
+- Correct events removed.
+- New unsupported claims introduced.
+- Anchoring effects.
+- Additional calls and operational failures.
+
+For selective review, investigate triggers based on:
+
+- Validation failures.
+- Ambiguous interpretations.
+- Disagreement.
+- Missing required information.
+- Inconsistent leg structure.
+- Participant-role ambiguity.
+- Potential missed inquiries.
+- Evidence conflicts.
+
+Measure trigger precision, trigger recall and missed
+errors.
+
+Evaluate selective review over both hybrid and direct
+extraction paths where feasible.
+
+Include offline deterministic-rule ablation studies
+using existing saved proposals.
+
+Identify which semantic rule groups provide genuine
+benefits and which cause damage.
+
+Respect dependencies among rules.
+
+Use comparable, predeclared development opportunities
+for competing candidates before formal comparison.
+
+Explicitly distinguish frozen v2.9 from any new hybrid
+variant implementing the standardized contract.
+
+========================================================
+14. RESEARCH 10–11 — SEGMENTATION
+========================================================
+
+Expand the planned segmentation alternatives:
+
+S1 — Existing 30-minute inactivity and UTC-date windows.
+
+S2 — Fixed windows with bounded overlapping context,
+read-only context markers and duplicate suppression.
+
+S3A — LLM identifies event groups and related source
+message IDs before economic extraction.
+
+S3B — LLM jointly performs event grouping, linking and
+economic extraction over bounded conversation history.
+
+S4 — Whole-room, full-trading-day contextual extraction
+where actual input and output capacity permit.
+
+Do not assume larger context automatically improves
+accuracy.
+
+Compare segmentation variants using the same underlying
+source conversations, labels, scoring rules and model
+configurations.
+
+Preserve source-message and row-level identities so
+results can be compared across different window layouts.
+
+Measure:
+
+- Cross-boundary RFQ recovery.
+- Incorrect merges and splits.
+- Follow-up and firming linkage.
+- Interleaved inquiry handling.
+- Duplicate creation.
+- Lost and incorrectly borrowed evidence.
+- Missing and duplicated volume.
+- Context-length and output-length sensitivity.
+
+Keep cross-room duplicate linking distinct from
+within-room segmentation.
+
+Document that the current 47-RFQ benchmark has no
+confirmed primary loss attributable solely to the
+30-minute segmentation boundary.
+
+Avoid conflating verifier evidence clipping with
+upstream segmentation failures.
+
+========================================================
+15. RESEARCH 12–16 — FUTURE REFINEMENTS
+========================================================
+
+R12:
+
+Consolidate the early R03B convention specification
+into the version-controlled, tested convention library.
+
+R13:
+
+Compare static, library-generated and dynamically
+retrieved conventions and examples.
+
+Prevent evaluation-data leakage.
+
+R14:
+
+Consolidate the strongest demonstrated components.
+
+Recheck interactions among model, reasoning effort,
+architecture, segmentation and convention delivery.
+
+Do not assume independently winning components
+automatically form the best combined parser.
+
+R15:
+
+Conduct final independent validation on untouched
+multiple trading days and rooms.
+
+Freeze acceptance thresholds and human labels before
+candidate predictions are examined.
+
+R16:
+
+Address production integration separately, including
+actual hosted application behavior, prompt governance,
+service identity, data approvals, monitoring, failure
+recovery, operational controls and TRACE enrichment.
+
+Do not implement these phases now.
+
+========================================================
+16. REQUIRED DELIVERABLES
+========================================================
+
+Publish the following in the canonical research area.
+
+1. RESEARCH_02B_RECONCILIATION_REPORT.md
+
+All identified reporting discrepancies, calculations,
+evidence, resolutions and remaining uncertainties.
+
+2. RESEARCH_DESIGN_ADDENDUM.md
+
+Persistent research design refinements incorporating
+the recommendations above.
+
+Organize recommendations by research phase, priority,
+dependencies, rationale and measurable success criteria.
+
+3. RESEARCH_DECISION_LOG.md
+
+Persistent decisions, evidence, hypotheses, alternatives,
+unresolved questions and conditions for reconsideration.
+
+4. Updated RESEARCH_ROADMAP.md
+
+Publish a new version with Research 02B recorded and
+the revised future phase definitions, dependencies
+and status tracking.
+
+Preserve the previous roadmap version separately.
+
+5. RESEARCH_02B_CHANGE_REGISTER.md
+
+Map every material recommendation in this request to:
+
+- Recommendation ID.
+- Accepted, modified, deferred or rejected.
+- Rationale.
+- Destination document and section.
+- Applicable research phase.
+- Implementation status.
+- Verification or future acceptance criteria.
+
+If you disagree with any recommendation, explain why
+and propose a better alternative.
+
+Do not accept recommendations mechanically.
+
+6. Research 02B evidence and integrity record
+
+Include separately versioned offline reconciliation
+scripts and results where needed, artifact hashes,
+verification results and confirmation that previously
+frozen research artifacts remain unchanged.
+
+Follow the existing canonical Hydra research area and
+approved local mirror publication convention.
+
+Verify the published copies.
+
+Do not modify hosted application code or production
+configuration.
+
+========================================================
+17. COMPLETION CRITERIA AND FINAL RESPONSE
+========================================================
+
+Research 02B is complete only when:
+
+- All material reporting discrepancies have been
+  reconciled or explicitly identified as unresolved.
+- All recommendations have a documented disposition.
+- Future research dependencies and acceptance criteria
+  are internally consistent.
+- Architecture naming conflicts are resolved.
+- The updated research documents are published and
+  verified.
+- Earlier frozen research evidence remains unchanged.
+- No new research model calls have been made.
+- R03 has not been started.
+
+Before declaring completion, perform an independent
+cross-document consistency review.
+
+Pay particular attention to:
+
+- Metric definitions and denominators.
+- Conflicting architecture identifiers.
+- Model and provider names.
+- Experimental dependencies.
+- Data partitions and leakage prevention.
+- Confirmed conventions versus unresolved questions.
+- Decisions versus proposed experiments.
+
+Provide a concise final response containing:
+
+A. Completion status.
+
+B. Results of the reporting reconciliation, including
+whether any original R02 conclusion changes.
+
+C. Major research-design changes accepted.
+
+D. Recommendations modified, deferred or rejected,
+with reasons.
+
+E. Updated research phase sequence and dependencies.
+
+F. Remaining desk questions, grouped by urgency and
+the phase by which answers are required.
+
+G. Deliverables and locations.
+
+H. Integrity and regression verification.
+
+I. Readiness for Research 03, including any genuine
+remaining blockers.
+
+J. Subagent and model usage disclosure.
+
+Do not begin Research 03.
+
+Stop after Research 02B is complete and await my
+next instruction.
