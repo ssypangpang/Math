@@ -61,3 +61,1048 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
+
+
+
+RESEARCH 03B — WORKSTREAMS A AND B
+Desk Decision Adoption, Market Knowledge Inventory and Runtime Delivery Audit
+
+You are continuing our existing Agency MBS Bloomberg chat RFQ parsing research program.
+
+Research 01, Research 02, Research 02B and the Research 02B Supplement have been completed.
+
+The project owner has now reviewed all 22 questions in RESEARCH_DESK_QUESTIONS.md and supplied the business decisions below.
+
+This assignment authorizes recording those decisions, incorporating the specified prospective research refinements, and executing Research 03B Workstreams A and B.
+
+Do not reopen Research 02B or initiate another general research-design review.
+
+============================================================
+0. SUBAGENT AND MODEL USAGE
+============================================================
+
+Accuracy and research correctness are the highest priorities.
+
+The selected primary model must perform all substantive work, including:
+
+- Economic interpretation.
+- Market-convention analysis.
+- Research design decisions.
+- Source-code interpretation.
+- Conflict resolution.
+- Documentation and conclusions.
+
+Subagents may perform bounded mechanical tasks such as file discovery, reference searches, inventory extraction and consistency checks.
+
+Use equally capable models for such tasks where supported.
+
+The primary model must independently verify material findings against original sources.
+
+Disclose any subagents used, their tasks, verification procedures and any limitations regarding model identity or routing.
+
+============================================================
+1. CONTEXT RECOVERY
+============================================================
+
+Read the current canonical versions of these documents first, in order:
+
+1. RESEARCH_ROADMAP.md
+2. RESEARCH_DESIGN_ADDENDUM.md
+3. RESEARCH_DECISION_LOG.md
+
+The expected latest versions following the R02B Supplement are roadmap v1.3, addendum v1.1 and decision log v1.1.
+
+Then obtain targeted context from:
+
+- RESEARCH_DESK_QUESTIONS.md
+- RESEARCH_02B_SUPPLEMENT_REPORT.md
+- RESEARCH_02B_SUPPLEMENT_CHANGE_REGISTER.md
+- MARKET_CONVENTION_COVERAGE.md
+- DETERMINISTIC_RULE_INVENTORY.md
+- CURRENT_ARCHITECTURE.md
+- RESEARCH_02B_RECONCILIATION_REPORT.md
+- EVALUATION_FRAMEWORK.md
+- Relevant manifests and research source files.
+
+Use existing authoritative evidence wherever possible.
+
+Do not repeat completed audits except where necessary to establish knowledge delivery, reconcile the new owner decisions or verify a material inconsistency.
+
+Create a persistent, resumable progress checklist before substantive execution.
+
+Save a non-sensitive copy of this assignment in the authorized research evidence area so work can resume after context compaction or interruption.
+
+============================================================
+2. SCOPE AND RESTRICTIONS
+============================================================
+
+Authorized work:
+
+- Record the owner decisions in this assignment.
+- Update prospective research documentation.
+- Conduct R03B Workstream A, existing knowledge inventory.
+- Conduct R03B Workstream B, runtime delivery audit.
+- Inspect authorized research source code and existing documentary evidence.
+- Locate existing calendar and normalization functions.
+- Perform offline documentary, structural and integrity checks.
+- Produce a gap analysis and prioritized implementation handoff.
+
+Restrictions:
+
+- Zero new parser or experimental inference calls.
+- Zero synthetic model probes.
+- No new historical conversation processing.
+- No raw Bloomberg data extraction.
+- No copying client conversations.
+- No production, hosted application, routing or shared-store changes.
+- No modification of frozen prompts, source versions, responses, labels, scorers, results or published historical evidence.
+- No R03 K1 implementation.
+- No R03C scorer implementation.
+- No R03B Workstreams C or D implementation.
+- No R04 or later experiments.
+
+This assignment establishes and audits the knowledge foundation. Subsequent implementation will be separately authorized.
+
+============================================================
+3. RESEARCH OBJECTIVE
+============================================================
+
+The objective remains the highest achievable extraction accuracy and generalization on unseen Agency MBS Bloomberg conversations.
+
+The principal business purpose is historical analysis of genuine client inquiries and established trading activity, including transactions executed away from JPM.
+
+Processing is delayed historical batch processing.
+
+Cost, latency and operational efficiency are secondary to accuracy.
+
+The parser's primary responsibility is extracting accurate, structured economic records with appropriate uncertainty and provenance.
+
+Management reporting, portfolio aggregation, gross and net flow calculations and business dashboards belong downstream of the parser.
+
+Research scoring may continue to calculate volume-based diagnostics to evaluate extraction quality.
+
+============================================================
+4. AUTHORITATIVE OWNER DESK DECISIONS
+============================================================
+
+The following are prospective desk decisions supplied directly by the project owner and Agency MBS desk subject-matter expert.
+
+Record their source, actual decision date, applicable product scope, exceptions, affected convention IDs, downstream dependencies and required future tests.
+
+Preserve previously published documents and frozen labels.
+
+Where the following decisions refine or supersede earlier proposed treatments, record the distinction explicitly.
+
+Do not represent these decisions as already implemented or empirically validated.
+
+------------------------------------------------------------
+U1 — Unsolicited client bids and offers
+------------------------------------------------------------
+
+Adopt A.
+
+Genuine actionable client bids and offers are eligible inquiries even without an explicit request for a quote.
+
+Dealer axes, inventory advertisements, market commentary and dealer broadcasts alone are not genuine client RFQs.
+
+Authorized intermediaries relaying attributable client interest remain eligible, although these cases are relatively rare.
+
+Dealer-generated interest that subsequently produces identifiable client interest is governed by U12.
+
+------------------------------------------------------------
+U2 — TBA versus Treasury classification
+------------------------------------------------------------
+
+Adopt modified A+B.
+
+When a client requests a TBA versus Treasury transaction, classify it as a TBA versus Treasury basis or hedged transaction regardless of whether the Treasury quantity is explicitly specified.
+
+A Treasury quantity is normally present, but its absence must not prevent recognition of the hedged TBA transaction.
+
+The primary business objective is accurate TBA economics and identification of the associated Treasury hedge.
+
+Treasury quantity and direction are useful supplementary attributes.
+
+Preserve known Treasury quantities and directions.
+
+Leave unsupported quantities and directions unknown.
+
+Do not derive Treasury quantities from Treasury prices.
+
+Distinguish an economically associated Treasury hedge from an unrelated Treasury discussion in the same conversation window.
+
+A clearly identified pricing-only reference can remain a reference.
+
+A Treasury-only inquiry must not be classified as a TBA transaction.
+
+Preserve TBA package structure independently from hedge presence, so a coupon swap with Treasury hedges retains both characteristics.
+
+Track any unresolved historical case-specific classification, including C03-RFQ01, separately without changing frozen labels.
+
+------------------------------------------------------------
+U3 — Treasury identification
+------------------------------------------------------------
+
+Adopt A with flexibility.
+
+A correctly established Treasury tenor, such as 10Y, is acceptable when supported by the available information.
+
+Exact supported Treasury coupon and maturity are also sufficient for instrument identification.
+
+Missing original issuance tenor should not cause an otherwise correct identification to fail.
+
+Use historical context and available instrument evidence.
+
+Do not invent an exact maturity or security from insufficient evidence.
+
+Preserve compatibility scoring for frozen historical results.
+
+------------------------------------------------------------
+U4 — Approximate basket quantities
+------------------------------------------------------------
+
+Preserve nominal amounts supplied in the conversation.
+
+Maintain an approximate-versus-exact indicator.
+
+Do not implement allocation or weighting assumptions to manufacture exact quantities from approximate basket descriptions.
+
+Explicit individual quantities take precedence.
+
+These cases are relatively rare.
+
+------------------------------------------------------------
+U5 — FN coupon-switch spread orientation
+------------------------------------------------------------
+
+Adopt A.
+
+Normalize the FN coupon-switch price spread as:
+
+Higher coupon price minus lower coupon price.
+
+Preserve the original quotation, quotation orientation and necessary conversion provenance.
+
+Price-spread normalization is independent of client direction and original quotation order.
+
+------------------------------------------------------------
+U6 — Package volume aggregation
+------------------------------------------------------------
+
+Preserve individual economic legs and their respective quantities, units, instruments and directions.
+
+Maintain a common RFQ or package identifier.
+
+Do not calculate a synthetic package gross amount, net amount, primary-leg management total or other management aggregate in the parser.
+
+For a 40mm dollar roll, preserve two legs of 40mm.
+
+For an unequal 215mm versus 260mm coupon swap, preserve those two quantities independently.
+
+Futures contracts remain separate from USD face amounts.
+
+Business aggregation belongs downstream.
+
+Research volume diagnostics remain permitted.
+
+------------------------------------------------------------
+U7 — Flexible settlement shorthand and year rollover
+------------------------------------------------------------
+
+Adopt modified B.
+
+Clients may use flexible month abbreviations, including N, NOV, Nov and November.
+
+Do not require an exhaustive closed dictionary of permitted expressions.
+
+The LLM should interpret month expressions using language, instrument and historical conversation context.
+
+Once the month identities are established, deterministic processing should validate chronology and resolve applicable year transitions.
+
+For dollar rolls, the second settlement must occur after the first settlement.
+
+Nonconsecutive settlement months are valid.
+
+Examples, assuming the first month is consistent with the historical conversation date:
+
+December 2026 / January = December 2026 / January 2027.
+December 2026 / March = December 2026 / March 2027.
+December 2025 / March = December 2025 / March 2026.
+
+Never automatically substitute January for an explicitly stated March.
+
+Preserve explicit year instructions.
+
+Retain unresolved ambiguity where the month itself cannot reasonably be established.
+
+------------------------------------------------------------
+U8 — Historical FRONT settlement determination
+------------------------------------------------------------
+
+Adopt A with the following desk-specific rollover convention.
+
+The historical SIFMA settlement schedule already exists in the codebase.
+
+The customized schedule and function for determining the next applicable day also already exist in the codebase.
+
+Locate and inspect both existing implementations during Workstreams A/B.
+
+The desk rolls FRONT to the next settlement month on the next applicable day following the notification date of the relevant SIFMA class.
+
+Use the existing customized next-day function directly.
+
+Do not substitute simple calendar-day arithmetic or a generic weekday function.
+
+The notification date itself remains in the existing FRONT month.
+
+Use the historical inquiry date and applicable desk timezone.
+
+Explicit settlement instructions override the default.
+
+Document existing function names, source locations, input requirements, supported periods and any gaps.
+
+Do not create duplicate calendar infrastructure.
+
+------------------------------------------------------------
+U9 — Cover and execution status
+------------------------------------------------------------
+
+COVERED means JPM finished second in the competitive quotation.
+
+COVERED alone should preserve the competitive ranking without fabricating an execution or venue.
+
+When JPM finishes worse than second, the desk regards the outcome as TRADED_AWAY, equivalent to a reported did-not-cover or DNC competitive outcome.
+
+Preserve original outcome wording and normalized outcome separately.
+
+Distinguish a reported outcome from a prospective instruction, conditional statement or cancellation.
+
+Preserve separate evidence for quote ranking, execution status, execution venue, inquiry amount and executed amount.
+
+Identify and document any conflict with MC20, MC21, MC23, MC27, MC33 or existing execution enums.
+
+The new owner ruling governs prospective interpretation within its stated scope.
+
+------------------------------------------------------------
+U10 — Treasury futures symbols
+------------------------------------------------------------
+
+Adopt A.
+
+Preserve both original ticker and normalized instrument identity.
+
+Maintain an authoritative, version-controlled Bloomberg/CME root and contract-expiry crosswalk.
+
+Locate existing approved mapping resources in the codebase or authorized knowledge sources.
+
+Do not infer unsupported cross-vendor equivalences.
+
+Cash Treasury tenor designations remain distinct from Treasury futures.
+
+------------------------------------------------------------
+U11 — Package direction and quotation order
+------------------------------------------------------------
+
+Adopt explicit quotation-order priority for ordered switches.
+
+When a client supplies an ordered switch and attaches a package-level direction, the direction applies to the first quoted leg.
+
+This applies even when the quotation order differs from conventional normalized ordering.
+
+Examples:
+
+Bid FN 6/5.5 means buy FN 6 and sell FN 5.5.
+Offer FN 6/5.5 means sell FN 6 and buy FN 5.5.
+Bid FN 5.5/6 means buy FN 5.5 and sell FN 6.
+Offer FN 5.5/6 means sell FN 5.5 and buy FN 6.
+
+Apply the same quotation-order principle to explicitly ordered agency switches.
+
+Explicit individually named leg directions override package-level inference.
+
+Determine direction using original quoted order before canonical normalization.
+
+Preserve original position and leg identity through any subsequent reordering.
+
+Never copy a package direction indiscriminately onto every leg.
+
+Where quotation order is unavailable, apply existing confirmed product-specific orientation only within its supported scope.
+
+Preserve existing near-leg roll and belly-leg butterfly conventions unless stronger explicit evidence applies. Do not generalize an unresolved reversed-order corner case.
+
+Treat reversed coupon quotation order as a critical future regression-test family.
+
+------------------------------------------------------------
+U12 — Dealer-originated client interest
+------------------------------------------------------------
+
+Adopt A with additional classifications.
+
+Include genuine client interest produced by a dealer-originated offer when attributable client interest is established.
+
+An initial dealer axe alone is insufficient.
+
+Keep the underlying client distinct from the message author, salesperson, trader or manual poster.
+
+Record initiation type independently from communication origin where applicable.
+
+Proposed initiation types:
+
+CLIENT_INITIATED
+DEALER_INITIATED
+UNKNOWN
+
+Proposed communication origins:
+
+DIRECT
+BROKER_RELAYED
+MANUAL_RELAYED
+UNKNOWN
+
+Preserve the ability to distinguish dealer-generated activity from organic client demand.
+
+Determine execution separately using applicable evidence.
+
+------------------------------------------------------------
+U13 — Treasury hedge direction in mixed packages
+------------------------------------------------------------
+
+Adopt A.
+
+For mixed-direction TBA packages, do not infer Treasury hedge direction solely from the primary TBA leg.
+
+Residual duration exposure depends on the quantities, relative durations and overall package risk.
+
+Preserve explicit Treasury directions and quantities.
+
+Leave unsupported mixed-package hedge directions unknown.
+
+Do not estimate missing Treasury quantities through assumed DV01 neutrality.
+
+Retain the confirmed opposite-side convention for straightforward single-direction hedged TBA transactions within established scope.
+
+Analytical hedge estimation, if introduced later, must remain separate from extracted client instructions.
+
+------------------------------------------------------------
+U14 — Corrections and duplicates
+------------------------------------------------------------
+
+Adopt conditional A+B.
+
+Ordinary corrections update one economic inquiry.
+
+Preserve original client identity and original inquiry time.
+
+Apply the latest confirmed economic terms.
+
+Link corrections, duplicate posts and manual reposts.
+
+Recognize genuinely separate inquiries where supported by documented cancellation, new intent or a different principal.
+
+Do not double-count the same economic inquiry.
+
+Preserve revision lineage.
+
+These scenarios are relatively rare. Keep the future implementation proportionate.
+
+------------------------------------------------------------
+U15 — Inquiry start and close timestamps
+------------------------------------------------------------
+
+Adopt A with an additional inquiry close-time requirement.
+
+Inquiry start time is the first sufficiently specified, usable sized inquiry.
+
+Inquiry close time is the timestamp of the last associated dealer quote, including any subsequent quote refresh.
+
+Preserve the latest applicable dealer quote and its timestamp.
+
+Intermediate quote refreshes do not need to be individually extracted as structured economic events.
+
+Refreshes do not create new RFQs.
+
+Keep actual execution time and manual posting time separate.
+
+Never substitute posting time for original inquiry time.
+
+Do not associate unrelated later dealer quotations with an earlier RFQ.
+
+If no applicable dealer quotation exists, leave quote-based close time unknown.
+
+Document that inquiry close time represents the final observed dealer quotation and may differ from actual execution or cessation of client interest.
+
+Retaining the first dealer quote timestamp for response-latency analysis is an optional proposed enhancement, subject to implementation simplicity. Do not represent it as a mandatory owner decision.
+
+Reconcile this prospective requirement with previously proposed refresh_times and temporal-field designs.
+
+------------------------------------------------------------
+U16 — Quantity ranges
+------------------------------------------------------------
+
+Adopt combined A+B.
+
+Preserve range-based interest, including lower and upper quantities, separately from definite-sized confirmed volume.
+
+A subsequent definite size updates the same economic inquiry.
+
+For example, 20–40mm followed by a linked firm 35mm produces one sized inquiry of 35mm with preceding range information where applicable.
+
+Do not impute a midpoint.
+
+Distinguish an approximate single quantity from a range.
+
+------------------------------------------------------------
+U17 — More than five executable legs
+------------------------------------------------------------
+
+Adopt combined A+B.
+
+Preserve the existing five-executable-leg desk constraint.
+
+Decompose genuinely independent economic inquiries.
+
+Retain indivisible over-cap packages as unresolved parent records with full proposed-leg information for review.
+
+Never truncate economic legs.
+
+Do not count pricing references, revisions or posting containers as executable legs.
+
+------------------------------------------------------------
+U18 — Omitted program or agency
+------------------------------------------------------------
+
+Adopt A plus scoped B.
+
+Priority:
+
+1. Explicit program designation.
+2. Clearly linked prior conversation context.
+3. Confirmed applicable FN30 default.
+4. Unknown or ambiguous if conflicting evidence remains.
+
+Do not inherit programs across unrelated inquiries or independent basket rows.
+
+Do not apply the FN30 default indiscriminately in mixed Ginnie and conventional contexts.
+
+------------------------------------------------------------
+U19 — Bare quantities and units
+------------------------------------------------------------
+
+Adopt A+B.
+
+Determine the economic meaning of a number before unit normalization.
+
+A bare quantity clearly occupying a TBA face-amount position represents USD millions within applicable confirmed scope.
+
+A bare quantity clearly occupying a Treasury futures contract-count position represents contracts.
+
+Do not mistake a coupon, quoted price, spread or other numerical attribute for quantity.
+
+Do not apply a universal million-to-dollar multiplier.
+
+When the relevant amount or unit cannot be established, preserve the original expression and uncertainty.
+
+------------------------------------------------------------
+U20 — Shared quantities in switches and rolls
+------------------------------------------------------------
+
+This is an explicit owner clarification and important prospective change.
+
+For coupon swaps, agency swaps and dollar rolls, if only one leg quantity is specified, assume that the other leg has the same face amount unless contrary evidence exists.
+
+Examples:
+
+60mm FN 6/5.5 switch = 60mm versus 60mm.
+60mm FN 6 vs FN 5.5 = 60mm versus 60mm.
+FN 6 vs 60mm FN 5.5 = 60mm versus 60mm.
+60mm G2/FN 5.5 = 60mm versus 60mm.
+60mm FN 5.5 Dec/Jan roll = 60mm versus 60mm.
+
+Explicit unequal sizes always override the default.
+
+60mm FN 6 vs 45mm FN 5.5 = 60mm versus 45mm.
+
+Preserve approximation markers when propagating approximate quantities.
+
+Record the inferred second-leg face with convention-based provenance.
+
+Do not extend this convention to Treasury hedges, unrelated basket rows or unsupported package structures.
+
+Reconcile this ruling with prior MC07, MC08, MC09 and any Python-only restrictions on equal-face handling.
+
+Treat this as a mandatory early regression-test family in subsequent R03B work.
+
+------------------------------------------------------------
+U21 — Inquiry, firming and execution
+------------------------------------------------------------
+
+Adopt A.
+
+Preserve qualified inquiries, firm trading interest and established execution as distinct economic states.
+
+A client requesting 50mm and subsequently executing 30mm away has an inquiry quantity of 50mm and execution quantity of 30mm.
+
+Do not combine these into 80mm of client demand.
+
+An established execution may exist without a separately established original inquiry.
+
+Preserve unknown client direction and execution venue where unsupported.
+
+Conditional acceptance, cancellations and unrelated acknowledgements are not sufficient execution evidence.
+
+Keep treatment proportional to the relative rarity of these cases.
+
+------------------------------------------------------------
+U22 — Management totals and uncertain economics
+------------------------------------------------------------
+
+The owner has decided that management aggregation is outside parser responsibilities.
+
+The parser must preserve supported economic records, quantities, uncertainty, verification status and provenance.
+
+Do not build management totals, sensitivity reporting, portfolio aggregation or gross/net flow calculations into the extraction parser.
+
+Downstream analytics can determine how to aggregate uncertain economics.
+
+Research evaluation and diagnostics may still measure coverage, missing volume, fabricated volume and applicable error metrics.
+
+Do not weaken existing validation, uncertainty or verification safeguards.
+
+============================================================
+5. ADDITIONAL OWNER ARCHITECTURAL REQUIREMENT
+CONTINUOUS MARKET-KNOWLEDGE MAINTENANCE
+============================================================
+
+The owner expects to review additional unseen historical conversations over time.
+
+Recurring errors may reveal missing or incomplete market conventions.
+
+The long-term system must support automatic consumption of newly added and approved market knowledge without requiring manual changes to multiple prompts, architectures or parser implementations for each ordinary convention update.
+
+Incorporate this as a prospective architectural requirement.
+
+The design should support:
+
+- Detecting new and modified knowledge-base entries.
+- Incremental convention updates.
+- Stable convention identifiers.
+- Versioning and effective dates.
+- Source authority and applicability.
+- Conflict detection.
+- Explicit supersession.
+- Positive, negative and ambiguous examples.
+- Regression protection before activation.
+- Automatic delivery of approved applicable knowledge.
+- Logging the knowledge version and convention IDs actually used.
+- Reproducibility with historical knowledge versions.
+- Rollback.
+- Reprocessing historical conversations with newer approved knowledge when separately authorized.
+
+Distinguish ordinary declarative knowledge additions from genuinely new functionality requiring engineering.
+
+Do not assume that a single corrected historical example establishes a universal convention.
+
+Do not automatically promote unreviewed notes into authoritative defaults.
+
+Distinguish the date a convention was documented from the period during which it applies.
+
+Development conversations used to discover new knowledge must remain appropriately classified as development data.
+
+Protect VAL-SEL and TEST-FINAL against knowledge-base and retrieval leakage.
+
+Map these requirements prospectively to R03B, R04/R05, R12, R13 and R16.
+
+Do not implement the convention library, automatic ingestion or retrieval infrastructure in this assignment.
+
+============================================================
+6. ADDITIONAL OWNER RESEARCH REFINEMENTS
+============================================================
+
+Incorporate the following prospective decisions into the persistent research plan without executing the experiments.
+
+6.1 Model prioritization
+
+Prioritize the four principal models:
+
+- Claude Sonnet 4.5.
+- Claude Sonnet 5.5.
+- Claude Opus 5.5.
+- GPT-6.1 Sol.
+
+Retain Claude Haiku 5.5 and GPT-6 Luna for limited preliminary screening.
+
+An illustrative preliminary screen is approximately 100 representative development windows, with three repetitions where appropriate.
+
+Do not eliminate models solely on assumptions about model sophistication.
+
+Use predefined screening criteria and permit competitive or complementary challengers to advance.
+
+6.2 Reasoning configuration
+
+Accuracy remains primary.
+
+Prefer the highest supported reasoning configuration for the principal model comparison, subject to limited empirical calibration.
+
+Avoid automatically executing a full low/medium/high reasoning factorial across the entire validation sample.
+
+An illustrative calibration compares default and maximum supported reasoning across approximately 100 representative development windows.
+
+Measure economic accuracy, unsupported claims, omissions, direction, fabrication, truncation and operational reliability.
+
+If a different reasoning level shows a material accuracy advantage or the evidence warrants additional investigation, allow a preplanned alternative comparison.
+
+Verify actual supported settings during R06A.
+
+Do not assume equivalent reasoning behavior across providers or models.
+
+Preserve the frozen Sonnet 4.5 reasoning-disabled R03 control configuration.
+
+Preserve the ability to conduct scientifically interpretable controlled comparisons and independently optimized comparisons.
+
+Document the consequences of any change to the previous R06B/C design.
+
+6.3 Inference budget and runtime management
+
+The prior estimated 45,304 R06B/C calls were a planning scenario.
+
+The owner wants unnecessary experiments and duplicate inference avoided while preserving accuracy and statistical integrity.
+
+Future formal protocols must account for:
+
+- Unique eligible windows.
+- Model configurations.
+- Repetitions and compatible result reuse.
+- Input, output and reasoning-token consumption.
+- Repairs and retries.
+- Actual endpoint throughput and concurrency restrictions.
+- Expected elapsed runtime.
+- Checkpointing and automatic resumption.
+- Cumulative research cost and inference volume.
+
+Treat previous planning estimates as provisional.
+
+Do not impose a fixed numerical budget that would compromise accuracy.
+
+Do not execute a new experimental budgeting study in this assignment.
+
+============================================================
+7. R03B WORKSTREAM A — EXISTING KNOWLEDGE INVENTORY
+============================================================
+
+Execute Workstream A under the updated roadmap and design addendum.
+
+Start with the existing R01 market-convention coverage inventory.
+
+Account individually for:
+
+- MC01–MC38.
+- RC1–RC4.
+- Knowledge sources K1–K8.
+- All 22 desk decisions in this assignment.
+
+Also identify relevant conventions or assumptions currently located only in:
+
+- Existing research Python modules.
+- Historical prompts.
+- Research extraction and review prompts.
+- Deterministic validation or interpretation rules.
+- Authorized knowledge-base documents.
+- Authorized project-agent instructions and associated knowledge resources where accessible.
+- Existing calendar functions.
+- Existing symbol and product mapping resources.
+- Existing research documentation and reviewed desk confirmations.
+
+Include previously identified Python-only or older-prompt rules such as B09, B10, B15, B17, B26–B29, B33, B35–B37 and A04 where applicable.
+
+Do not assume that the previous inventory is complete.
+
+Do not assume that a document available to the development assistant is also delivered to the extraction model.
+
+For every material convention, identify:
+
+- Existing convention ID or proposed candidate ID.
+- Economic statement.
+- Product scope.
+- Preconditions.
+- Exceptions.
+- Source authority.
+- Relevant owner decision.
+- Existing implementation locations.
+- Existing tests, where documented.
+- Conflicts or missing information.
+- Whether the convention is reusable, context-dependent, unresolved, superseded or case-specific.
+
+Preserve existing identifiers.
+
+Do not silently consolidate economically different conventions.
+
+Identify genuinely new conventions as candidates for later standardization.
+
+Do not implement or publish the final CONVENTION_SPEC_v1 during Workstreams A/B.
+
+============================================================
+8. R03B WORKSTREAM B — RUNTIME KNOWLEDGE DELIVERY AUDIT
+============================================================
+
+This is the most important analytical component of the assignment.
+
+Determine how existing market knowledge actually reaches, or fails to reach, each research extraction architecture.
+
+Trace the following stages separately:
+
+1. Authoritative business knowledge.
+2. Knowledge-base or documentation availability.
+3. Source prompt or prompt-generation logic.
+4. Effective prompt construction.
+5. Serialized model request, where verifiable through authorized existing evidence.
+6. Model-facing economic instructions.
+7. Deterministic post-processing and validation.
+8. Existing final economic outcome evidence, where available from previously published analysis.
+
+Follow the delivery matrix requirements in the current design addendum.
+
+Inspect relevant available research implementations, including frozen v2.9 and the v3.x research variants.
+
+Document differences between extraction prompts and reviewer prompts.
+
+Explicitly distinguish:
+
+- Knowledge available to Copilot or the development agent.
+- Knowledge explicitly delivered to the extraction LLM.
+- Knowledge implemented only in Python.
+- Knowledge implemented in both.
+- Knowledge implemented inconsistently.
+- Knowledge absent from both.
+- Knowledge present in source text but omitted or overridden during prompt construction.
+- Knowledge whose actual delivery cannot be established with available evidence.
+
+Do not infer successful economic application solely from prompt presence.
+
+Do not infer runtime delivery solely from a source file.
+
+Do not access raw client payloads to establish delivery in this assignment.
+
+Use existing authorized metadata, prompt templates, hashes, construction logic and documentary evidence.
+
+Where serialized-request delivery cannot be verified within scope, label it explicitly as unverified.
+
+Do not inspect or modify the hosted application runtime or its saved prompt overrides. Preserve R16 scope.
+
+============================================================
+9. PRIORITY GAP ANALYSIS
+============================================================
+
+Give particular attention to the following risks:
+
+- TBA versus Treasury classification with missing Treasury quantity.
+- Treasury hedge presence versus exact hedge economics.
+- Equal-face inference for FN coupon swaps.
+- Reversed quotation order and client direction.
+- Canonical ordering corrupting original economic direction.
+- Historical FRONT resolution using existing customized calendars.
+- Flexible month abbreviations and year rollover.
+- Dealer axes incorrectly classified as client inquiries.
+- Dealer-initiated versus client-initiated interest.
+- Inquiries originating in manually pasted conversations.
+- First usable inquiry time and last dealer quote time.
+- Duplicate inquiry and correction handling.
+- Cover, DNC, traded-away and execution classification.
+- Approximate quantities and unit interpretation.
+- Explicit evidence overriding convention defaults.
+- Known contradictions between prompt interpretation and Python reconstruction.
+
+For each materially important gap, determine whether the available evidence supports:
+
+A. Missing underlying market knowledge.
+B. Knowledge recorded but unavailable to the extraction model.
+C. Knowledge incompletely or ambiguously delivered.
+D. Contradictory instructions.
+E. Correct model interpretation subsequently overwritten.
+F. Correct economics lost through mechanical validation.
+G. Incorrect raw model interpretation despite adequate knowledge.
+H. Insufficient evidence for attribution.
+I. A newly confirmed owner convention superseding earlier knowledge.
+
+Multiple contributing factors may be recorded.
+
+Do not claim empirical causation without supporting evidence.
+
+Distinguish documented historical findings from new code-inspection findings, hypotheses and future tests.
+
+Prioritize gaps by expected economic impact, benchmark importance, frequency evidence, risk of fabricated flow and implementation dependency.
+
+Do not manufacture numerical frequencies where unavailable.
+
+============================================================
+10. FUTURE IMPLEMENTATION HANDOFF
+============================================================
+
+Produce a practical implementation handoff for subsequent R03B Workstreams C/D, R03 and R03C.
+
+For each priority convention or gap, recommend the appropriate future responsibility:
+
+- LLM economic interpretation.
+- Deterministic mechanical processing.
+- Confirmed deterministic convention.
+- Explicitly declared and measured hybrid semantic rule.
+- Validation or review flag.
+- Downstream analytics.
+- Further desk clarification.
+
+Maintain the distinction between market conventions and mechanical processing.
+
+Identify critical future regression cases, including:
+
+- Reversed coupon ordering with bid and offer directions.
+- Equal-face and unequal-face coupon swaps.
+- Missing Treasury hedge quantities.
+- Mixed-direction Treasury hedges.
+- Notification date and customized next-day rollover.
+- Nonconsecutive settlement month pairs.
+- Dealer axes and dealer-originated accepted offers.
+- Multiple quote refreshes with one original inquiry.
+- Approximate basket quantities.
+- Unresolved units.
+- DNC versus COVERED.
+- Independent versus indivisible over-cap packages.
+
+At this stage, document proposed future cases and expected properties only.
+
+Do not implement test suites or modify the parser.
+
+============================================================
+11. PERSISTENT DOCUMENTATION
+============================================================
+
+Update the current persistent research documents prospectively where necessary.
+
+Record all owner-confirmed decisions as dated, scoped entries using the existing decision-log governance.
+
+Update the status of the 22 desk questions accurately.
+
+Distinguish:
+
+- Confirmed general convention.
+- Confirmed owner reporting preference.
+- Scoped exception.
+- Remaining case-specific ambiguity.
+- Proposed optional enhancement.
+- Implemented behavior.
+- Tested behavior.
+
+Do not automatically classify every historical ambiguity as resolved simply because its general convention is now confirmed.
+
+Preserve the exact historical versions of superseded research documents.
+
+Use established Hydra-first publication procedures, LF normalization, local mirroring, raw and normalized hashing and integrity checks.
+
+Create only the research artifacts necessary for this assignment.
+
+Expected deliverables include:
+
+1. Updated persistent research documentation and decision records.
+2. R03B knowledge inventory.
+3. R03B runtime knowledge delivery matrix.
+4. R03B A/B findings and implementation handoff report.
+5. Evidence manifest and completed progress checklist.
+
+Consolidate overlapping deliverables where sensible.
+
+Avoid duplicating lengthy descriptions across multiple documents.
+
+============================================================
+12. EXECUTION STYLE AND USER INTERACTION
+============================================================
+
+The owner wants to reduce unnecessary interaction and accelerate progress toward measurable parser improvements.
+
+Complete this assignment autonomously within its authorized scope.
+
+Resolve ordinary technical problems independently.
+
+Do not repeatedly request permission to perform routine authorized research-source inspection or documentation.
+
+Do not stop at an implementation plan, preliminary recommendations or a proposed checklist.
+
+Persist progress frequently and recover from interruptions.
+
+Only request owner interaction when:
+
+- An economically material ambiguity genuinely requires desk expertise.
+- A required source or authorization is unavailable and no independent work can proceed.
+- There is a material conflict that cannot be reconciled safely.
+- The requested scope would need to expand.
+
+Where an uncertainty can be isolated, record it and continue unaffected work.
+
+Bundle remaining substantive desk questions into one final list.
+
+Do not repeat previously answered questions.
+
+Do not create further supplementary research cycles merely to reorganize documentation.
+
+============================================================
+13. COMPLETION AND VERIFICATION
+============================================================
+
+Before declaring completion, independently verify:
+
+- All 22 owner decisions are accounted for.
+- All MC01–MC38 and RC1–RC4 entries are accounted for.
+- All relevant K1–K8 evidence sources are mapped or explicitly marked unavailable.
+- Existing knowledge and actual runtime delivery are distinguished.
+- Material prompt-versus-Python contradictions are documented.
+- Newly superseded conventions are identified.
+- Existing historical calendar and next-day functions have been located or their absence documented.
+- Future critical regression requirements are recorded.
+- No unsupported desk default has been introduced.
+- No frozen historical evidence was modified.
+- No parser inference, historical processing or unauthorized implementation occurred.
+- Documentation links, identifiers, versioning and publication integrity are consistent.
+
+Where checks cannot be performed, disclose their exact limitations.
+
+Report Workstreams A/B as complete only if their applicable acceptance criteria are satisfied.
+
+Do not declare the entire R03B phase complete because Workstreams C/D remain outstanding.
+
+============================================================
+14. FINAL RESPONSE
+============================================================
+
+Provide a concise, decision-oriented completion response.
+
+Include:
+
+A. Completion status and material limitations.
+
+B. Executive summary of the most important findings.
+
+C. Owner decision adoption summary covering all 22 decisions and any remaining scoped exceptions.
+
+D. Knowledge coverage and delivery statistics, including denominators and evidence limitations.
+
+E. The ten most economically important convention gaps, with concrete examples and recommended future remedies.
+
+F. Findings on whether market knowledge saved in the existing knowledge base actually reaches the research extraction model.
+
+G. Existing calendar, next-day, ticker-mapping and other reusable infrastructure located.
+
+H. Material conflicts between newly confirmed conventions and existing prompts or Python behavior.
+
+I. Remaining desk questions, limited to genuinely consequential unresolved items.
+
+J. Published deliverables, locations and integrity verification.
+
+K. Recommended next bounded implementation assignment, with explicit prerequisites.
+
+L. Model and subagent usage disclosure.
+
+Keep the chat response concise enough for convenient review.
+
+Place detailed matrices, evidence, source references and technical analysis in the published research documents.
+
+Stop after completing this assignment.
+
+Do not execute R03B Workstreams C/D, R03, R03C or any inference experiment.
+
