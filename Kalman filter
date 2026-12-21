@@ -62,21 +62,18 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-
-
-RESEARCH 03B — WORKSTREAMS C AND D
-Authoritative Market Convention Standardization,
-Critical Regression Testing and Future Knowledge Maintenance
+RESEARCH 03C — HISTORICAL COMPATIBILITY, EVALUATION ENGINE V2,
+ERROR ATTRIBUTION AND OFFLINE VALIDATION
 
 Continue our existing Agency MBS Bloomberg chat RFQ parsing research program.
 
-Research 01, Research 02, Research 02B, the Research 02B Supplement and Research 03B Workstreams A/B have been completed.
+Research 01, Research 02, Research 02B, the Research 02B Supplement and Research 03B have been completed.
 
-This assignment explicitly authorizes Research 03B Workstreams C and D.
+This assignment explicitly authorizes the complete Research 03C phase, including historical compatibility verification, implementation of the versioned evaluation engine, offline regression testing and publication of the resulting research artifacts.
 
-The objective is to convert our documented market knowledge, existing coverage inventory, delivery audit and 22 confirmed owner decisions into an authoritative, machine-readable, version-controlled research specification with critical executable offline tests.
+The objective is to establish reliable measurement infrastructure before implementing and evaluating the new K1 extraction architectures.
 
-Complete the authorized work autonomously.
+Execute the authorized phase autonomously, using internal checkpoints.
 
 Do not initiate another general research-design review.
 
@@ -88,1034 +85,1113 @@ Accuracy, completeness and research correctness are the highest priorities.
 
 The selected primary model must lead and perform all substantive work, including:
 
-- Market convention interpretation.
-- Economic reasoning.
-- Architecture and responsibility allocation.
-- Specification design.
+- Evaluation methodology.
+- Economic interpretation.
+- Metric definitions.
+- Matching and alignment algorithms.
+- Statistical reasoning.
 - Substantive implementation.
-- Test design and expected economic outcomes.
-- Conflict resolution.
-- Evaluation and conclusions.
-- Research documentation.
+- Test design.
+- Historical reconciliation.
+- Findings and conclusions.
 
-Subagents may perform bounded mechanical tasks such as source discovery, reference searches, repetitive inventory extraction, structural checks and file comparisons.
+Subagents may perform bounded mechanical tasks such as file discovery, inventory extraction, repetitive consistency checks and reference searches.
 
-Where supported, use equally capable models for delegated tasks.
+Use equally capable models where supported.
 
-The primary model must independently verify every material delegated finding against original evidence.
+The primary model must independently verify material delegated findings against original evidence.
 
-Do not delegate consequential economic or design decisions to a smaller model.
+Do not delegate consequential architectural, economic, implementation or statistical decisions to smaller models.
 
-Report subagent usage, verification methods and any limitations regarding model routing or identity.
+Disclose all subagent usage, verification procedures and limitations regarding model identity or routing.
 
 ============================================================
-1. CONTEXT RECOVERY AND CONTINUITY
+1. CONTEXT RECOVERY AND RESEARCH CONTINUITY
 ============================================================
 
-Read the current canonical versions of the following documents first, in order:
+Read the current canonical versions of these documents first, in order:
 
 1. RESEARCH_ROADMAP.md
 2. RESEARCH_DESIGN_ADDENDUM.md
 3. RESEARCH_DECISION_LOG.md
 
-Expected versions following R03B A/B:
+Expected versions following R03B completion:
 
-- Research roadmap v1.4.
-- Research design addendum v1.2.
-- Research decision log v1.2.
+- Research roadmap v1.5.
+- Research design addendum v1.3.
+- Research decision log v1.3.
 
-Verify current versions rather than assuming these versions remain current.
+Verify current identities rather than assuming these versions remain current.
 
-Then read:
+Then obtain targeted context from:
 
-- RESEARCH_DESK_QUESTIONS.md, expected v1.1.
-- R03B_AB_INVENTORY.md.
-- R03B_AB_DELIVERY.md.
-- R03B_AB_HANDOFF.md.
-- R03B_AB_MANIFEST.json.
-- R03B_AB_PROGRESS.md.
-
-Obtain additional targeted context from the relevant historical research documents, including:
-
-- MARKET_CONVENTION_COVERAGE.md
-- DETERMINISTIC_RULE_INVENTORY.md
-- CURRENT_ARCHITECTURE.md
 - EVALUATION_FRAMEWORK.md
+- BASELINE_REPRODUCTION_REPORT.md
+- BASELINE_MANIFEST.json
+- CURRENT_ARCHITECTURE.md
+- DETERMINISTIC_RULE_INVENTORY.md
+- R02_EXPERIMENT_PROTOCOL.md
+- R02_EXPERIMENT_MANIFEST.json
+- R02_BASELINE_STABILITY_REPORT.md
+- R02_BEDROCK_EQUIVALENCE_REPORT.md
+- R02_DISCREPANCY_ANALYSIS.md
 - RESEARCH_02B_RECONCILIATION_REPORT.md
 - RESEARCH_02B_SUPPLEMENT_REPORT.md
-- Applicable research source modules and existing tests.
+- Relevant R02B and R02B Supplement evidence manifests.
+- RESEARCH_DESK_QUESTIONS.md
+- CONVENTION_SPEC_v1.json
+- CONVENTION_SPEC_v1.md
+- R03B_AB_HANDOFF.md
+- R03B_CD_RESULTS.md
+- R03B_CD_HANDOFF.md
+- R03B_CD_MANIFEST.json
+- R03B_CD_FIXTURES.json
 
-Use D-201 through D-222 as the current prospective owner desk decisions, together with any subsequent explicitly superseding decisions.
+Locate the frozen scoring implementations, saved responses, final outputs, labels, metadata joins, existing analysis scripts and relevant test suites using their authoritative manifests.
 
-Respect the existing research methodology, governance and authorization boundaries.
-
-Do not repeat completed R01, R02, R02B or R03B A/B audits.
+Use existing evidence and code rather than relying on abbreviated historical summaries.
 
 Create a persistent, resumable progress checklist before substantive execution.
 
-Save a non-sensitive copy of this assignment in the authorized research evidence area.
+Save a non-sensitive copy of the assignment within the authorized research evidence area.
 
-Checkpoint progress after each material work package.
+Checkpoint after each material work package.
 
-Recover from context compaction, interruption or ordinary technical failures using the saved assignment and progress evidence.
-
-============================================================
-2. AUTHORIZED SCOPE
-============================================================
-
-You are authorized to:
-
-- Execute Research 03B Workstreams C and D.
-- Create CONVENTION_SPEC_v1.
-- Create a machine-readable market-convention research specification.
-- Generate human-readable documentation from that specification.
-- Create research-only specification validation utilities.
-- Create research-only model-facing instruction rendering utilities and offline previews.
-- Establish a compatible preliminary K1 field vocabulary where necessary.
-- Implement bounded deterministic reference mechanics required to test confirmed conventions.
-- Reuse existing approved calendar and mapping infrastructure where available.
-- Implement and execute critical offline regression tests using invented synthetic examples and authorized non-client test fixtures.
-- Verify consistency with recorded owner decisions.
-- Document the future knowledge-update mechanism.
-- Publish completed research artifacts and update persistent research progress.
-
-The following remain outside scope:
-
-- New parser or experimental inference calls.
-- Synthetic endpoint probes or capability checks.
-- New historical Bloomberg conversation processing.
-- Reprocessing saved raw client conversations.
-- Raw Bloomberg data dumping.
-- Copying client text or other restricted data.
-- Production deployment.
-- Hosted application behavior changes.
-- Changes to shared infrastructure or shared data stores.
-- Editing frozen prompts, parsers, tests, labels, outputs, scorers or results.
-- Full R03 K1 parser implementation.
-- Full R03C scorer implementation.
-- R04 or subsequent experiments.
-- Full R12 production-quality convention library engineering.
-- R13 retrieval experiments.
-
-Keep all new code separately versioned within the authorized research area.
-
-Do not modify existing shared calendar functions or frozen parser behavior.
+Recover from context compaction, timeouts and ordinary technical failures using the saved assignment and existing evidence.
 
 ============================================================
-3. PRIMARY OBJECTIVE AND DESIGN PRINCIPLES
+2. AUTHORIZED SCOPE AND RESTRICTIONS
 ============================================================
 
-The primary business objective is highly accurate and generalizable historical extraction of Agency MBS client inquiries and established trading activity, including transactions executed away from JPM.
+Authorized work includes:
 
-The parser should accurately preserve:
+- Read-only inspection of authorized research artifacts.
+- Offline replay of existing saved model responses and economic records.
+- Offline rescoring of existing development and regression data.
+- Inspection of existing labels and source references where necessary for scoring.
+- Implementation of a separately versioned research scorer v2.
+- Implementation of matching, alignment, diagnostics, metric calculations, reporting and regression tests.
+- Creation and execution of synthetic offline scoring fixtures.
+- Historical compatibility verification.
+- Evaluation of existing outputs under prospective diagnostics where supported.
+- Publication of research results and persistent documentation.
 
-- Genuine client interest.
-- Independent RFQs.
-- Economic package structure.
-- Individual executable legs.
-- TBA program and coupon.
-- Face amounts and units.
-- Historical settlement.
-- Treasury hedge presence and instrument identity.
+Restrictions:
+
+- Zero new parser or research inference calls.
+- Zero synthetic endpoint probes.
+- No inference through Bedrock, LLM Suite or other model endpoints.
+- No new raw Bloomberg data extraction.
+- No new historical conversation sampling.
+- No new labeling exercise.
+- No changes to frozen historical labels.
+- No production or hosted application changes.
+- No shared-store changes.
+- No modification of frozen parsers, prompts, scorers, saved responses, historical reports or manifests.
+- No R03 K1 extraction implementation.
+- No R07A rule-ablation experiments.
+- No R04 or later experiments.
+
+Use existing authorized restricted data locations.
+
+Do not reproduce client text in general-purpose reports, generated documentation, console summaries or unrestricted evidence files.
+
+Where sensitive data are necessary for reproducibility, retain them within the approved restricted environment.
+
+Keep all new code separately versioned.
+
+============================================================
+3. PRIMARY RESEARCH OBJECTIVE
+============================================================
+
+The evaluation engine must allow us to determine:
+
+1. How accurately each LLM interprets the original conversation.
+2. How much information is lost through the extraction contract.
+3. How much mechanical normalization changes representations.
+4. Which semantic processing rules correct model errors.
+5. Which processing rules damage initially correct interpretations.
+6. Whether repair or review improves the final result.
+7. Which market conventions are being correctly applied.
+8. Which model and architecture combination produces the highest economic accuracy.
+9. How much client inquiry or established executed flow is missed, fabricated, duplicated, misclassified or reversed.
+
+The primary business objective remains extraction accuracy and generalization on unseen conversations.
+
+The most important information includes:
+
+- Genuine client inquiries.
+- Independent RFQ identification and grouping.
+- Economic leg structure.
+- Instrument kind.
+- TBA program.
+- Coupon.
+- Face amount or futures contracts.
+- Units.
+- TBA settlement.
 - Client identity.
 - Original inquiry time.
-- Last associated dealer quotation time.
-- Direction where supported.
-- Prices, execution and venue information where supported.
 
-Direction, exact Treasury hedge quantities and secondary pricing information must not unnecessarily destroy otherwise valid TBA economics.
+Preserve importance ordering and existing approved decision rules.
 
-Preserve the applicable existing strict research evaluation policies and supplementary diagnostic metrics.
+Maintain separate visibility into Treasury hedge presence, detailed Treasury economics, client direction, prices, execution and venue.
 
-Management aggregation, portfolio analytics and calculated gross or net business totals remain downstream responsibilities.
+Do not silently weaken strict completeness metrics.
 
-The market-convention specification must support:
-
-1. Accuracy-first interpretation.
-2. Explicit evidence overriding applicable defaults.
-3. Consistent knowledge across future candidate architectures.
-4. Explicit handling of incomplete and ambiguous information.
-5. Clear ownership of economic and mechanical responsibilities.
-6. Incremental introduction of future approved market knowledge.
-7. Reproducibility and versioning.
-8. Evaluation of convention application independently from prompt formatting and mechanical validation.
-
-Do not assume that increasing Python semantic rules necessarily improves accuracy.
-
-Do not assume that deleting all deterministic processing necessarily improves accuracy.
-
-Preserve the open research question comparing LLM-led economic interpretation and hybrid approaches.
+Do not introduce an arbitrary weighted overall accuracy score.
 
 ============================================================
-4. WORKSTREAM C — AUTHORITATIVE CONVENTION SPECIFICATION
+4. WORK PACKAGE A — HISTORICAL ARTIFACT VERIFICATION
 ============================================================
 
-4.1 Establish one authoritative machine-readable specification
+Before relying on historical evidence:
 
-Create CONVENTION_SPEC_v1 in a structured, machine-readable format appropriate for the existing research environment.
+- Identify the authoritative frozen artifact versions.
+- Verify applicable hashes and integrity using the established research conventions.
+- Distinguish byte-identical files from line-ending-only differences and substantive changes.
+- Reconcile the seven previously documented R03B A/B publication discrepancies where relevant to R03C inputs.
+- Verify availability and identity of historical labels, saved responses, final economic outputs and metadata joins.
 
-Prefer a maintainable format such as JSON or YAML, using a documented schema and minimizing unnecessary dependencies.
+Confirm the historical evidence inventory, including:
 
-The machine-readable representation should be the authoritative source for convention content.
+- The 49 archived responses used by the A0 replay.
+- The 294 saved fresh R02 window-runs across the two providers.
+- Original historical v2.9 and v3.3 evaluation artifacts.
+- The 47 reviewed RFQs in DEV-REG.
+- The applicable zero-RFQ and ordinary conversation windows.
 
-Human-readable documentation and model-facing instruction previews should be generated from, or mechanically reconciled against, that source.
+Use authoritative manifests to establish exact counts.
 
-Avoid manually maintaining multiple independent copies of the same economic rule.
+Do not assume that historical artifacts are available merely because earlier reports mention them.
 
-The specification must be usable by future:
+Record any missing intermediate representation or unavailable historical field.
 
-- HYBRID_K1 extraction.
-- DIRECT_LLM extraction.
-- FULL_LLM_REVIEW.
-- SELECTIVE_LLM_REVIEW.
-- INDEPENDENT_DUAL_EXTRACTION.
-- Labeling guidelines.
-- Evaluation diagnostics.
-- Convention-maintenance tools.
-
-Do not hard-code any particular LLM provider into the convention definitions.
-
-4.2 Reconcile the complete existing inventory
-
-Account individually for:
-
-- MC01 through MC38.
-- RC1 through RC4.
-- The 20 additional candidate conventions and assumptions identified in Workstreams A/B.
-- The 22 owner desk decisions D-201 through D-222.
-- Relevant knowledge sources K1 through K8.
-- Applicable prompt-only and Python-only conventions.
-- Existing case-specific corrections.
-- Remaining unresolved scope restrictions.
-
-Reconcile the complete 62-item inventory.
-
-Do not interpret 62 inventory entries as 62 automatically approved reusable conventions.
-
-For each additional candidate, explicitly determine whether it is:
-
-- A genuinely new reusable convention.
-- A refinement of an existing convention.
-- A duplicate.
-- A deterministic mechanical operation.
-- A model or parser implementation assumption.
-- A context-dependent interpretation.
-- A case-specific correction.
-- An unresolved or unsupported assumption.
-- An obsolete or superseded rule.
-
-Preserve existing stable identifiers.
-
-Assign genuinely new market-convention identifiers beginning with MC39 where appropriate and consistent with existing governance.
-
-Maintain explicit mapping from every inventory entry to its final disposition.
-
-4.3 Required convention attributes
-
-Every applicable convention must include:
-
-- Stable convention identifier.
-- Human-readable name.
-- Precise economic statement.
-- Product scope.
-- Package scope.
-- Participant or communication-context scope where relevant.
-- Preconditions.
-- Exceptions.
-- Explicit override hierarchy.
-- Required supporting evidence.
-- Applicable ambiguity handling.
-- Source authority.
-- Source document or decision references.
-- Confirmation status.
-- Effective date or applicable historical period where established.
-- Recording date.
-- Version introduced.
-- Supersession relationship where applicable.
-- LLM-facing instruction.
-- Permitted deterministic processing.
-- Implementation responsibility.
-- Expected output fields.
-- Provenance requirements.
-- At least one positive example.
-- Negative or contrasting example where applicable.
-- Ambiguous example where applicable.
-- Regression-test references.
-- Test implementation status.
-- Relevant evaluation metrics.
-
-Keep unknown effective dates explicitly unknown.
-
-Do not assume that the date a convention was documented is the date it first became economically applicable.
-
-4.4 Convention statuses
-
-Preserve or reconcile the established statuses:
-
-- CONFIRMED.
-- CONTEXT_DEPENDENT.
-- UNRESOLVED.
-- CASE_SPECIFIC.
-- SUPERSEDED where required for lifecycle management.
-
-Keep confirmation, implementation and test status separate.
-
-A documented convention is not necessarily implemented.
-
-An implemented convention is not necessarily validated.
-
-A regression fixture alone is not evidence that an LLM correctly applies a convention.
-
-No unresolved item may become an unconditional model or deterministic default.
+Where historical representations cannot be recovered, do not manufacture them.
 
 ============================================================
-5. CRITICAL ECONOMIC CONVENTIONS
+5. WORK PACKAGE B — MANDATORY HISTORICAL COMPATIBILITY
 ============================================================
 
-Use the full owner decision log as authoritative.
+This is the first mandatory acceptance gate.
 
-The following instructions emphasize areas where Workstreams A/B identified material weaknesses.
+Before introducing new economic scoring conclusions, reproduce the frozen R01 and R02 results.
 
-5.1 U11 — Original quotation order and client direction
+5.1 Frozen baseline reproduction
 
-Highest-priority direction requirement.
+Run the original frozen scorers using the applicable archived inputs.
 
-When an explicitly ordered coupon or agency switch has a package-level direction, bind that direction to the first quoted leg before any canonical sorting.
+Reproduce the four R01 headline results and their stored/joined components, including:
 
-Required examples:
+Frozen v2.9:
+- eval18: 18/18.
+- development29: 24/29 stored and 26/29 joined.
 
-Bid FN 6/5.5:
-- Buy FN 6.
-- Sell FN 5.5.
+Frozen v3.3:
+- eval18: 17/18.
+- development29: 23/29 stored and 24/29 joined.
 
-Offer FN 6/5.5:
-- Sell FN 6.
-- Buy FN 5.5.
+Confirm exact definitions and denominators from the authoritative reports.
 
-Bid FN 5.5/6:
-- Buy FN 5.5.
-- Sell FN 6.
+5.2 R02 reproduction
 
-Offer FN 5.5/6:
-- Sell FN 5.5.
-- Buy FN 6.
+Reproduce the applicable per-run and aggregate results for:
 
-Preserve original quotation position and instrument identity.
+- A0 historical archived replay.
+- A1 fresh LLM Suite runs.
+- A2 fresh Bedrock runs.
 
-Explicit individual leg directions override inferred orientation.
+Expected headline compatibility checks include:
 
-A subsequent normalized representation must not reverse the underlying economic directions.
+A0:
+- 42/47 stored.
+- 44/47 joined.
 
-Preserve confirmed conventional orientation for rolls and butterflies within their applicable scope.
+A1:
+- Stored and joined run results of 41, 40 and 41, subject to the authoritative evidence.
 
-Do not broadcast a single reported direction onto every package leg.
+A2:
+- Stored run results of 41, 42 and 41.
+- Joined run results of 42, 43 and 42.
 
-Reconcile this requirement against historical MC07, MC08, MC09, MC14, MC15, MC16, MC24 and RC-14 findings.
+Reproduce the applicable P1-P11 metrics, including R02B supplementary volume evidence where definitions and historical artifacts support reproduction.
 
-5.2 U20 — Shared face quantities
+Reproduce precision, recall, extras, duplicates, direction errors and operational failure counts.
 
-Highest-priority quantity requirement.
+Preserve the original independent definitions of each metric and applicable reporting unit.
 
-For coupon swaps, agency swaps and dollar rolls, propagate a single specified face amount to the other leg unless contrary economic evidence exists.
+Do not rely only on aggregate totals.
 
-Required examples:
+Compare individual RFQ verdicts, economic rows, matched identities, field-level results and failure classifications where historically available.
 
-60mm FN 6/5.5 switch = 60mm versus 60mm.
-60mm FN 6 vs FN 5.5 = 60mm versus 60mm.
-FN 6 vs 60mm FN 5.5 = 60mm versus 60mm.
-60mm G2/FN 5.5 = 60mm versus 60mm.
-60mm FN 5.5 Dec/Jan roll = 60mm versus 60mm.
+5.3 Scorer v2 historical compatibility mode
 
-60mm FN 6 vs 45mm FN 5.5 = 60mm versus 45mm.
+Implement an explicit compatibility mode within the new separately versioned scorer.
 
-Explicit unequal amounts always prevail.
+It must reproduce the applicable historical results under the original definitions.
 
-Preserve approximate or range qualification where applicable.
+The historical compatibility pathway must be capable of being rerun independently.
 
-A convention-derived second face must retain its supporting convention ID.
+Do not simply hard-code historical results or return stored summary numbers.
 
-Never propagate TBA face amounts to Treasury hedge legs or unrelated basket rows.
+Do not replace the frozen scoring implementation.
 
-Workstream A/B identified direct conflicts with historical prompt instructions and a frozen Python regression expectation.
+Where practical, independently calculate compatibility results and check against the original scorer.
 
-Preserve the frozen test unchanged.
+5.4 Compatibility acceptance gate
 
-Create separately versioned prospective regression cases reflecting the new owner decision.
+Require exact reproduction of historical counts and verdicts, subject only to documented numerical representation tolerances for derived floating-point values.
 
-Document the historical incompatibility explicitly.
+Every discrepancy must be traced to its cause.
 
-5.3 U2 and U13 — Treasury hedge recognition
+Diagnose and correct defects introduced by the new implementation.
 
-Recognize an economically associated TBA versus Treasury inquiry as a basis or hedged transaction even when the Treasury quantity is missing.
+Never alter frozen protocol decisions, labels or historical economic records to achieve agreement.
 
-Preserve the underlying TBA package structure independently of hedge presence.
+If a genuine historical artifact inconsistency prevents exact reproduction:
 
-Represent separately:
+- Preserve the discrepancy.
+- Quantify affected cases and metrics.
+- Document evidence.
+- Continue independent authorized implementation and testing.
+- Do not claim historical compatibility or issue dependent prospective scoring conclusions until the gate passes.
 
-- Instrument kind.
-- Executable or reference role.
-- Hedge association.
-- Quantity.
-- Unit.
-- Direction.
-- Evidence and provenance.
+If compatibility passes, proceed immediately to the remaining work packages without requesting further owner confirmation.
 
-Do not suppress otherwise valid TBA economics because Treasury details are incomplete.
+============================================================
+6. WORK PACKAGE C — VERSIONED SCORER V2 ARCHITECTURE
+============================================================
 
-A Treasury-only inquiry is not a TBA transaction.
+Implement a modular, reusable, research-only evaluation engine suitable for R03 and subsequent phases.
 
-An unrelated Treasury discussion or explicitly pricing-only reference must not automatically become a hedge.
+Separate:
 
-For mixed-direction TBA packages:
+- Input and artifact adapters.
+- Historical compatibility.
+- Future K1 economic representation adapters.
+- Event and leg matching.
+- Economic field comparison.
+- Evidence-state evaluation.
+- Stage-level comparison.
+- Error classification.
+- Convention attribution.
+- Volume calculations.
+- Aggregation and reporting.
+- Statistical comparison interfaces.
 
-- Preserve explicit Treasury instructions.
-- Leave unsupported hedge directions unknown.
-- Do not calculate missing hedge quantities from assumed DV01 neutrality.
-- Do not automatically oppose the primary TBA leg.
+Avoid coupling the evaluation engine to one LLM provider, parser version or architecture.
 
-Apply confirmed simple hedge opposition only within applicable scope.
+Use the current K1 preliminary vocabulary and R03B specification where appropriate.
 
-Keep historical C03-RFQ01 adjudication isolated where necessary.
+Do not require completion of K1 extraction implementation before scorer v2 can be developed and validated using structured fixtures.
 
-5.4 U8 — Historical FRONT settlement
+Keep the evaluator independent from the candidate parser.
 
-Reuse the existing historical SIFMA calendar infrastructure and customized next-applicable-day function located during Workstreams A/B.
+Avoid sharing economic interpretation logic in a manner that could make parser errors automatically pass evaluation.
 
-The project owner's confirmed convention is:
+Where deterministic utilities are shared, document ownership and independently verify expected outcomes using reference fixtures.
 
-FRONT rolls to the next settlement month on the next applicable day following notification date for the corresponding product class.
+============================================================
+7. WORK PACKAGE D — STAGE-LEVEL ECONOMIC ATTRIBUTION
+============================================================
 
-The notification date itself remains in the existing FRONT month.
+Implement the stage model established in the current design addendum.
 
-Workstreams A/B identified that a commonly used existing function may advance on notification day.
+Stage 1:
+Submitted prompt, convention version and effective configuration.
 
-Do not reuse that conflicting behavior silently.
+Stage 2:
+Raw model response.
 
-Inspect the precise implementation and dependencies.
+Stage 3:
+Decoded proposal.
 
-Where necessary, create a separately versioned research-only wrapper or reference resolver using the existing calendar and customized scheduling primitives.
+Stage 4A:
+Raw economic output.
 
-Do not modify shared functions.
+Stage 4B:
+Mechanically normalized economic output.
 
-Validate:
+Stage 5:
+Semantic verification and reconstruction.
 
-- Before notification date.
-- Notification date itself.
-- First applicable day following notification.
-- Weekends.
-- Holidays.
-- Customized schedule exceptions.
-- Different product classes.
-- Year boundaries.
-- Explicit settlement overrides.
-- Missing calendar coverage.
+Stage 6:
+Final stored economic record.
 
-Use existing authorized calendar data where available.
+Stage 7:
+Joined economic record.
 
-Synthetic calendars may be used for isolated unit tests but must not be presented as verification of actual historical calendar coverage.
+Stage 8:
+Comparison with reviewed labels.
 
-Missing historical coverage must produce an explicit unresolved state or diagnostic rather than a guessed month.
+7.1 Consistent economic projection
 
-5.5 U7 — Flexible month interpretation
-
-Support flexible month abbreviations without requiring a complete closed dictionary of client expressions.
-
-LLM interpretation determines the intended month identity when linguistic context is needed.
-
-Deterministic processing may validate chronology and resolve supported year transitions.
-
-December 2026 / January means December 2026 / January 2027.
-
-December 2026 / March means December 2026 / March 2027.
-
-December 2025 / March means December 2025 / March 2026.
-
-Do not assume that all rolls use adjacent months.
-
-Do not silently coerce ambiguous or contradictory month expressions.
-
-5.6 U1 and U12 — Genuine client intent
+Stages 4B and 6 must use the same economic projection logic and comparable field sets.
 
 Distinguish:
 
-- Genuine client inquiry.
-- Genuine actionable client bid or offer.
-- Dealer inventory or axe.
-- Market commentary.
-- Dealer-initiated interest subsequently accepted by a client.
-- Authorized intermediary relay.
-- Manually pasted client conversation.
+- Representation normalization.
+- Explicit deterministic arithmetic.
+- Confirmed market convention application.
+- Economic interpretation.
+- Semantic reconstruction.
+- Removal and rejection.
+- Repair.
+- Metadata enrichment.
 
-Capture underlying client, speaker, poster and initiation role separately where applicable.
+Stage 4B must remain representation-only under the approved design.
 
-A dealer axe alone must never establish client demand.
+Do not treat numeric-string conversion, equivalent identifiers, case normalization or equivalent month representations as economic improvements.
 
-5.7 U15 — Temporal semantics
+Do not introduce missing economic defaults or concealed scale adjustments in stage 4B.
 
-Preserve:
+Preserve original values, units, scales and settlement-year information.
 
-- First usable sized inquiry time.
-- Last associated dealer quotation time.
-- Execution time where established.
-- Manual posting time where applicable.
-- Relevant original source clocks and timezone.
+7.2 Field-level history
 
-The last associated dealer quotation defines the owner's inquiry close-time measure.
+Record stable record and leg identities wherever available.
 
-Intermediate quote refreshes do not need independent structured economic records.
+Where raw and final records are not one-to-one, preserve explicit lineage including:
 
-Do not create new RFQs from ordinary quote refreshes.
+- Split.
+- Merge.
+- Removal.
+- Reclassification.
+- Correction.
+- Duplicate suppression.
+- Supersession.
+- Repaired proposals.
 
-Do not assign unrelated subsequent quotations to an earlier inquiry.
+Implement ordered field-level action history consistent with the design addendum.
 
-Keep the optional first dealer quote timestamp distinct from mandatory owner requirements.
+Include applicable rule IDs, convention IDs, source and target stages and before/after values.
 
-5.8 U9 and U21 — Execution outcomes
+Distinguish every observed field action from inferred attribution.
 
-Reconcile owner definitions with older execution conventions.
+7.3 Benefit and damage
 
-COVERED means JPM ranked second.
+For each applicable processing stage, rule and architecture, quantify separately:
 
-A reported did-not-cover or DNC competitive outcome corresponds to TRADED_AWAY under the owner's confirmed convention.
+- Incorrect or missing becoming correct.
+- Correct becoming incorrect.
+- Correct becoming missing.
+- Incorrect becoming a different incorrect value.
+- Missing remaining missing.
+- Unsupported value introduced.
+- Unsupported value removed.
+- Correct economic value preserved.
 
-Distinguish historical outcome reporting from prospective instructions, conditions or cancellations.
+Report gross benefit and gross damage as well as net effect.
 
-Preserve:
+Do not allow net improvement to conceal damage to previously correct records.
 
-- Raw outcome wording.
-- Quote ranking.
-- Normalized business outcome.
-- Execution evidence.
-- Execution venue.
-- Inquiry quantity.
-- Executed quantity.
+Count final headline economic losses once per appropriate evaluation unit while retaining the full intervention chain.
 
-Do not infer unsupported execution details.
+A field changed several times must preserve intermediate transitions without double-counting the headline loss.
 
-5.9 Remaining desk decisions
+7.4 Missing historical stages
 
-Fully incorporate U3, U4, U5, U6, U10, U14, U16, U17, U18, U19 and U22 using current authoritative owner decisions.
+Historical saved outputs may not expose every intermediate stage.
 
-Ensure the specification preserves:
+Use explicit unavailable-stage indicators.
 
-- Supported Treasury identity or tenor.
-- Approximate quantities without invented allocation.
-- Standardized spread orientation independent of direction.
-- Individual leg-level quantities.
-- Raw and normalized instrument identities.
-- Correction lineage.
-- Range-based interest.
-- Five-leg constraint without truncation.
-- Contextual program defaults.
-- Instrument-specific numeric units.
-- Separation of parser responsibilities from management aggregation.
+Do not present inferred historical processing traces as directly observed evidence.
+
+Where attribution is uncertain, record the uncertainty.
 
 ============================================================
-6. KNOWLEDGE DELIVERY AND RESPONSIBILITY ALLOCATION
+8. WORK PACKAGE E — RFQ AND ECONOMIC LEG MATCHING
 ============================================================
 
-6.1 Assign explicit implementation ownership
+Implement robust row-aware comparison suitable for:
 
-Classify each convention or processing operation using the established responsibility categories:
+- Multiple RFQs in one message.
+- Independent basket rows.
+- Multi-leg packages.
+- Reordered legs.
+- Corrections and revisions.
+- Duplicate and reposted inquiries.
+- Partial reconstructions.
+- Missing and extra legs.
+- Reference versus executable instruments.
 
-- MECH.
-- ECON.
-- CONV.
-- FILTER.
+Preserve frozen ID-only and row-aware historical behavior in compatibility mode.
 
-For each applicable item, identify the permitted responsibilities of:
+For prospective evaluation, implement the approved deterministic matching and alignment methodology.
 
-- LLM extraction.
-- Mechanical validator.
-- Confirmed deterministic convention processing.
-- Explicitly declared hybrid semantic rule group.
-- LLM reviewer.
-- Downstream analytics.
+Use trusted identifiers, source-message anchors, row identities, lineage and other appropriate stable evidence.
 
-Do not reproduce the existing v2.9 semantic verifier under a new name.
+Where multiple possible assignments exist, use a reproducible globally consistent assignment procedure where justified.
 
-A deterministic operation requiring fresh interpretation of unrestricted conversation text must not be silently classified as mechanical validation.
+Avoid greedy alignment that changes results with row ordering.
 
-Keep DIRECT_LLM mechanically validated.
+Do not match primarily on the economic field being evaluated.
 
-Keep any additional HYBRID_K1 semantic processing explicitly identified and independently measurable.
+Do not allow incorrect economics to disappear through favorable rematching.
 
-6.2 Establish minimum K1-compatible vocabulary
+Retain unmatched reviewed records and unmatched predictions explicitly.
 
-Define the preliminary vocabulary required to represent the confirmed conventions.
+Record ambiguous matching situations and sensitivity where material.
 
-Include compatible representations for:
+Verify matching invariance to harmless permutations of predicted record order.
 
-- Stable economic event and leg identities.
-- Original quoted position.
-- Canonical position where applicable.
-- Package structure.
-- Hedge association and instrument role.
-- Quantities, units and approximation.
-- Absolute and relative directions.
-- Historical settlement and unresolved relative settlement tokens.
-- Client, speaker, poster and initiation roles.
-- Relevant timestamps.
-- Execution states.
-- Evidence references.
-- Provenance.
-- Uncertainty and validation status.
+Validate at minimum:
 
-Use the current K1 design as the governing reference.
-
-Avoid prematurely freezing the complete K1 contract.
-
-Do not implement the R03 extraction pipeline in this assignment.
-
-6.3 Generate model-facing instruction previews
-
-Implement a lightweight research-only deterministic rendering mechanism that produces a model-facing convention instruction preview from the authoritative specification.
-
-The purpose is to demonstrate that confirmed knowledge can be delivered consistently without manually maintaining separate prompt copies.
-
-Requirements:
-
-- Stable ordering.
-- Convention IDs.
-- Clear preconditions and exceptions.
-- Explicit override hierarchy.
-- Ambiguity instructions.
-- No reference to frozen case IDs as economic shortcuts.
-- No historical client text.
-- No generalization of case-specific corrections.
-- No unconditional unresolved defaults.
-- Reproducible rendering with version and identity information.
-
-Produce at least one full applicable research instruction preview.
-
-Distinguish the future controlled-comparison strategy from later optional retrieval strategies.
-
-A rendered preview is not proof of actual serialized-request inclusion or successful model interpretation.
-
-Do not make inference calls.
-
-Record how R03 should subsequently verify actual delivery through the request construction path.
+- Reversed leg order.
+- Same instrument repeated in distinct RFQs.
+- Unequal package faces.
+- Independent basket rows.
+- Corrected inquiries.
+- Duplicate posts.
+- Missing second switch legs.
+- Treasury references incorrectly emitted as executable legs.
+- Multiple predictions competing for one reviewed RFQ.
 
 ============================================================
-7. CONTINUOUS KNOWLEDGE MAINTENANCE
+9. WORK PACKAGE F — ECONOMIC METRICS
 ============================================================
 
-The owner intends to review new unseen conversations over time and add reusable market conventions when recurring errors are identified.
+9.1 Existing P1-P11 metrics
 
-The long-term objective is automatic incorporation of newly approved market knowledge without repeated manual changes across independent prompts and parser versions.
+Retain the exact applicable definitions from EVALUATION_FRAMEWORK.md and subsequent approved prospective refinements.
 
-Design CONVENTION_SPEC_v1 to support this requirement from inception.
+Publish a metric dictionary with:
 
-7.1 Knowledge lifecycle
+- Identifier.
+- Business interpretation.
+- Numerator.
+- Denominator.
+- Unit of analysis.
+- Eligibility.
+- Missing-value treatment.
+- Unknown-value treatment.
+- Applicable stages.
+- Applicable product scope.
+- Decision or diagnostic status.
 
-Document how the future system will support:
+Keep strict flow completeness visible for stored and joined economics.
 
-1. Discovery of recurring extraction errors.
-2. Identification of missing, conflicting or incomplete knowledge.
-3. Addition of proposed conventions or amendments.
-4. Source authority and owner confirmation.
-5. Conflict detection and validation.
-6. Generation of new instruction content.
-7. Regression testing.
-8. Approved activation.
-9. Version recording and propagation.
-10. Rollback and reproducible replay.
+Report applicable metrics as both counts and rates.
 
-7.2 Demonstrate an incremental update offline
+Distinguish RFQ counts, conversation counts, leg counts, field counts, window counts and repeated run observations.
 
-Using temporary, synthetic research fixtures:
+9.2 P12 — TBA-core completeness
 
-- Create a copy of the authoritative specification.
-- Introduce an invented representative convention or amendment.
-- Demonstrate that specification validation recognizes the update.
-- Demonstrate that the generated model-facing instruction changes automatically.
-- Demonstrate that unrelated conventions remain stable.
-- Demonstrate that a conflicting or unresolved change is detected or safely excluded.
-- Demonstrate rollback or prior-version reproducibility.
+Implement the approved additional diagnostic metric.
 
-Do not insert invented conventions into the authoritative published specification.
+A matched RFQ is TBA-core complete when all expected TBA legs are present and correct on:
 
-Do not classify the experiment as successful LLM learning.
+- Program.
+- MBS coupon.
+- Historical settlement.
+- Face amount.
+- Unit.
+- TBA leg count.
 
-The objective is to verify the knowledge-maintenance and instruction-generation mechanism.
+Apply the current approved detailed definition.
 
-7.3 Scope separation
+Treasury detail, client and inquiry-time requirements remain separately visible in strict completeness and their own applicable metrics.
 
-R03B provides a research-grade specification and proof of the proposed maintenance approach.
+Report:
 
-R12 remains responsible for comprehensive library engineering, production-quality maintenance and complete test coverage.
+- P12 numerator and denominator.
+- P12 rate.
+- P1 on the same eligible TBA population for a meaningful paired comparison.
+- Decomposition of the P12 versus P1 gap.
+- Corresponding TBA-core precision or appropriate extra-record diagnostics.
 
-R13 remains responsible for comparing static, library-generated and dynamically retrieved knowledge delivery.
+Examples of gap causes include:
 
-R16 remains responsible for approved production integration.
+- Missing Treasury hedge.
+- Incorrect Treasury identity.
+- Missing or incorrect client.
+- Missing or incorrect inquiry time.
+- Package structure mismatch.
 
-Do not prematurely implement production synchronization, continuous ingestion services, deployment systems or RAG.
+P12 remains diagnostic unless a future explicitly predeclared protocol promotes it.
 
-7.4 Leakage protection
+Do not weaken P1.
 
-Future reviewed examples used to develop or improve conventions become development evidence.
+9.3 Additional business diagnostics
 
-Do not use protected validation or TEST-FINAL cases as retrievable examples or prompt-training material.
+Provide separately identifiable diagnostics for:
 
-Preserve evaluation independence.
+- Correct outright versus hedged TBA classification.
+- Treasury hedge presence detection.
+- Treasury hedge quantity when known.
+- Correct base package structure.
+- Original quoted-leg direction.
+- Shared-face convention application.
+- Inquiry start-time accuracy.
+- Inquiry close-time accuracy.
+- Dealer-originated versus client-originated classification.
+- Inquiry versus established execution classification.
+
+Clearly label new diagnostics and avoid silently changing historical primary metrics.
+
+9.4 Evidence and label states
+
+Keep these distinct:
+
+- Reviewed known.
+- Reviewed unknown.
+- Unreviewed.
+- Ambiguous reviewed label.
+- Evidence unavailable in supplied context.
+- Predicted unsupported value.
+- Predicted missing value.
+- Verified and unverified claims.
+
+Implement evidence-conditional field accuracy according to the approved methodology.
+
+Do not award correctness for unsupported guesses on reviewed-unknown fields.
+
+Do not penalize unreviewed information as if authoritative ground truth existed.
+
+Preserve full-record completeness and evidence-conditional accuracy separately.
+
+Implement insufficient_review_with_failures alongside the frozen verdict wherever applicable.
+
+Never allow insufficient review to silently conceal established economic errors.
 
 ============================================================
-8. WORKSTREAM D — CRITICAL OFFLINE REGRESSION SUITE
+10. WORK PACKAGE G — ERROR CLASSIFICATION
 ============================================================
 
-Create an executable, research-only offline regression suite for critical confirmed conventions.
+Implement the approved two-axis error taxonomy.
 
-The suite must be repeatable and require zero model calls.
-
-8.1 Test structure
-
-Use separately identifiable test categories.
-
-Category A — Specification integrity
-
-Verify schema validity, stable IDs, required fields, applicable references, supported statuses, duplicate identifiers, invalid supersession relationships and conflicting active rules.
-
-Category B — Instruction delivery integrity
-
-Verify that applicable confirmed conventions, exceptions and ambiguity handling appear in generated instruction content.
-
-Verify that excluded, case-specific, unresolved and superseded rules do not become unconditional active defaults.
-
-Category C — Deterministic mechanics
-
-Test permitted mechanical operations using structured synthetic inputs.
-
-Examples include:
-
-- Calendar rollover and year resolution.
-- Explicit unit conversion.
-- Instrument normalization where mappings are verified.
-- Preservation of leg identity through sorting.
-- Consistency of structured direction relationships.
-- Quantity and approximation preservation.
-- Detection of prohibited field combinations.
-- Non-truncating over-cap handling.
-
-Category D — Convention application on structured proposals
-
-Where confirmed deterministic convention application is permitted, test behavior against independently specified expected economic outcomes.
-
-Preserve the distinction between shared mechanics and architecture-specific convention application.
-
-Do not build an unrestricted semantic parser or regex-based second extraction engine merely to pass these tests.
-
-Category E — Future LLM behavioral fixtures
-
-Create synthetic natural-language Bloomberg-style scenarios with explicit expected economic outputs.
-
-These fixtures will be executable against future R03 extraction models.
-
-In the current assignment, validate their structure and expected-answer consistency without invoking a model.
-
-Clearly label their LLM behavior as NOT YET TESTED.
-
-8.2 Test design principles
-
-For every critical convention where applicable, include:
-
-- Positive examples.
-- Negative examples.
-- Explicit overrides.
-- Ambiguous examples.
-- Boundary conditions.
-- Equivalent wording variations.
-- Interactions with other conventions.
-
-Use meaningful independently defined expected results.
-
-Do not derive expected answers with the same implementation being tested.
-
-Do not use circular tests that merely confirm an output matches itself.
-
-Use synthetic examples only.
-
-Do not expose real client conversations or teach the model frozen benchmark case identities.
-
-8.3 Required interaction tests
-
-Give special attention to interactions between multiple conventions.
-
-Include at least:
-
-A. Reversed quotation order plus shared face.
-
-Example:
-"Bid 60mm FN 5.5/6."
-
-Expected:
-- FN 5.5 Buy 60mm.
-- FN 6 Sell 60mm.
-- Directions preserved through canonical ordering.
-
-B. Unequal coupon swap plus Treasury hedge.
-
-Example:
-"Bid 260mm FN 5.5 vs offer 215mm FN 6 with 1015 TY."
-
-Expected:
-- Preserve unequal TBA face amounts.
-- Preserve explicitly stated client TBA directions.
-- Recognize Treasury hedge.
-- Preserve 1015 contracts.
-- Unsupported TY direction remains unknown.
-
-C. Single-size coupon switch plus unspecified Treasury hedge quantity.
-
-Expected:
-- Equal TBA faces under U20.
-- Recognize Treasury hedge under U2.
-- No fabricated Treasury quantity.
-
-D. Dealer-originated offer followed by genuine client acceptance.
-
-Expected:
-- Dealer message alone is ineligible.
-- Subsequent attributable client acceptance establishes applicable interest.
-- Execution evidence evaluated separately.
-
-E. Dealer axe inside a window containing a genuine RFQ.
-
-Expected:
-- Preserve the genuine RFQ.
-- Do not emit an additional client inquiry from the dealer axe.
-
-F. Historical FRONT on notification day versus next applicable day.
-
-Expected:
-- Existing FRONT retained on notification day.
-- Next settlement becomes FRONT on the customized next applicable day.
-
-G. Correction, refresh and manual repost.
-
-Expected:
-- Preserve one economic inquiry.
-- Use corrected economic terms.
-- Preserve original start.
-- Preserve last associated dealer quotation as close.
-- Do not substitute manual posting time.
-
-H. COVERED versus did-not-cover.
-
-Expected:
-- Preserve distinct ranking and normalized business outcomes.
-- No invented execution quantity or venue.
-
-I. Combined TBA, Treasury, futures and price tokens.
-
-Expected:
-- Distinguish face, contracts, coupon, price and spread tokens.
-- No blanket scaling.
-- No conversion of futures contracts into USD face.
-
-J. More than five proposed executable legs.
-
-Expected:
-- Independent inquiries remain separate.
-- Indivisible ambiguous package remains unresolved.
-- No economic leg is silently truncated.
-
-8.4 Test reporting
-
-Report exact counts by:
-
-- Test category.
-- Convention ID.
-- Positive, negative and ambiguous cases.
-- Executed and passed.
-- Executed and failed.
-- Blocked by missing data or infrastructure.
-- Deferred to live model testing.
-- Deferred to later research phases.
-
-A structurally valid future LLM fixture must not be counted as a passed model-behavior test.
-
-Explain all meaningful test failures.
-
-Resolve new-code defects within authorized scope.
-
-Do not modify frozen tests to obtain a passing result.
-
-============================================================
-9. RESEARCH QUALITY AND ARCHITECTURAL SAFEGUARDS
-============================================================
-
-The existing R03B A/B audit established that:
-
-- Knowledge available to the development assistant does not automatically reach the extraction model.
-- Some historical prompt variants contradict newly confirmed owner conventions.
-- The frozen verifier can damage correct economic interpretations.
-- Historical FRONT resolution may conflict with the new desk rule.
-
-The new specification must address these design risks.
-
-Explicitly distinguish the following claims:
-
-1. The convention exists in an authoritative specification.
-2. The convention can be rendered into model-facing instructions.
-3. The convention is included in an actual serialized request.
-4. The model understands and applies the convention.
-5. Subsequent processing preserves or improves the economic result.
-6. The behavior generalizes to unseen conversations.
-
-Workstreams C/D may establish the first two and applicable offline mechanical behavior.
-
-Later authorized inference and evaluation phases must establish the remaining empirical claims.
-
-Do not claim an improvement in parsing accuracy on the basis of documentary or offline fixture coverage alone.
-
-Preserve the existing hypotheses concerning knowledge delivery, conditional application and interaction with model capability.
-
-============================================================
-10. PERSISTENT DELIVERABLES
-============================================================
-
-Publish a compact, maintainable set of artifacts consistent with existing naming conventions.
-
-Expected deliverables:
-
-1. CONVENTION_SPEC_v1 machine-readable authoritative specification.
-
-2. CONVENTION_SPEC_v1.md or equivalent generated human-readable reference.
-
-3. Specification schema and validation utilities.
-
-4. Research-only instruction renderer and rendered preview.
-
-5. Critical offline regression suite and synthetic future LLM fixtures.
-
-6. Convention-to-owner-decision and inventory-disposition mapping.
-
-7. Coverage and test-results report.
-
-8. R03B completion and R03 implementation handoff report.
-
-9. Evidence manifest and completed progress checklist.
-
-10. Updated persistent roadmap, design addendum and decision log where necessary.
-
-Consolidate documents where sensible.
-
-Avoid maintaining multiple independent copies of the same rule.
-
-Use the established canonical Hydra-first publication procedure.
-
-Use LF line endings, verify the local mirror byte-for-byte and record applicable raw and normalized SHA-256 identities.
-
-Preserve superseded published versions according to existing governance.
-
-Check references, imports, file locations and reproducibility.
-
-============================================================
-11. COMPLETION CRITERIA
-============================================================
-
-Before concluding, verify that:
-
-- Every existing MC01–MC38 and RC1–RC4 entry is accounted for.
-- All 62 inventory entries have an explicit disposition.
-- All 22 desk decisions map to applicable specifications, policies or scoped exclusions.
-- No historical case-specific correction becomes a general economic rule.
-- No unresolved convention silently becomes an active default.
-- Material conflicts identified in A/B are addressed or explicitly isolated.
-- Every critical convention has appropriate future test coverage.
-- Applicable executable offline tests have been run.
-- Specification validation and instruction rendering are reproducible.
-- Original quoted direction survives canonical reordering.
-- Equal-face assumptions remain correctly scoped.
-- Missing Treasury details do not erase supported TBA information.
-- Historical rollover behavior follows the current owner decision.
-- Knowledge-update behavior is demonstrated offline.
-- No unauthorized parser inference or endpoint calls occurred.
-- No frozen evidence was modified.
-
-Apply the current formal R03B completion requirements.
-
-If an isolated unresolved mapping, missing calendar coverage or historical case ambiguity does not prevent unrelated completion, record its scope and downstream limitations.
-
-Distinguish completion of the R03B research specification from future empirical validation.
-
-Do not declare R03B fully complete if a genuinely mandatory requirement remains unmet.
-
-Do not reopen completed prior research phases for unrelated issues.
-
-============================================================
-12. EXECUTION AND USER INTERACTION
-============================================================
-
-The project owner wants a streamlined workflow with minimal manual intervention.
-
-Execute the complete authorized assignment.
-
-Do not stop after producing a plan or partial implementation.
-
-Resolve routine engineering problems, missing references, broken local paths and ordinary testing failures independently within scope.
-
-Use the recorded business decisions instead of repeatedly asking previously resolved questions.
-
-Only involve the owner when a consequential unresolved market convention, genuine authorization boundary or technical blocker requires intervention.
-
-If isolated issues can be safely deferred, document them and continue unaffected work.
-
-Bundle remaining material questions into one concise final list.
-
-Maintain persistent progress throughout execution.
-
-Avoid unnecessary supporting documents and additional supplementary design cycles.
-
-============================================================
-13. FINAL RESPONSE
-============================================================
-
-Provide a concise executive completion report suitable for review without opening every underlying research document.
+Preserve existing E01-E16 cause codes.
 
 Include:
 
-A. Overall completion status for Workstreams C/D and R03B.
+E17 — Output mechanism or schema-induced error.
+E18 — Repair-induced error.
 
-B. Principal findings and any material qualification.
+Implement the approved X01-X15 outcome classes, including:
 
-C. Convention inventory reconciliation:
-- Existing conventions.
-- Newly confirmed conventions.
-- Candidate assumptions.
-- Merged or duplicate entries.
-- Superseded entries.
-- Outstanding unresolved items.
+- Missing RFQ.
+- Missing economic leg.
+- Missing field.
+- Incorrect value.
+- Fabricated value.
+- False-positive inquiry.
+- Misattributed inquiry.
+- Duplicate inquiry.
+- Incorrect grouping.
+- Reversed direction.
+- Unsupported direction.
+- Unsupported execution.
+- Inapplicable attribute.
+- Evidence incompatibility.
+- Operational failure.
 
-D. Confirmation of how all 22 owner decisions were incorporated.
+Use the latest approved definitions, including primary and associated outcomes and contributing causes.
 
-E. Three representative examples showing the resulting structured specification and corresponding generated model-facing instruction.
+Record the earliest supported failure stage.
 
-Prefer:
-- Reversed coupon swap direction.
-- Single-size coupon swap.
-- TBA versus Treasury with missing hedge quantity.
+Keep additional contributing causes separately identifiable.
 
-F. Offline test results by category, including exact counts and limitations.
+Where attribution is unresolved, preserve that state rather than inventing certainty.
 
-G. Historical calendar and customized next-day verification results.
+Distinguish false-positive inquiries in:
 
-H. Knowledge-maintenance demonstration, including automatic instruction regeneration and rollback.
+- Zero-RFQ windows.
+- Windows containing genuine RFQs.
 
-I. Evidence that the specification remains compatible with future DIRECT_LLM and HYBRID_K1 comparisons.
+Ensure denominators and deduplication rules prevent counting the same economic loss repeatedly.
 
-J. Remaining implementation risks and material desk questions only.
+Demonstrate classification using relevant documented historical examples where evidence permits.
 
-K. Published deliverables and integrity verification.
+============================================================
+11. WORK PACKAGE H — MARKET-CONVENTION EVALUATION
+============================================================
 
-L. Recommended next bounded assignment, including whether R03C or R03 implementation should proceed next under the existing roadmap.
+Integrate evaluation support for the R03B authoritative convention specification.
+
+Account for all 49 specification entries, including MC01-MC45 and RC1-RC4.
+
+Use the authoritative specification rather than independently rewriting market conventions.
+
+For each convention, distinguish:
+
+1. Whether the convention is applicable.
+2. Whether applicability can be established from reviewed evidence.
+3. Whether the convention was delivered to the model, when verifiable.
+4. Whether the raw model proposal applied it correctly.
+5. Whether the final economic record applied it correctly.
+6. Whether Python processing introduced a beneficial or harmful change.
+7. Whether the convention was inappropriately applied outside scope.
+8. Whether abstention or ambiguity was appropriate.
+
+Implement convention-level reporting capable of distinguishing:
+
+- Correct application.
+- Omission.
+- Incorrect application.
+- Overapplication.
+- Explicit override respected.
+- Explicit override violated.
+- Correct abstention.
+- Unsupported inference.
+- Insufficient evidence.
+- Not applicable.
+- Delivery unverified.
+
+Distinguish observed convention application from plausible inference based on matching economics.
+
+Do not assume that a correct field proves an LLM consciously followed a particular rule.
+
+Keep raw and final performance separate.
+
+Prioritize the following convention families:
+
+- MC39 original quoted direction.
+- MC40 shared face.
+- TBA versus Treasury hedge classification.
+- Mixed-package Treasury hedge restrictions.
+- Historical FRONT rollover.
+- Flexible month interpretation.
+- Dealer axes and attributable client interest.
+- Inquiry start and close times.
+- Approximate and range quantities.
+- Execution and competitive outcomes.
+
+Use R03B_CD_FIXTURES.json to develop prospective scoring tests.
+
+The 196 existing natural-language model-behavior scenarios remain untested by an LLM.
+
+Scorer tests may use their independently specified expected economic outputs and controlled synthetic prediction errors.
+
+Do not count these as empirical model-behavior results.
+
+============================================================
+12. WORK PACKAGE I — VOLUME AND FLOW ACCURACY
+============================================================
+
+Implement the approved P11 evaluation extensions and related research diagnostics.
+
+These are evaluation responsibilities and must remain outside the extraction parser's business aggregation responsibilities.
+
+12.1 Product and unit separation
+
+Keep separate:
+
+- TBA USD face.
+- Cash Treasury USD face.
+- Treasury futures contract counts.
+
+Never add USD face to futures contract counts.
+
+Do not silently convert futures contracts into face amounts.
+
+12.2 Volume decomposition
+
+For each eligible product family, calculate:
+
+- Expected reviewed volume.
+- Missing inquiry volume.
+- Missing economic-leg volume.
+- Missing quantity volume.
+- Excess or fabricated volume.
+- Duplicate volume.
+- Matched quantity absolute error.
+- Matched quantity relative error.
+
+Calculate volume-weighted absolute error according to the approved definition.
+
+Ensure missing, excess, duplicate and matched errors are not double-counted.
+
+Distinguish total volume accuracy from correct product-bucket attribution.
+
+A correct amount assigned to the wrong product or settlement bucket must remain identifiable as an economic error.
+
+12.3 Flow views
+
+Provide separate evaluation views for:
+
+- Unsigned inquiry flow.
+- Signed inquiry flow with reviewed known direction.
+- Established executed flow.
+
+For signed flow, distinguish:
+
+- Reversed direction.
+- Missing direction.
+- Unsupported direction.
+- Unknown reviewed direction.
+
+A correctly sized 200mm leg with reversed direction creates 400mm of absolute signed error, while its gross inquiry quantity remains 200mm.
+
+Preserve individual leg quantities as the underlying evidence.
+
+Respect the new U6 and U22 owner decisions.
+
+Do not manufacture a management headline package amount.
+
+Where earlier planned aggregation views remain useful for research evaluation, clearly label them as analytical diagnostics and avoid presenting them as owner-approved business totals.
+
+12.4 Uncertainty
+
+Do not silently allocate approximate ranges or unknown quantities into exact confirmed totals.
+
+Report excluded counts and eligible coverage.
+
+Avoid division by zero and misleading zero-error claims where denominators are empty.
+
+============================================================
+13. WORK PACKAGE J — NEGATIVE CONTROLS AND REPORTING
+============================================================
+
+Implement negative-control evaluation covering:
+
+- Dealer axes.
+- Market commentary.
+- Broadcasts.
+- Broker advertisements.
+- Withdrawals.
+- Cancellations.
+- Corrections.
+- Duplicate posts.
+- Other reviewed non-inquiries.
+
+Report:
+
+- False-positive incidence per zero-RFQ window.
+- False-positive counts and rates per 100 ordinary windows.
+- Extras inside windows containing genuine inquiries.
+- Volume associated with fabricated inquiries.
+- Appropriate uncertainty intervals.
+
+Retain the distinction between absence of observed errors and sufficient statistical evidence of low error rates.
+
+Support stratified reporting by:
+
+- Dataset and partition.
+- Model and architecture.
+- Stored versus joined economics.
+- Raw versus normalized versus final economics.
+- Product family.
+- Direct versus manually pasted conversations.
+- Ordinary versus targeted selection.
+- Single-RFQ versus multi-RFQ conversations.
+- Conversation, RFQ, leg and field level.
+- With and without the largest basket conversation.
+- Applicable convention and processing-rule identifiers.
+
+Every reported table must make its denominator, sample size, unit of analysis and eligibility clear.
+
+Where the complete cross-product produces sparse or uninformative tables, provide reusable programmatic reporting capability and publish the most decision-relevant views.
+
+============================================================
+14. WORK PACKAGE K — STATISTICAL SUPPORT
+============================================================
+
+Implement applicable evaluation and statistical utilities required by the current approved design.
+
+Support:
+
+- Paired comparisons.
+- Conversation-cluster resampling.
+- Related-conversation grouping.
+- Repeated inference runs kept within the correct dependency structure.
+- Day and room sensitivity analysis where data permit.
+- Separate sampling uncertainty and inference variability.
+- Rate-based differences with explicit units.
+- Predeclared equivalence, non-inferiority and superiority margins.
+- Regression-protection gates.
+- Operational reliability summaries.
+
+Respect the updated R02B Supplement methodology.
+
+Do not treat repeated predictions on the same RFQ as independent reviewed RFQs.
+
+Do not use opportunistic adaptive stopping based on ordinary confidence intervals.
+
+Do not retroactively revise R02 acceptance criteria.
+
+Do not use the 47 DEV-REG RFQs to establish generalization.
+
+Do not initiate new formal model comparisons in this assignment.
+
+Use synthetic known-answer fixtures to verify statistical calculations where actual historical data cannot support a conclusion.
+
+Keep future formal thresholds configurable and separately predeclared.
+
+============================================================
+15. WORK PACKAGE L — OFFLINE REGRESSION AND ADVERSARIAL TESTING
+============================================================
+
+Create a comprehensive executable offline test suite.
+
+Use independently specified expected results.
+
+Avoid circular tests that use the implementation under test to construct its own expected answer.
+
+Include:
+
+A. Historical compatibility tests.
+
+B. Metric numerator and denominator tests.
+
+C. RFQ and leg-matching tests.
+
+D. Missing, extra and duplicate record tests.
+
+E. Mechanical normalization versus economic interpretation tests.
+
+F. Reversed and unsupported direction tests.
+
+G. Known, unknown, ambiguous and unreviewed label tests.
+
+H. Convention application and inappropriate overapplication tests.
+
+I. Signed and unsigned volume tests.
+
+J. Correction and duplicate-lineage tests.
+
+K. Failure-stage and rule-attribution tests.
+
+L. Statistical sanity and reproducibility tests.
+
+M. Empty, sparse, invalid and unavailable-data tests.
+
+N. Record-order permutation and matching invariance tests.
+
+O. Controlled economic corruption tests.
+
+For controlled corruption tests, start with known-correct synthetic predictions and independently introduce one or more changes.
+
+Examples:
+
+- Remove a Treasury hedge.
+- Reverse a correct coupon-swap direction.
+- Swap the two leg positions without changing economics.
+- Change 60mm into 60 dollars.
+- Convert a futures count into an incorrect face amount.
+- Remove the second face of an equal-size switch.
+- Introduce a dealer axe as a false-positive inquiry.
+- Duplicate a basket row.
+- Replace an original inquiry timestamp with a refresh timestamp.
+- Change an established COVERED outcome into an unsupported fill.
+- Corrupt a historical FRONT settlement month.
+- Reject an otherwise valid supported economic field.
+- Introduce an erroneous repair.
+
+Verify that the scorer detects the intended errors with correct economic magnitude, stage and classification.
+
+Distinguish executable test methods, individual assertions, fixture counts and historical comparisons.
+
+Do not inflate reported test counts by treating multiple references to the same assertion as independent tests.
+
+Where organizational test-runner metadata requirements apply, use approved compliant metadata for newly created research files if available.
+
+Report native-runner limitations accurately.
+
+Do not modify unrelated frozen files merely to satisfy runner discovery.
+
+============================================================
+16. HISTORICAL DIAGNOSTIC DEMONSTRATION
+============================================================
+
+After passing the historical compatibility gate, demonstrate the new scorer using existing saved R02 evidence where supported.
+
+Prioritize established cases:
+
+- P12, P17 and P20 direction reversals.
+- M03 event-anchor rejection.
+- P05 valid quantity citation rejection.
+- C06 and T03 citation incompatibility.
+- C02 / R005 Treasury attribute contamination.
+- O01 dealer-axe false positive.
+- T04, O06 and O07 Treasury hedge-direction gaps.
+- O08 basket and row alignment.
+- P15 original inquiry-time uncertainty.
+
+For each applicable case, provide a compact diagnostic trace showing:
+
+- Original supported expectation.
+- Available raw model economics.
+- Mechanically normalized economics.
+- Final stored economics.
+- Joined economics where applicable.
+- Observed processing changes.
+- Outcome classification.
+- Cause classification and confidence.
+- Economic magnitude where supported.
+- Relevant rule or convention IDs.
+
+Use identifiers and non-sensitive economic summaries.
+
+Do not reproduce restricted conversation text.
+
+Verify that the new scorer can expose known historical issues such as the eight correctly interpreted Bedrock leg directions subsequently reversed by the frozen verifier.
+
+Do not force the new scorer to reproduce a historical attribution when the available evidence is insufficient.
+
+Keep prospective diagnostic findings separate from frozen historical decisions.
+
+Clearly distinguish:
+
+- Original historical labels.
+- Historical compatibility results.
+- New owner convention requirements.
+- Prospective diagnostic interpretations.
+
+No original R02 verdict may be changed.
+
+============================================================
+17. R03 AND R07A IMPLEMENTATION HANDOFF
+============================================================
+
+Produce a concise, actionable interface specification for future integration.
+
+Document:
+
+- Required input schemas.
+- Supported saved-response formats.
+- Required economic projection fields.
+- Record and leg identities.
+- Required stage output.
+- Convention versions and rule IDs.
+- Provenance requirements.
+- Alignment requirements.
+- Error output formats.
+- Metric interfaces.
+- Example scorer invocation.
+- How to evaluate a new architecture without modifying the scorer.
+
+Identify the minimum requirements R03 K1 must satisfy to support complete stage-level evaluation.
+
+Identify which historical rule-group ablations can subsequently be measured in R07A.
+
+Verify readiness for offline saved-response evaluation without executing the actual R07A experiment.
+
+List any historical evidence limitations that will prevent complete attribution.
+
+============================================================
+18. PUBLISHED DELIVERABLES
+============================================================
+
+Publish the necessary research artifacts, including:
+
+1. Separately versioned scorer v2 implementation.
+2. Historical compatibility adapters.
+3. Offline scoring and regression-test suite.
+4. Metric dictionary and evaluation-interface documentation.
+5. Frozen historical reproduction results.
+6. Extended diagnostic results where supported.
+7. R03C evaluation report.
+8. R03 and R07A implementation handoff.
+9. Evidence manifest and completed progress checklist.
+10. Updated persistent roadmap and decision log where applicable.
+
+Consolidate overlapping documentation.
+
+Avoid unnecessary proliferation of reports.
+
+Use established canonical Hydra-first publication procedures, LF line endings, byte-for-byte local mirroring and applicable raw and normalized SHA-256 identities.
+
+Preserve superseded research publications according to the current governance documents.
+
+Verify references, imports, dependencies, execution instructions and reproducibility.
+
+============================================================
+19. COMPLETION CRITERIA
+============================================================
+
+Research 03C is complete only when:
+
+- Applicable historical R01 and R02 results are reproduced exactly.
+- Historical compatibility is independently demonstrable.
+- Existing frozen scorers and evidence remain unchanged.
+- Scorer v2 is separately versioned and operational offline.
+- P1-P11 and the P12 diagnostic are implemented according to their applicable definitions.
+- Stage-level economic comparison is implemented.
+- Rule benefit and damage can be measured separately.
+- Convention application and overapplication diagnostics are supported.
+- RFQ and leg matching have executable regression protection.
+- Negative-control and volume metrics are verified.
+- Critical synthetic corruption tests produce the expected failures.
+- Applicable reporting and statistical interfaces are verified.
+- Existing R03B convention fixtures are integrated or explicitly mapped.
+- Unsupported historical measurements remain visibly unavailable.
+- No new model inference or unauthorized processing occurred.
+- Published artifacts pass integrity checks.
+
+Where genuinely mandatory requirements cannot be met, explicitly report partial completion or a scoped blocker.
+
+Do not claim that writing code alone satisfies completion.
+
+Do not introduce new research phases to handle ordinary technical issues within this assignment.
+
+============================================================
+20. EXECUTION STYLE AND USER INTERACTION
+============================================================
+
+The project owner wants to minimize unnecessary interaction.
+
+Complete historical compatibility, implementation, testing and reporting in one assignment where technically possible.
+
+Do not stop after writing a plan.
+
+Do not request routine confirmation between work packages.
+
+Resolve ordinary implementation defects independently.
+
+Proceed directly from successful historical compatibility verification to extended scorer implementation and offline validation.
+
+Preserve checkpoints and recover from interrupted execution.
+
+If a genuinely blocking issue occurs, continue all unaffected authorized work before requesting assistance.
+
+Only escalate:
+
+- Material economic ambiguities that cannot be resolved from existing owner decisions.
+- Missing authoritative evidence that prevents mandatory historical reproduction.
+- Technical or authorization barriers requiring owner intervention.
+- Important methodological conflicts that cannot be safely isolated.
+
+Bundle remaining owner questions into one concise final list.
+
+Do not repeat previously resolved desk questions.
+
+============================================================
+21. FINAL RESPONSE
+============================================================
+
+Provide a concise, decision-oriented completion summary.
+
+Include:
+
+A. Completion status and material limitations.
+
+B. Historical compatibility table showing expected, reproduced and difference for R01 and R02 results.
+
+C. Scorer v2 architecture and implemented metric coverage.
+
+D. Historical diagnostic findings, including model-versus-verifier benefit and damage where supported.
+
+E. A compact example demonstrating how the scorer identifies an initially correct extraction subsequently damaged by Python.
+
+F. A compact example demonstrating correct detection of a missing or fabricated economic leg.
+
+G. Market-convention evaluation capabilities and use of R03B fixtures.
+
+H. Test results by category, with exact counts of executed methods, assertions, failures, skipped cases and unavailable evidence.
+
+I. Remaining material risks, including any matching, attribution or statistical limitations.
+
+J. Published deliverables and integrity verification.
+
+K. Readiness for R03 K1 implementation and subsequent R07A offline ablation.
+
+L. Recommended next bounded assignment.
 
 M. Model and subagent usage disclosure.
 
-Keep the final chat response reasonably concise.
+Keep the chat response reasonably concise.
 
-Place extensive technical details, matrices, source references and test cases in the published artifacts.
+Place detailed technical analysis and extensive diagnostic tables in published research artifacts.
 
-Stop after completing this authorized assignment.
+Stop after completing Research 03C.
 
-Do not execute R03, R03C or any inference experiments.
+Do not execute R03 K1 extraction, R07A ablation or any new model inference experiments.
