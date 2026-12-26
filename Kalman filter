@@ -62,35 +62,29 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Owner-led exploratory research
+# R03 Part 2 | Resolve the G0 authorization check
 
-## 01. Build the exploratory workflow
+## 01. Answer one question
 
-Revise the prospective protocol and implement the missing R02 Bedrock integration for synthetic K1 testing in one assignment. I will review economic exceptions myself. I am not arranging additional reviewers or requesting new access at this stage.
-
-I authorize versioned research code, documentation and isolated offline tests only. Keep live execution disabled. No authentication, credential retrieval, profile lookups, model calls, client conversations, outreach or changes to IAM, shared authentication, logging or production. Preserve frozen evidence, the formal protocol and the V3 rehearsal. Keep R03-P2-20261223-01 closed. No prior budget or authority transfers.
+What evidence and existing software, if any, can verify permission for the proposed owner-led synthetic run before Bedrock initialization? Resolve this dependency in one pass. Keep the exploratory parser, review workflow and profile schedules unchanged.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns implementation, economic interpretation, experiment design and verification. Limit small subagents to bounded mechanical work. Verify and disclose any delegation.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns the analysis, implementation and verification. Limit small subagents to mechanical work and verify and disclose any delegation. The intended parser remains M0b Sonnet 4.5.
 
-## 03. Apply these exploratory research decisions
+## 03. Trace the requirement
 
-Start with R03_P2_READINESS_V1.md and R03_P2_V3_PROPOSAL.md. Apply the following changes to the new exploratory version wherever project discretion permits. Preserve all mandatory institutional controls and any independent verification required for this work. If a change needs separate authority, leave that change pending, cite its source and continue the other work.
+Start at r03_explore_v1.py near line 125. Trace its actual G0 inputs to R03_EXPLORE_V1.md, the readiness note, the originating decision and the R02 driver. Use existing findings. Focus on sources or integration points previously missed. Identify what R02 actually verified and what R03 added.
 
-- Reuse existing authenticated approval records where they cover the operator, dev/UAT environment, model, synthetic use, logging, authentication behavior and restricted storage. R02 success alone cannot establish current permission. Use existing approved verification mechanisms. Do not invent an approval service, issue grants or substitute a permissive callback.
-- Omit the optional standalone diagnostic. Propose checking the Bedrock profile at run and session start and end. For one synthetic run with three sessions this means eight distinct reads. Explain the reduced visibility between checks. Stop on drift or missing evidence and quarantine the affected session or run. Retain the existing schedule if required.
-- Where permitted, remove advance independent economic reviewer assignment for exploratory collection. Store results as UNREVIEWED. Compare them automatically against frozen expected values and queue discrepancies for my review. Track corrections separately with provenance. Keep independent certification, formal scoring credit and promotion outside this workflow.
-- Preserve the review checkpoint after repeat one. Let me review flagged cases where owner review is sufficient. Preserve required stop rules, accuracy metrics, failures and unknowns. Never use model self-grading, change expected answers or tune between repeats.
+Separate the requirement for valid permission from the choice to verify it through a custom callback. Cite the controlling source for each and who may change it. Distinguish project rules, documented institutional requirements and unknowns. Prior success alone cannot grant permission.
 
-## 04. Connect the runner
+## 04. Act on the evidence
 
-Trace the successful R02 driver, the corrected full-role binding, the K1 exchange and r03_p2_runner_v3.py near line 353. Implement a separate research entry point using the actual R02 session and signing providers, authorization checks, profile verification, exact request bytes, durable reservations and receipts. Keep dependencies lazy until authorization succeeds. Keep simulated identities and credentials confined to tests.
+- If an approved verifier is documented and available, connect it in a new staged research version. Test the real integration offline with synthetic records at external boundaries. Verify that absent, expired, mismatched or untrusted evidence blocks initialization. Report whether current evidence covers the operator, dev/UAT environment, authentication, logging, restricted storage, scope and budget.
+- If the verifier cannot be identified, leave live execution blocked. If the callback is a discretionary project design, draft the smallest prospective amendment using a documented equivalent approval process where available. Identify any decision or evidence needed before adoption. Do not implement an exception, placeholder or new approval service.
 
-Preserve M0b Sonnet 4.5, R02 A2 temperature 0.0, maxTokens 64000 and omitted thinking. Keep all 48 generated instructions, four guards, shared Direct and Hybrid response, 196 frozen cases and three repeats. Plan for 588 initial calls and 1,764 maximum attempts. No historical execution, bridge or optional probes.
+## 05. Stop offline
 
-## 05. Demonstrate readiness
+No credential retrieval, authentication, network calls, live lookups, model calls, client data, new access requests or outreach. Preserve all current controls and frozen records. No self-approval. Keep R03-P2-20261223-01 closed.
 
-Block credentials and network access before testing. Exercise the actual new entry point with test doubles at external boundaries. Test missing authority, profile drift, restart, duplicate prevention, review status and the first-repeat checkpoint. If an approved dependency is unavailable, complete all separable work and identify the exact missing connection.
-
-Lead with whether any code would still be needed before a separately authorized synthetic run. Distinguish code gaps, mandatory permissions, owner decisions and checks performed during execution. List changed files, tests and actual external activity. Give one concrete next action and stop offline.
+Lead with whether the code connection exists and whether current permission is evidenced. Give the precise source, one unresolved dependency at a time in priority order and the smallest concrete next action. If only an external decision can resolve it, say so. Skip another general audit or full rehearsal.
