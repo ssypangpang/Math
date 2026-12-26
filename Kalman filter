@@ -63,38 +63,36 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 | Implement and test the single profile lookup offline
+# R03 Part 2 | Reuse the R02 connection for K1
 
 ## 01. Assignment and limits
 
-I authorize research-only code changes and isolated tests for the missing GetInferenceProfile wrapper. Deliver working code and evidence in this assignment. Preserve the corrected release, R02 and all frozen records. Create a separate version in approved research staging.
+In the existing approved research workspace, implement and test the missing R03 inference sender offline. Trace the remaining approval dependencies in the same assignment. Deliver working research code and a short decision note. No additional profile wrapper or live run.
 
-Stay offline. Zero live authentication, credential retrieval, profile lookups, model calls or client data access. Do not reuse prior dispatch authority, run the experiment, modify the shared session library, change IAM or contact anyone. Keep R03-P2-20261223-01 closed. Missing permission for live use must not stop independent work on offline code or tests.
+Use a new version. Keep R03-P2-20261223-01 closed. Preserve frozen releases, evidence, shared authentication, audit logging, permissions and all current live controls. No real credentials, network access to services, profile lookups, model calls, client conversations, outreach or production changes. Missing live authorization should not prevent offline development.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary selected model owns implementation, technical judgments, verification and conclusions. Limit small subagents to mechanical tasks such as file discovery. Verify and disclose any delegation. Neither self-review nor a delegated task automatically satisfies an independent review requirement.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns design, implementation, economic judgments, testing and conclusions. Small subagents may perform bounded mechanical work only. Verify and disclose any delegation. No self-approval. The intended experimental parser remains M0b Sonnet 4.5 on the existing Bedrock research profile.
 
-## 03. Implement the missing lookup
+## 03. Implement the missing sender
 
-Trace the successful R02 profile discovery path against R03_P2_V2_HANDOFF.md, r03_p2_binding_v2.py, r03_p2_runner_v2.py and the relevant session implementation. Explain exactly which components are reusable. Prefer the established internal path. Keep the existing recording mode intact.
+Start with R03_PROFILE_LOOKUP_V1.md, especially lines 22–27, 36 and 39–55. Follow its references to the R02 adapter, corrected v2 binding, K1 runner, handoffs and Part 2 protocol. Check for newer work first. Reuse existing implementations where available.
 
-Implement a separate read-only entry point for the single designated M0b Sonnet 4.5 profile. Wire the corrected full role reference, approved configuration checks, profile retrieval, response validator, precise timestamps and sanitized receipt together. An authorized future operator must be able to use it without writing another adapter. Keep live execution disabled by default. Use the existing authorization mechanism where required. Never invent an approval, replace a missing control with a constant or treat historical success as current authority.
+Implement exchange(body_bytes, attempt_id) against the actual runner interface using the lower-level R02 signing and HTTP logic. Preserve the corrected full role binding and separate K0 and K1 request construction. The legacy send(prompt) path can lose K1 system content. Pass the exact serialized bytes without rebuilding them. Keep recording mode intact and live use disabled.
 
-Map retries separately for credential initialization, SDK, Bedrock request and transport. State which settings govern each. Verify the effective installed behavior offline. Enforce at most one outbound profile GET across layers with no retry, redirect, fallback or second submission after uncertain completion. Preserve existing authentication controls. If the required limits cannot be established, block live use and identify the precise dependency.
+Connect the existing attempt reservation, digest check and durable receipt handling. One reserved attempt permits at most one inference submission. Leave any permitted subsequent retry or repair to the experiment runner. Block unreserved, mismatched, duplicate and uncertain resubmissions, including after restart.
 
-## 04. Demonstrate the actual code path
+## 04. Verify offline
 
-Before imports, isolate the test process from real credentials and networks. Use fake identities and recorded or synthetic non-sensitive metadata. Exercise the new entry point through the real request logic with a test double at the transport boundary. Count attempts where a request would leave the process.
+Isolate the process before imports. Use synthetic requests, test identities and simulated credentials and network peers. Exercise the actual runner through the sender. Verify byte identity at the transport boundary, K0 isolation and intact K1 system and user content, including the generated conventions and guards. Keep fixture answers out of requests.
 
-- Show zero attempts for an unapproved operator, wrong role, wrong profile, missing receipt destination or missing required review.
-- Show one simulated GET on success. Test timeout, connection loss, access denial, throttling, server errors and malformed replies. Prove each sends at most once, including after restart with an unresolved prior attempt.
-- Check profile status, expected mapping, nine-digit timestamp precision, drift detection, redaction and receipt failures. Report the specific stages exercised and any layer that could only be simulated.
+Test success, denial, timeouts, throttling, malformed responses, failed receipt writes and restart. Record simulated attempts separately from real activity. Check sanitized diagnostics and identify what the upstream logger can emit before redaction. Preserve platform audit behavior. Report which boundaries remain simulated.
 
-## 05. Complete the review or identify the exact handoff
+## 05. Resolve the remaining decisions
 
-Read the controlling requirements for this lookup. Establish what qualifies as independent technical review, who may operate the check, which environment is approved and whether the existing evidence location covers a new sanitized receipt. Cite the applicable sources. If an existing permitted independent offline review mechanism is available, use it within scope and record its limitations. If a separate person must act, prepare a concise review request with the exact version, changes, tests and signoff needed. Do not send it.
+Trace the one-GET limit, upstream authentication retries and fallback, technical review, operator, environment, receipt storage and trusted-host authorize(document, scope_hash) callback to their controlling sources. Identify whether an existing approved implementation is documented and usable. Distinguish project choices from documented institutional rules and unresolved questions. Never fabricate grants, approvals or a permissive callback.
 
-Return a single table of all outstanding items with owner, acceptable evidence and minimum action. Distinguish requirements for the lookup from those for later inference or scoring. Keep the economic reviewer and experiment authorization validator in their documented stages. Flag the missing live inference sender separately. Identify the smallest future integration with the approved R02 path without implementing inference here.
+Assess whether a prospective protocol could use normal approved authentication while limiting Bedrock itself to one GetInferenceProfile request, and whether one run-specific G1 preflight could avoid a separate diagnostic lookup. Preserve applicable review and storage requirements. Do not amend the protocol or count a standalone receipt as G1.
 
-Finish with the code and test locations, sanitized before/after results, protected-file checks, actual external attempt counts and one recommended next action. Do not claim live access or approval from offline tests.
+Return the implementation and test results, remaining dependencies by stage, and the smallest decision needed before live work. If external confirmation is essential, draft one concise question for the appropriate owner and leave it unsent. Separate access, synthetic evaluation, historical evaluation and scoring. Stop offline.
