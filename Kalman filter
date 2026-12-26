@@ -62,41 +62,39 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Integrate the runner and simplify the proposed protocol
+# R03 Part 2 | Simplify the protocol and decide execution readiness
 
-## 01. Deliver one working offline path
+## 01. Make one decision
 
-Continue from R03_K1_EXCHANGE_V1.md, particularly lines 13 and 30–36. The sender passed offline tests. The paired configuration check and the run loop still need work. Deliver a versioned research runner, executable offline tests and a short proposed protocol amendment in one assignment. Reuse the existing sender, corrected v2 binding and ledger.
+Can we use the existing R02 Bedrock workflow for the first scheduled R03 synthetic inference under a newly approved protocol? Give me a decision based on the records already available. Identify the shortest supported path if anything is missing.
 
-Work only in research staging. Keep R03-P2-20261223-01 closed and all live execution disabled. No live authentication, credential retrieval, profile reads, inference, client data, outreach or production changes. Preserve frozen releases, original evidence, shared libraries, logging, IAM and active controls. Missing live approvals do not prevent isolated offline engineering.
+I authorize an offline review and one concise, versioned decision note in research staging. Include exact proposed replacement clauses in that note. Leave active protocols, code, controls and frozen evidence unchanged. Keep R03-P2-20261223-01 closed. No inherited authority or budget. No outreach, access requests, credential retrieval, network probes, profile reads, inference calls or client conversation access. No new infrastructure or general rehearsal.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns implementation, design, economics, verification and conclusions. Limit small subagents to mechanical work. Verify and disclose any delegation. No automated check counts as independent signoff.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns the substantive review, economic and technical judgments, recommendations and verification. Limit small subagents to bounded mechanical work. Verify and disclose any delegation. Automated checks do not constitute independent signoff. The intended experimental parser remains M0b Sonnet 4.5.
 
-Keep the proposed parser at M0b Sonnet 4.5 with the frozen R02 A2 inference settings. Preserve the K0 control and the shared K1a first pass for Direct and Hybrid.
+## 03. Check existing evidence first
 
-## 03. Fix the two runner defects
+Start with R03_P2_V3_PROPOSAL.md lines 15–35 and the V3 rehearsal evidence. Follow the cited R02 capability matrix, authorization records, K1 handoff, protocol, design addendum, decision log and actual runner checks only where needed. Check for superseding decisions. Prior successful calls establish historical feasibility. Look for current scope, expiry, environment, operator, profile, permitted storage, normal authentication and logging coverage. Identify any explicit requirement for fresh confirmation and what existing evidence could satisfy it.
 
-Check the current source against the exchange note and trace each defect to the actual execution path. If already fixed, prove it in tests. Otherwise reproduce each failure offline and correct it in the new version.
+For each material blocker, cite the controlling source and distinguish institutional rules, research decisions, implementation choices and unresolved evidence. State who can resolve it. Do not infer approval or denial from silence. If confirmation is needed, identify the precise missing fact and acceptable record. Continue all independent decisions without contacting anyone.
 
-- Fix the obsolete role expectation in the paired check. Verify both arms against the corrected full role and approved configuration. Reject a short or mismatched role before any credential access. Keep K0 prompt bytes and K1 system and user bytes intact.
-- Implement all required G1 identity checks in the real run loop. Derive run, session and block boundaries from the controlling protocol. Show where each GetInferenceProfile read occurs. Only combine coincident checks where explicitly permitted and predeclared. Preserve drift, missing evidence, interruption and quarantine handling.
-- Integrate the existing exchange and attempt accounting end to end. Keep authentication operations, profile reads, inference attempts and repairs in distinct counts. Preserve durable reservations, receipt checks and duplicate prevention. Do not build another standalone lookup tool.
+## 04. Decide the proposed changes
 
-## 04. Prove it with a rehearsal
+Treat the following as my preferred prospective design. Recommend adopt, retain or revise for each item. Identify any approval or code change needed before it can take effect.
 
-Isolate credentials and networking before imports. Drive the new entry point with synthetic content and test doubles for external dependencies. Exercise the real paired check, boundary scheduler and sender. Avoid test overrides that skip the two fixes. Verify missing or invalid authority stops before any outbound attempt. Keep simulated grants confined to tests.
+- Omit the optional standalone diagnostic. Use the run-opening G1 profile check after G0 clearance. Preserve approved R02 authentication and audit behavior where covered. Count authentication separately from profile reads and inference attempts.
+- Distinguish the diagnostic callback from the experiment G0 validator. Determine whether existing authenticated approvals can satisfy G0, how the runner would verify them and who can amend the research requirements. Never simulate a live grant or substitute self-approval.
+- Compare the V3 schedule of 1,486 profile reads with 16 run and session reads across two runs and six sessions. Quantify the risk of missing temporary changes and the scope of quarantine if a check fails. Keep the current checks unless prospectively amended and tested. Avoid delaying the first run solely to optimize this count.
+- Separate exploratory storage marked UNREVIEWED from formal scoring. Identify exactly when technical review, economic reviewer assignment and independent adjudication are required. Preserve existing deadlines unless properly amended. Resolve E.RC1.n from authoritative evidence if possible, distinguishing the outer room from the underlying speaker. Preserve frozen cases and MC54/55 coverage limits.
 
-Exercise multiple blocks across a session boundary, a mapping change mid-run, a missing closing read, and restarts with pending and committed attempts. Show expected versus observed reads, submissions and affected blocks. Demonstrate that a failed check cannot permit the next affected dispatch or silently earn scoring credit.
+Keep the frozen K0 comparison, shared K1 first pass, R02 A2 generation settings, three repeats, attempt accounting and accuracy criteria. Reconcile 588 synthetic and 294 historical initial calls separately from the 2,646 maximum attempts. Exclude optional probes and the inactive bridge. These are planning numbers only.
 
-Reconcile the proposed 196 × 3 synthetic first passes and 49 × 3 paired historical blocks using schedule metadata only. Count profile reads separately and state any scheduling assumptions. Keep the bridge inactive. Report remaining manual/direct fixture ambiguity and uncovered guards, including MC54/55. Preserve every frozen case. No model accuracy claim.
+## 05. Return a practical answer
 
-## 05. Make the remaining decisions explicit
+Lead with READY TO REQUEST AUTHORIZATION or BLOCKED for the first synthetic run under the current rules. Assess whether a specific request can be made now. Treat the future grant itself as a decision to request. Explain what changes under the proposed rules. Neither verdict authorizes execution.
 
-Draft a prospective amendment for owner review. Compare the current and proposed procedures. Assess using normal approved R02 credential initialization and one non-replayed opening G1 read after G0, dispensing with the extra standalone diagnostic where permitted. Retain the other required identity checks. Leave the current protocol and standalone wrapper unchanged.
+Show one small table covering G0 authorization, G1 profile verification, G2 synthetic testing, G3 historical testing and scoring. Distinguish prerequisites for starting from checks performed during the run. Separate historical-only issues from synthetic blockers.
 
-Separate the lookup callback from the experiment validator. For each, identify what evidence is required, who controls it, and whether a documented existing mechanism could supply it. Distinguish platform requirements, research design choices and unverified assumptions. Recommend the simplest supported procedure. Do not invent a trusted host, create a permissive callback or declare approval.
-
-Return a compact summary with code and test locations, before and after evidence, remaining blockers by stage, and decisions the research owner can make. If platform confirmation remains necessary, leave one plain-language question unsent covering the approved dev/UAT workflow, authentication retries, logging and evidence storage. Keep research-specific signoff decisions separate. Stop offline.
-
+End with one recommended next action. Group any decisions I actually need to make in one list, each with your recommendation and its tradeoff. If the first run is blocked, identify the smallest missing evidence or implementation change. Avoid another general audit. Stop offline.
