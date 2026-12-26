@@ -62,29 +62,36 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Resolve the G0 authorization check
+# R03 Part 2 | Simplify the exploratory runner
 
-## 01. Answer one question
+## 01. Apply my research design decision
 
-What evidence and existing software, if any, can verify permission for the proposed owner-led synthetic run before Bedrock initialization? Resolve this dependency in one pass. Keep the exploratory parser, review workflow and profile schedules unchanged.
+For future owner-led exploratory research, use the existing institutional access and approval process. Our project will add no separate authorization layer. Apply this decision now to a new version of the R03 synthetic runner and its prospective protocol.
+
+This supersedes earlier project instructions to require independent authorization for each exploratory run, find a replacement for the custom G0 verifier, or stop at a proposal. I authorize implementation and offline testing only. This decision grants no access rights or live call budget.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns the analysis, implementation and verification. Limit small subagents to mechanical work and verify and disclose any delegation. The intended parser remains M0b Sonnet 4.5.
+Prefer GPT-6.3 Astra with maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns design, implementation, economic interpretation and verification. Limit small subagents to mechanical tasks. Independently verify and disclose any delegation. Keep M0b Sonnet 4.5 as the experimental parser.
 
-## 03. Trace the requirement
+## 03. Update the code and protocol together
 
-Start at r03_explore_v1.py near line 125. Trace its actual G0 inputs to R03_EXPLORE_V1.md, the readiness note, the originating decision and the R02 driver. Use existing findings. Focus on sources or integration points previously missed. Identify what R02 actually verified and what R03 added.
+Use the previous G0 findings. Start with R03_EXPLORE_V1.md and r03_explore_v1.py near line 125. Trace the startup and resume paths into the underlying runner. Work in the existing research staging area. Keep the formal evaluation protocol, frozen files and closed run R03-P2-20261223-01 unchanged.
 
-Separate the requirement for valid permission from the choice to verify it through a custom callback. Cite the controlling source for each and who may change it. Distinguish project rules, documented institutional requirements and unknowns. Prior success alone cannot grant permission.
+- Remove the project-only requirement for a custom approval callback, independent run grant, second approver or advance reviewer assignment from the new exploratory path. Update dependent checks and documentation. Do not replace them with a manual approval form, an always-true function, a fabricated grant or a second permission system.
+- Preserve every applicable institutional requirement, including controls enforced outside Bedrock. Retain normal R02 authentication, the corrected full role, approved dev/UAT restrictions, entitlement checks, logging, storage and data-use limits. Leave shared infrastructure unchanged. A previous success or an available credential cannot establish current authorization.
+- If an actual requirement conflicts with this change, preserve it and identify its source. If its applicability is uncertain, flag the specific question for resolution before live use. Continue all separable offline work. Avoid another general approval search.
 
-## 04. Act on the evidence
+## 04. Keep execution and research safeguards
 
-- If an approved verifier is documented and available, connect it in a new staged research version. Test the real integration offline with synthetic records at external boundaries. Verify that absent, expired, mismatched or untrusted evidence blocks initialization. Report whether current evidence covers the operator, dev/UAT environment, authentication, logging, restricted storage, scope and budget.
-- If the verifier cannot be identified, leave live execution blocked. If the callback is a discretionary project design, draft the smallest prospective amendment using a documented equivalent approval process where available. Identify any decision or evidence needed before adoption. Do not implement an exception, placeholder or new approval service.
+Keep live execution off by default. Preserve explicit run selection, frozen configuration and input checks, G1 profile verification, exact request bytes, attempt limits, durable receipts, duplicate prevention and stops on identity drift or uncertain completion. Preserve the current profile schedule and keep the proposed eight-read option separate.
 
-## 05. Stop offline
+Retain 196 synthetic cases, three repeats, 588 planned initial calls and 1,764 maximum attempts including reserves. Preserve the A2 settings, all 48 instructions, four guards and one shared K1a response for Direct and Hybrid. Save outputs as UNREVIEWED. Keep automated comparisons, the review pause after the first 196 cases, attributable corrections and critical failure stops. No formal scoring credit or promotion.
 
-No credential retrieval, authentication, network calls, live lookups, model calls, client data, new access requests or outreach. Preserve all current controls and frozen records. No self-approval. Keep R03-P2-20261223-01 closed.
+## 05. Verify and stop offline
 
-Lead with whether the code connection exists and whether current permission is evidenced. Give the precise source, one unresolved dependency at a time in priority order and the smallest concrete next action. If only an external decision can resolve it, say so. Skip another general audit or full rehearsal.
+Block network and credential access before tests. Exercise the new entry point on start and resume with simulated external dependencies. Show that a valid synthetic plan reaches the simulated session without a project grant or reviewer. Test denial, wrong environment or profile, invalid storage, changed inputs, exhausted budget and interrupted attempts. Confirm no unauthorized or duplicate submission. Distinguish checks enforced by our code from controls enforced elsewhere.
+
+Make no live requests, credential retrievals, profile lookups or model calls. No client data, historical processing, access requests or outreach.
+
+Lead with whether the runner still needs a code change before a future live synthetic run. Summarize changes and test results. Separate genuine remaining institutional questions from technical gaps. Give the next concrete action for the first 196 cases, then stop. Do not claim live access or parsing accuracy from offline tests.
