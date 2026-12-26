@@ -63,63 +63,32 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Offline corrections and readiness review
+# R03 | Clarify review requirements and verify the corrected Bedrock profile
 
-## 01. Scope and stop condition
+## 01. Decision and limits
 
-Implement and test one separately versioned research-only correction to the Agency MBS parser and its experiment runner. Use the Bedrock diagnostic in this chat and R03_P2_REPORT.md. Complete the permitted work in one pass, including code, tests and a concise handoff. Prioritize accurate economics and faithful evidence. Continue independent work if one item is blocked.
+Use the existing remediation handoff in this chat. I give project approval for one conditional, read-only GetInferenceProfile attempt on the existing approved M0b Sonnet 4.5 research profile and only the normal approved authentication needed for that lookup. All applicable institutional requirements remain in force. Complete the offline review even if the live check is blocked.
 
-This assignment authorizes offline work only. R03-P2-20261223-01 stays closed. No unused calls, retries or previous dispatch permissions carry forward. Do not start or resume an experiment.
-
-- Zero live authentication, credential retrieval, role assumptions, profile lookups, service probes, inference, retries or repairs. Use isolated test doubles. Block credential and network access by the test process before imports, including automatic discovery or refresh.
-- Use only approved research source, sanitized records, existing configuration references, synthetic fixtures and local test data. Do not access client conversations, client-bearing payloads, credential stores, new historical samples, VAL-SEL or TEST-FINAL. Do not relabel history.
-- Preserve frozen code, prompts, evidence, old tests, ledgers, K0, R03B and R03C releases. Make changes in new research versions only. No IAM, authentication library, permissions, endpoint, production, hosting or shared application changes. Do not contact anyone or request access.
+Zero model inference, zero client data access, zero synthetic or historical execution. Keep R03-P2-20261223-01 closed. No old authority carries forward. No changes to code, configuration, permissions, protocols or frozen records. No outreach or new access requests.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning for this Copilot assignment, or Opus 5.5 if unavailable. The primary selected model must lead and perform the diagnosis, design, implementation, economic interpretation, verification and conclusions. Small subagents may only perform bounded mechanical tasks such as filename discovery or link checks. Verify their results and disclose any delegation and routing limitations. The intended future experimental parser remains M0b Sonnet 4.5. Do not invoke it.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5 if unavailable. Prioritize accuracy and completeness. The primary selected model owns all judgments, verification and any permitted live action. Small subagents may only assist with bounded mechanical work such as file discovery. Verify and disclose any delegation. Keep live access with the authorized operator and approved runner.
 
-## 03. Establish the baseline
+## 03. Answer the open question using existing evidence
 
-Start with R03_P2_HANDOFF.md, R03_P2_REPORT.md and the prior assignment, protocol, plan, audit, ledger and manifest. Check the roadmap v1.8, decision log v1.6 and design addendum v1.3 for applicable decisions and any successors. Trace the relevant K1 builder, contract, request, delivery, registry, R03B specification and fixtures, R03C scorer interface and archived R02 A2 configuration and discovery evidence. Cite exact source locations for material findings. Never paste sensitive identifiers or raw logs into the response.
+First read the published readiness handoff, change record, verified manifest, earlier assignment and protocol. Return a short table with one row per requirement. Include the external authorization validator, reviewed exchange binding, independent reviewer assignments, authenticated support decisions and historical evidence maps.
 
-Reproduce each defect offline before correcting it where evidence permits. Separate confirmed observations, plausible explanations and unverified live behavior. The original authentication exception detail is unavailable. Do not claim definitive causation or restored access.
+For each, cite the exact controlling source or say “source unverified.” Distinguish institutional policy, research protocol and implementation assumption. Identify whether the control exists, is required but unverified, or is merely proposed. Show the earliest stage it actually governs and why. Separate profile lookup, synthetic execution, evaluation of flagged cases, historical dispatch, scoring and production use.
 
-## 04. Correct the role configuration and its tests
+Specifically explain whether a human reviewer must be assigned before this read-only lookup, what “reviewed binding” means and which existing evidence satisfies it. Do not infer a policy from a missing artifact. Do not waive requirements or treat this prompt as institutional signoff. Where research choices can be simplified prospectively, recommend the smallest change without applying it.
 
-R02 supplied the full approved IAM role ARN. The R03 Part 1 builder supplied its short suffix in both pinned configurations. The existing session library passes the supplied value through. Check that finding against the original approved sources and trace the value to the actual session-construction boundary.
+## 04. Verify one profile only if cleared
 
-- Use the authorized configuration reference for the complete role ARN, preserving its path. Compare it with the intended approved binding. Never infer an account or role from the suffix, hardcode a new identifier, try another route or broaden access. If authority or identity is unresolved, leave live use blocked and test with fake identifiers.
-- Validate both format and exact binding before credential access. Exercise the actual builder and intercept the final boundary offline. Test a matching role, a short name, missing and malformed values, a path mismatch and a well-formed different role. Assert that invalid inputs cannot start credential retrieval or transport. Cover synthetic, historical K0/K1, preflight and repair configuration paths where applicable.
-- Keep the existing profile check. Simulate a session crossing the documented 45-minute refresh interval with a fake clock and fake provider. Check that the same binding survives refresh and failure cannot trigger a fallback or duplicate submission.
-- Preserve a sanitized failure stage and allowlisted error class or code for validation, credential retrieval, role assumption, signing, transport, service response and profile parsing. Preserve unknowns. Test redaction against synthetic sensitive values. Exclude raw exception text, headers, identifiers, secrets and client data.
+Before initiating authentication, establish the approved operator, environment, corrected binding, intended profile, receipt location and authority for this exact lookup. Verify the corrected release fingerprints and full role reference without exposing identifiers. Confirm the existing path can enforce the single-attempt limit, including automatic retries. If a prerequisite for this lookup is missing or its applicability remains uncertain, stay offline and identify the exact missing evidence.
 
-## 05. Fix profile timestamps and verify request integrity
+If cleared, record intent and use the approved corrected path once. No retries, fallback, alternate roles, other profile queries or model invocation. Stop on failure or uncertain completion. On success, verify status, expected model and region mapping, and creation and update timestamps with the corrected precision handling. Report changes or unknowns explicitly. Preserve only the approved sanitized receipt. Do not expose secrets, raw errors, headers or infrastructure identifiers.
 
-Reproduce the independent failure on the archived profile creation and update timestamps with nine fractional digits under the target Python 3.7.9 runtime if available. Disclose any runtime difference. Preserve the original representation and full precision for drift detection. Test equivalent timezone offsets, changed final fractional digits, shorter valid fractions, malformed inputs and missing required zones. A genuine mapping change must still block reliance. This check occurs after authentication.
+## 05. Return one concise answer and stop
 
-Exercise the real research request builder through a recording fake transport. The old send(prompt) path can lose the K1 system instructions and the old describe path can discard profile timestamps. Verify both fields survive their respective paths. Preserve the frozen K0 user-only format and model settings. Check K1 system and user separation, all 48 eligible instructions, four abstention guards and the RC2 exclusion. Rebuild versioned request and configuration fingerprints. Explain every expected difference from the sealed baseline and investigate any other change.
-
-## 06. Resolve the independent K1 contract defects
-
-- Hedge uncertainty. Reproduce E.MC10.a, E.MC30.a and E.extra.opaque across both branches. The required Boolean conflicts with an ambiguous claim, while omission and null fail shape validation. Provide a coherent versioned representation for known yes, known no, unknown and ambiguous. Align schema, model instructions, evidence checks, storage and scorer projection. Preserve supported TBA quantities and alternatives. An explicitly linked basis hedge can be executable with unknown size. Keep pricing references distinct. Never invent side or quantity.
-- Inquiry clocks. For E.MC43.p retain 09:05 ET as first usable inquiry and 09:12 ET as final linked dealer quote. Exclude the unrelated quote. Preserve clock-only values, roles and evidence without fabricating a date, timezone or absolute instant. Test all 16 time-related fixtures, including the distinction between partial time preservation and full timestamp credit.
-- Execution consistency. Reproduce E.MC23.n with COVERED and covered under the same speech act. Test ESTABLISHED separately. Preserve the distinction between second-place ranking, reported away execution and an instruction. Avoid any unsupported fill, venue or quantity. Audit the shared stage 5 filter for economic intervention. Document and resolve any conflict with the mechanical-only DIRECT_LLM-K1 design. Escalate unresolved semantic choices explicitly.
-
-Keep a single immutable K1a first pass for both branches. Verify branch isolation. HYBRID_K1 may use only the existing enabled MC07, MC39 and MC40 operations. Preserve first-quoted-leg direction, explicit overrides, eligible shared sizes and the original desk decisions. Verify that an approved convention amendment still propagates through request generation and rolls back cleanly in a temporary test.
-
-## 07. Separate readiness requirements by stage
-
-Build one short table for G0 design and scope, G1 identity, G2 synthetic evaluation and G3 history. For each unresolved requirement, cite its source, applicable stage, evidence available, evidence missing, affected work and minimum remedy. Distinguish institutional rules, explicit research protocol requirements and implementation assumptions. Trace the reported external authorization validator, independent reviewer assignments, authenticated support decisions and live binding requirements to their sources. Do not invent infrastructure, self-approve, waive required review or infer that missing evidence proves a denial.
-
-Use existing sanitized metadata to assess the 19 manually selected inquiries with no reliable input flag and the eight O08 inquiries sharing one anchor. Selection alone cannot establish a participant role. Document how occurrence-level evidence, role provenance and symmetric K0/K1 scoring would be established. Mark gaps unverified. Keep C03 parked and P02/P20 unknowns intact. Leave the ineligible attribution bridge inactive. Explain which issues affect historical scoring alone and which also prevent synthetic work.
-
-## 08. Verify and hand off
-
-Reconcile all 196 original fixtures against the revised contract in both branches. Keep original oracles unchanged. Distinguish the 36 supplied projections from the other 160 cases. Check all required assertions in the 11 zero-inquiry cases. Identify uncovered guards, including MC54/55. Keep new offline test examples separate. Report each scope actually exercised. No test-double result counts as measured model behavior.
-
-Run the applicable isolated regression suites with the guards active. Reconcile the earlier 146-method baseline and report reruns, additions, exclusions, failures and skips accurately. Verify the protected inputs are unchanged. Save the versioned code, tests, concise change record, evidence manifest and handoff in the authorized research workspace. Verify saved outputs by reading them back. No release to production.
-
-Return a short summary of fixes, before/after evidence, remaining blockers by stage, and the single next recommended action. Confirm actual external attempts and inference counts. If the offline conditions are met, describe the prerequisites for a separately authorized single read-only GetInferenceProfile check with no retries or inference. Do not perform it. Keep the original run closed and both regression screens inconclusive.
-
-
+Lead with the lookup outcome. Report authentication, profile retrieval, identity match and timestamp validation separately. Give the observed counts for authentication attempts, Bedrock lookups and model calls. Include the requirements table even if blocked. State the smallest remaining step for synthetic evaluation separately from historical scoring. A successful lookup establishes profile access only. Stop before any experiment.
