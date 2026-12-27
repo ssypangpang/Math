@@ -62,36 +62,40 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Simplify the exploratory runner
+# R03 Part 2 | First live synthetic repeat
 
-## 01. Apply my research design decision
+## 01. Run one exploratory repeat
 
-For future owner-led exploratory research, use the existing institutional access and approval process. Our project will add no separate authorization layer. Apply this decision now to a new version of the R03 synthetic runner and its prospective protocol.
+I authorize one live, owner-led exploratory run through the first review checkpoint only, conditional on existing institutional permissions and limits covering it. Use R03_EXPLORE_V2.md and r03_explore_v2.py in the Agency MBS parser research workspace. Resolve the route question below and proceed in this same assignment if covered. This instruction grants no new access.
 
-This supersedes earlier project instructions to require independent authorization for each exploratory run, find a replacement for the custom G0 verifier, or stop at a proposal. I authorize implementation and offline testing only. This decision grants no access rights or live call budget.
+Use a fresh run ID and the V2 ledger. Check for existing or pending submissions first. Never launch a duplicate or reopen R03-P2-20261223-01. Keep live mode off by default outside this invocation. No client data, historical runs, extra probes, bridge, outreach, access requests or code changes.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra with maximum available reasoning, or Opus 5.5 if unavailable. The primary model owns design, implementation, economic interpretation and verification. Limit small subagents to mechanical tasks. Independently verify and disclose any delegation. Keep M0b Sonnet 4.5 as the experimental parser.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. The primary agent owns decisions, execution, economic analysis and verification. Limit smaller agents to mechanical work, verify and disclose any delegation, and keep live execution with the primary agent. Use M0b Sonnet 4.5 on Bedrock for the experimental parser.
 
-## 03. Update the code and protocol together
+## 03. Resolve the one configuration question
 
-Use the previous G0 findings. Start with R03_EXPLORE_V1.md and r03_explore_v1.py near line 125. Trace the startup and resume paths into the underlying runner. Work in the existing research staging area. Keep the formal evaluation protocol, frozen files and closed run R03-P2-20261223-01 unchanged.
+Trace V2 through the R02 A2 session and request builder. Determine what the 32,768 value near bedrock_config.py line 70 controls and whether it or that file’s profile list governs this route. Check both actual usage and applicable rules. A different session or missing static model entry alone cannot settle this.
 
-- Remove the project-only requirement for a custom approval callback, independent run grant, second approver or advance reviewer assignment from the new exploratory path. Update dependent checks and documentation. Do not replace them with a manual approval form, an always-true function, a fabricated grant or a second permission system.
-- Preserve every applicable institutional requirement, including controls enforced outside Bedrock. Retain normal R02 authentication, the corrected full role, approved dev/UAT restrictions, entitlement checks, logging, storage and data-use limits. Leave shared infrastructure unchanged. A previous success or an available credential cannot establish current authorization.
-- If an actual requirement conflicts with this change, preserve it and identify its source. If its applicability is uncertain, flag the specific question for resolution before live use. Continue all separable offline work. Avoid another general approval search.
+Use existing records and normal institutional checks for the operator, interactive dev/UAT environment, profile, authentication, logging, restricted storage and permitted usage. Follow all applicable limits. Prior R02 success alone cannot establish current permission. Do not reintroduce project-only approvals or commission another general audit.
 
-## 04. Keep execution and research safeguards
+If covered, retain the corrected full role, frozen A2 profile, temperature 0.0, maxTokens 64000 and omitted thinking field. If a binding limit conflicts or material coverage remains unresolved, stop before affected live activity. Cite the precise evidence and ask only for the missing fact or decision. Never switch routes, profiles or settings to make the run proceed.
 
-Keep live execution off by default. Preserve explicit run selection, frozen configuration and input checks, G1 profile verification, exact request bytes, attempt limits, durable receipts, duplicate prevention and stops on identity drift or uncertain completion. Preserve the current profile schedule and keep the proposed eight-read option separate.
+## 04. Observe the first-repeat limits
 
-Retain 196 synthetic cases, three repeats, 588 planned initial calls and 1,764 maximum attempts including reserves. Preserve the A2 settings, all 48 instructions, four guards and one shared K1a response for Direct and Hybrid. Save outputs as UNREVIEWED. Keep automated comparisons, the review pause after the first 196 cases, attributable corrections and critical failure stops. No formal scoring credit or promotion.
+Pin the existing V2 plan, cases and settings. Use the normal run-opening G1 check as the first Bedrock read. Verify the active Sonnet 4.5 mapping before inference. Retain the tested V2 schedule and the following ceilings for this assignment.
 
-## 05. Verify and stop offline
+- Up to 395 profile reads through the first review checkpoint. Keep all required opening and closing checks. Do not activate the proposed eight-read schedule.
+- Up to 196 initial submissions, one per frozen synthetic case in scheduled order. Keep the 48 instructions and four guards. Give Direct and Hybrid the same K1a response. Keep case IDs, expected answers and review labels out of model input.
+- Up to 588 inference attempts total, including initial submissions. Allow only V2-permitted recovery, at most one confirmed transport retry and one bounded repair per case. Never replay uncertain submissions or retry unfavorable answers.
 
-Block network and credential access before tests. Exercise the new entry point on start and resume with simulated external dependencies. Show that a valid synthetic plan reaches the simulated session without a project grant or reviewer. Test denial, wrong environment or profile, invalid storage, changed inputs, exhausted budget and interrupted attempts. Confirm no unauthorized or duplicate submission. Distinguish checks enforced by our code from controls enforced elsewhere.
+Keep durable receipts and all V2 stop, quarantine and duplicate protections. Respect stricter applicable limits. Stop at the first owner review hold even if every case looks correct. Do not start repeats two or three.
 
-Make no live requests, credential retrievals, profile lookups or model calls. No client data, historical processing, access requests or outreach.
+## 05. Show me what the parser got right and wrong
 
-Lead with whether the runner still needs a code change before a future live synthetic run. Summarize changes and test results. Separate genuine remaining institutional questions from technical gaps. Give the next concrete action for the first 196 cases, then stop. Do not claim live access or parsing accuracy from offline tests.
+Lead with the actual outcome and reconcile profile reads, first submissions, retries, repairs, failures, unrun cases and measured token use. Distinguish simulated work from live responses. Preserve the evidence and give me the restricted report location without exposing credentials or sensitive logs.
+
+Compare first-pass and final outputs with frozen expectations for each branch. Separate supported matches, mismatches, ambiguous or unassessed fields, and delivery failures. Show where Hybrid fixed a Direct error or damaged a correct result. Prioritize direction reversals, wrong size or units, missing or extra legs, hedge uncertainty, clocks and false executions.
+
+Save results as UNREVIEWED. Give me a short exception list with synthetic text, expected versus observed economics, likely failure stage and the decision needed. Keep original results intact. No tuning, formal scoring credit, promotion or claims about unseen data.
