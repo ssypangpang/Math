@@ -62,40 +62,40 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | First live synthetic repeat
+# R03 Part 2 | Resolve the environment and run repeat 1
 
-## 01. Run one exploratory repeat
+## 01. Continue the same assignment
 
-I authorize one live, owner-led exploratory run through the first review checkpoint only, conditional on existing institutional permissions and limits covering it. Use R03_EXPLORE_V2.md and r03_explore_v2.py in the Agency MBS parser research workspace. Resolve the route question below and proceed in this same assignment if covered. This instruction grants no new access.
+The previous attempt stopped before G1 with zero live calls and no run ID. Continue in this workspace with R03_EXPLORE_V2.md and r03_explore_v2.py. I authorize the first live synthetic repeat only, within existing institutional permissions and the original limits below. This adds no budget or access. Once the checks below pass, proceed in this assignment through the first owner review checkpoint.
 
-Use a fresh run ID and the V2 ledger. Check for existing or pending submissions first. Never launch a duplicate or reopen R03-P2-20261223-01. Keep live mode off by default outside this invocation. No client data, historical runs, extra probes, bridge, outreach, access requests or code changes.
+Use the previous findings on EPV entitlement and the separate 32,768 setting. Revisit them only if new evidence conflicts or a normal runtime check requires it. Skip a general audit or another rehearsal.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. The primary agent owns decisions, execution, economic analysis and verification. Limit smaller agents to mechanical work, verify and disclose any delegation, and keep live execution with the primary agent. Use M0b Sonnet 4.5 on Bedrock for the experimental parser.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. The primary agent owns all decisions, execution and economic analysis. Limit smaller agents to bounded mechanical work. Verify and disclose any delegation. The experimental parser remains M0b Sonnet 4.5.
 
-## 03. Resolve the one configuration question
+## 03. Compare the successful R02 A2 launch with V2
 
-Trace V2 through the R02 A2 session and request builder. Determine what the 32,768 value near bedrock_config.py line 70 controls and whether it or that file’s profile list governs this route. Check both actual usage and applicable rules. A different session or missing static model entry alone cannot settle this.
+Use the R02 driver, manifest, non-client execution metadata, V2 startup checks and applicable guidance already available through approved channels. Check all three items together, even if one is unresolved.
 
-Use existing records and normal institutional checks for the operator, interactive dev/UAT environment, profile, authentication, logging, restricted storage and permitted usage. Follow all applicable limits. Prior R02 success alone cannot establish current permission. Do not reintroduce project-only approvals or commission another general audit.
+- Environment. Trace the database default, the effective interactive dev/UAT environment and the Bedrock session separately. Which value does V2 actually check? Did it reject a value, or did you stop before invoking it? Compare with the R02 launch procedure. If the normal, already permitted R02 dev/UAT launch procedure applies to V2, use it. Never relabel a session, override a failed check or change shared defaults.
+- Storage. Identify the restricted parent used for R02 and the proposed V2 destination. Determine which storage and retention rules apply to synthetic outputs, logs and receipts. Check whether existing inherited controls cover a new run directory. Prior writes and local file permissions alone cannot establish retention coverage. Preserve the R02 directory contents.
+- Usage and logging. Identify the applicable requirements for this interactive A2 route and how the normal workflow satisfies them. Distinguish platform checks, documented obligations outside the code, and assumptions from earlier prompts. The unavailable Fusion page alone establishes neither permission nor denial. Use applicable standing records. Do not require a single new approval document, callback or reviewer just for this project.
 
-If covered, retain the corrected full role, frozen A2 profile, temperature 0.0, maxTokens 64000 and omitted thinking field. If a binding limit conflicts or material coverage remains unresolved, stop before affected live activity. Cite the precise evidence and ask only for the missing fact or decision. Never switch routes, profiles or settings to make the run proceed.
+If any required condition fails or remains genuinely unresolved, stop before affected live activity. Report all remaining gaps together with the observed value, governing source or precise uncertainty, and the smallest action needed. If the operator needs to launch a particular approved session, give the documented launch procedure. Avoid a generic request to confirm everything.
 
-## 04. Observe the first-repeat limits
+## 04. Execute only the frozen first repeat
 
-Pin the existing V2 plan, cases and settings. Use the normal run-opening G1 check as the first Bedrock read. Verify the active Sonnet 4.5 mapping before inference. Retain the tested V2 schedule and the following ceilings for this assignment.
+Check the ledger for existing, pending or uncertain submissions. If none exist and the run is covered, create a fresh V2 run ID in the permitted location. Keep R03-P2-20261223-01 closed. Preserve the corrected full role, R02 A2 profile, temperature 0.0, maxTokens 64000, omitted thinking field, 48 instructions and four guards.
 
-- Up to 395 profile reads through the first review checkpoint. Keep all required opening and closing checks. Do not activate the proposed eight-read schedule.
-- Up to 196 initial submissions, one per frozen synthetic case in scheduled order. Keep the 48 instructions and four guards. Give Direct and Hybrid the same K1a response. Keep case IDs, expected answers and review labels out of model input.
-- Up to 588 inference attempts total, including initial submissions. Allow only V2-permitted recovery, at most one confirmed transport retry and one bounded repair per case. Never replay uncertain submissions or retry unfavorable answers.
+Use the run-opening G1 read as the first Bedrock request. Verify the active mapping before inference. Keep all scheduled identity checks and the ceiling of 395 profile reads. Run the 196 frozen synthetic cases in order with up to 196 initial calls. Evaluate Direct and Hybrid on the same K1a response. Keep expected answers and labels out of model inputs.
 
-Keep durable receipts and all V2 stop, quarantine and duplicate protections. Respect stricter applicable limits. Stop at the first owner review hold even if every case looks correct. Do not start repeats two or three.
+Cap total inference attempts at 588 including initial calls, at most one eligible transport retry and one bounded repair per case under V2. Apply any stricter limits. Preserve receipts, duplicate prevention, quarantine and stop rules. Never replay uncertain submissions. Stop at the first owner review hold.
 
-## 05. Show me what the parser got right and wrong
+No code edits, alternate routes, new access requests, outreach, extra probes, client data, historical work, later repeats or tuning. Keep live execution disabled by default.
 
-Lead with the actual outcome and reconcile profile reads, first submissions, retries, repairs, failures, unrun cases and measured token use. Distinguish simulated work from live responses. Preserve the evidence and give me the restricted report location without exposing credentials or sensitive logs.
+## 05. Return the decision and results
 
-Compare first-pass and final outputs with frozen expectations for each branch. Separate supported matches, mismatches, ambiguous or unassessed fields, and delivery failures. Show where Hybrid fixed a Direct error or damaged a correct result. Prioritize direction reversals, wrong size or units, missing or extra legs, hedge uncertainty, clocks and false executions.
+Lead with the actual stopping point and a short R02 versus V2 comparison. Reconcile live profile reads, initial calls, retries, repairs, failures, unrun cases and observed token use. Keep sensitive details in restricted storage.
 
-Save results as UNREVIEWED. Give me a short exception list with synthetic text, expected versus observed economics, likely failure stage and the decision needed. Keep original results intact. No tuning, formal scoring credit, promotion or claims about unseen data.
+For live results, compare first-pass and final economics against frozen expectations. Show Direct versus Hybrid corrections and damage, including side, face, units, missing legs, hedges, timing and false executions. Separate unassessed outcomes from errors. Save results as UNREVIEWED and give me the exception list and report location. With no live output, report the specific blocker and omit accuracy claims.
