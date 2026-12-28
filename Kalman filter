@@ -62,45 +62,48 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Compare K1/3 and K1/4 on 46 synthetic cases
+# R03 Part 2 | Check actual RFQ patterns and compare K1/3 with K1/4
 
-## 01. Run one focused diagnostic
+## 01. Put real development conversations first
 
-I authorize this live exploratory comparison within existing permissions and the limits below. Prepare it, run both counterbalanced blocks and report in this assignment. Test whether the shorter K1/4 instructions reduce invalid first responses while preserving supported trade details. Use synthetic data only. Keep both prior VETOs and all original results, ledgers and UNREVIEWED statuses intact.
+Replace the unstarted 184-call synthetic diagnostic with this assignment. Identify how clients actually phrase RFQs in the existing development sample, which synthetic failure patterns matter on the desk, and whether the shorter K1/4 instructions improve extraction on identical real conversations. Complete the offline analysis, prepare the comparison and run it where already permitted. No new synthetic calls in this assignment.
 
-Start from the December 28 K1/4 offline report and 48-sheet workbook, r03_p2_k1_v4.py, its tests and the working R03_EXPLORE_V4.md workflow. Use a separate diagnostic ID and restricted output folder. No continuation of either old run, repeat two, full 196-case run, historical data, extra probes, outreach or deployment.
+Check only the relevant ledgers for prior work. If the old diagnostic is running, leave it undisturbed and finish the offline work without starting a concurrent live run. Reuse any completed synthetic evidence separately. Never combine the two budgets, relaunch an old job or replay uncertain submissions.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns design, implementation, execution, interpretation and conclusions. Limit smaller agents to bounded mechanical tasks. Verify and disclose any delegation. Keep the experimental parser on M0b Sonnet 4.5 throughout.
+Prefer GPT-6.3 Astra with maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns research design, implementation, execution and economic interpretation. Limit smaller agents to bounded mechanical tasks on non-client material. Verify and disclose delegation. The experimental parser stays on M0b Sonnet 4.5.
 
-## 03. Define the comparison before seeing results
+## 03. Measure the real communication patterns offline
 
-Use the previously proposed 46 distinct synthetic cases if already specified. Otherwise include the 23 distinct priority cases from the 14 lost agreements and nine newly unavailable cases. Select 23 additional cases deterministically to cover the persistent FN 5.5/6 bid reversal, remaining old vetoes, prior gains, execution positives and negatives, size, hedge and settlement risks, and previously clean controls. Account for overlaps. Save IDs, selection reasons and coverage gaps locally. Keep the list fixed.
+Use the existing R02 and R03 split manifests and permitted, already saved S1 development data inside the established restricted research environment. Reconcile the 37 development windows from split metadata. Leave the 12 eval18 windows, VAL-SEL and TEST-FINAL untouched. No new dump, sampling of other chats or new ground-truth labels. Respect existing access boundaries. Keep raw text, identities, evidence and model records in the authorized internal location. Return only sanitized aggregates and internal artifact references in chat.
 
-- A uses the exact K1/3 instructions from the December 28 V4 live run. B uses the proposed shorter K1/4 instructions. Verify the reported 3,879-byte reduction and summarize what changed in wording, ordering, examples or constraints. Distinguish changes in meaning from compression.
-- Pair identical source messages. Preserve the 48 conventions, four guards, model, full role, profile and frozen A2 settings. Use temperature 0.0 and maxTokens 64000. Omit the thinking field. Exclude case IDs, expectations, diagnoses and previous answers from model inputs. Use a fresh independent request for each observation.
-- Run every case under both prompts in each of two blocks. In block one, use A then B for 23 cases and B then A for 23. Reverse each case's order in block two. Save the reproducible schedule and request fingerprints before launch. Do not tune or replace cases between blocks.
+Start with the desk question. When a client first specifies a TBA size, how often does it precede the agency or product? Use original text order and existing verified links. Count one effective inquiry per convention opportunity. Deduplicate reposts and refreshes. Show corrections separately. For simple outrights distinguish size before the product, between product and coupon, after coupon, in another message, missing and ambiguous. Also show the concrete size-before versus size-after split among comparable cases. Separate switches, rolls, flies, multiple sizes and hedges so a shared quantity is counted once.
 
-## 04. Execute within the existing workflow
+Report counts, denominators, exclusions and a few invented examples. Do not assume a 95/5 split. Separate ordinary from targeted windows and direct from relayed messages where supported. Keep unresolved roles or shared anchors visible. An enriched development sample cannot establish desk-wide frequencies.
 
-Reuse the working V4 path, standing permissions and standard authentication, logging, rate, storage, G1 identity and receipt controls. Skip unrelated audits and standalone lookups. If needed, add a small versioned diagnostic driver and test scheduling, request identity and accounting offline. Leave shared infrastructure and frozen runs unchanged.
+Also measure explicit versus implicit direction and settlement, hedge quantities and sides, corrections, acceptance and reported trades away. Use existing labels and reproducible source checks. Treat heuristic counts as provisional. Never use a tested parser to define its own ground truth. Include reviewed zero-RFQ windows when evaluating false positives.
 
-Cap this first-pass study at 46 cases × 2 prompts × 2 blocks = 184 inference submissions total. One submission per scheduled slot. No extra inference retries, citation repairs or replacement draws. Normal credential initialization is separate. Retain all required profile reads and report their planned and actual counts separately. Apply stricter existing limits and required stops.
+## 04. Use the saved work to decide what matters
 
-Reconcile the diagnostic ledger before starting or resuming. Never replay an uncertain submission, reset spent capacity or reuse prior replies as fresh calls. Keep failures and missing observations visible. If interrupted, complete the supported analysis and report the exact stop and remaining work together.
+Use the December 28 K1/4 offline findings, the 48-sheet workbook and the existing synthetic suite. Map the 196 fixtures to the observed structures. For the 14 lost agreements and nine newly unavailable cases, show whether the underlying pattern appears in development, is absent from this sample or cannot be determined. Preserve the 26 gains as regression checks. Distinguish the frequency of a pattern from the chance of misparsing it.
 
-## 05. Evaluate the model and the safeguards separately
+Keep rare but consequential errors visible, especially reversed legs, invented executions, incorrect face or contract units and unsupported hedges. Report common workflows and stress cases separately. Do not weight synthetic accuracy into a production estimate. Reuse comparable saved R02 outputs to show baseline errors by pattern where possible. Identify which field and event comparisons the existing evidence supports before looking at fresh predictions.
 
-The primary outcome is an unusable first response due to decoding or structural failure. For each block show both valid, only A valid, only B valid, both invalid and missing pairs. Report failures per 46 scheduled cases per arm. Separate transport problems. Show which individual cases improved, regressed or changed between blocks under the same prompt.
+## 05. Run a paired development comparison only within existing scope
 
-Use the same frozen expectations and scorer for both arms. Apply identical K1/4 processing to both sets of raw replies where compatible. Replay K1/3 processing offline on those same replies to isolate the effect of the new safeguards. Label incompatible comparisons. Direct and Hybrid share each reply. Keep raw predictions, evidence decisions, warnings, unsupported claims and corrections separate.
+I authorize the following bounded exploratory comparison only where standing permissions and the applicable research protocol already allow these historical inputs to be sent through the established internal A2 path. Preserve both VETOs. The old formal historical phase requires synthetic passage. Do not waive it, relabel a prohibited run or infer eligibility from prior access. Use any already applicable development workflow as documented. No new approval mechanism, general access audit, outreach or infrastructure changes.
 
-- Check directions by original instrument identity, sizes and units, inquiry revisions, hedges, settlement support, execution with us or away, and false fills. Include the $11mm acceptance and TY examples where selected. Show denominators, unavailable controls and any loss of supported details even where both cases disagree with expectations.
-- Distinguish genuine trade errors from representation or evidence issues. A flagged contradiction is still a prediction requiring review. Report gross gains and losses separately. Count each case once per block. Do not extrapolate these targeted results to all 196 cases.
+If historical dispatch is unavailable, finish every permitted offline step, including a tested comparison driver, a reproducible schedule and a ranked list of the most useful paired synthetic checks. State the specific constraint once. Do not substitute a live synthetic run. If source access is limited, report what metadata and existing aggregate records actually establish.
 
-## 06. Stop for owner review
+For an eligible comparison, use the working V4 integration, r03_p2_k1_v4.py and the prepared K1/4 candidate. Add a small separately versioned driver if needed. Test pairing, accounting and entity matching locally. Freeze the eligible windows, prompts, measurement rules and schedule before the first call. Keep selection independent of predictions. Use all eligible development windows, including negatives, with the same unaltered context in both arms.
 
-Lead with a two-block comparison and one recommendation. Consider a fresh full first repeat only if B has fewer unusable first responses than A in each complete block with no loss of supported trade details and no new false executions. Flag any persistent critical reversal or unsupported execution even if both prompts make it. Report mixed or incomplete evidence as inconclusive and name the smallest useful change. A prompt comparison alone cannot isolate length from wording.
+- A uses the exact December 28 K1/3 instructions. B uses the shorter K1/4 instructions. Preserve the 48 conventions, four guards, frozen A2 profile, full role, temperature 0.0 and maxTokens 64000. Omit thinking. Keep answer keys, evaluation IDs, pattern classifications and prior replies out of model requests.
+- Use two paired blocks. Balance A-first and B-first within block one as evenly as possible and reverse each window's order in block two. One independent first response per window, prompt and block. With N eligible windows the cap is 4 × N, at most 148 inference submissions. No extra model retries, repairs, probes or replacement draws. Retain normal authentication, logging, rate, storage, G1 profile checks, receipts, drift and stop rules. Account for profile reads separately. Respect stricter applicable limits.
+- Apply identical compatible processing and frozen evaluation to both arms. Preserve raw responses and validated results. Direct and Hybrid share the same reply. Separate the effects of processing from prompt differences. No in-run tuning. Keep results UNREVIEWED.
 
-Save one restricted paired workbook and verify readback. Report its location, actual calls and profile reads, tokens by arm, elapsed time, failures and remaining slots. Keep results UNREVIEWED. Stop after the diagnostic. Do not launch another experiment.
+## 06. Deliver one desk decision
+
+Lead with the size-order finding and how it changes our research priorities. If live results exist, show paired gains and losses by block for missed and extra RFQs, instrument and coupon, size and units, settlement, side, hedge and execution with us or away. Count unknowns, abstentions, unsupported claims and unusable replies explicitly. Show pricing separately. Keep the same windows paired across blocks. Do not count repeated observations as independent clients.
+
+Save one restricted workbook with the pattern counts, coverage, case evidence references, comparisons and exclusions. Verify readback. Report actual calls, profile reads, tokens, time and remaining work. Separate observed frequencies, measured parser errors and untested hypotheses. Recommend one next experiment and its call estimate. Stop for my review.
