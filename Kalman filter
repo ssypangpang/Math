@@ -62,36 +62,40 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Diagnose the first live synthetic repeat offline
+# R03 Part 2 | Build and test the revised parser offline
 
-## 01. Use the completed run
+## 01. Implement the next candidate in one assignment
 
-Analyze R03-EXPLORE-20261227-01 in this workspace. Determine where the reported errors first appeared and which market conventions the parser applied correctly. Use the saved synthetic inputs, serialized requests, raw responses, stage records, frozen expectations, ledger and R03-EXPLORE-20261227-01_UNREVIEWED.xlsx. Use whichever artifacts are available. Identify any missing evidence and continue with the other cases.
+Keep the original VETO. Use the December 28 diagnostic workbook, saved synthetic responses and existing code from R03-EXPLORE-20261227-01. Implement a separate versioned K1 candidate, run the offline tests, and prepare a fresh first repeat. Reuse the working V3 runner and existing research workflow. Skip another infrastructure or authorization review.
 
-Work offline within existing research controls. Make zero authentication attempts, profile reads or inference calls. Leave the original run, workbook, ledger, expectations, VETO and UNREVIEWED status intact. No repeat 2, historical data, client conversations, access changes or outreach. Skip infrastructure work.
+Keep the original requests, results, ledger, UNREVIEWED status, scorer and frozen expectations unchanged. Work only with synthetic data. Make zero Bedrock calls, profile reads or authentication attempts. Do not start repeat 2, access historical chats, change shared infrastructure or deploy anything.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns diagnosis, economic interpretation, proposed changes and verification. Limit smaller agents to bounded mechanical checks. Verify and disclose any delegation. The saved parser outputs are from M0b Sonnet 4.5.
+Prefer GPT-6.3 Astra with maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns the design, implementation, economic decisions and evaluation. Limit smaller agents to bounded mechanical tasks. Verify and disclose any delegation. Keep M0b Sonnet 4.5 as the experimental parser for the next comparison.
 
-## 03. Explain the eight vetoes and two reversals first
+## 03. Fix the model instructions and output format
 
-For each structural veto, show the synthetic case, relevant raw fragment, exact failing field or path, expected type or rule, observed value, earliest failure and downstream impact. Separate invalid model output from validator, schema, projection and reporting defects. Group by shared cause. Trace the rejected citation repair separately and explain which failures, if any, were eligible for repair.
+Use the workbook to identify all reported reversals, including the two additional instrument-level findings. Report distinct cases and incorrect legs separately. Confirm the first wrong stage for the additional findings. Summarize the leading causes of the 113 differences and the 71 flagged agreements from existing evidence. Distinguish true economic errors, representation differences, missing comparisons and unresolved evidence.
 
-For the 60mm bid FN 5.5/6 switch and 60mm bid FN/G2 5.5 switch, show each leg from the client's perspective. Compare the source, applicable convention actually included in the request, frozen expectation, raw K1a side and face, validation, Direct, Hybrid and reported values. Identify the first stage that disagrees. Check quote order, party perspective, leg sorting and shared size. If a conclusion depends on an unavailable artifact, label it unresolved.
+- Direction. Have the model preserve each quoted instrument's identity and original position before sorting. Bind the speaker, bid or offer and client perspective to the correct legs under the applicable convention. Keep explicit directions, exceptions and unknowns intact. Check both coupon and agency switches. Never infer the hedge side from the primary legs alone.
+- Structure. Address the three invalid activity values, two forbidden Treasury descriptions, two inconsistent hedge claims and incomplete range. Also test yield versus quote role. Generate clear allowed choices and cross-field constraints from the authoritative schema, with concise valid examples where useful. Keep invalid outputs visible. Never loosen validation just to pass old responses.
+- Quantities. Derive units once from an unambiguous representation. Test all nine reported conflicts, shared sizes, ranges, fly weights, USD face versus contracts and values already scaled. Preserve raw evidence. Flag unresolved conflicts. Reject the blanket scale override.
 
-Check the convention block in the saved requests against the version used to build them. Verify whether the relevant instructions were present, applicable and internally consistent. Distinguish a missing instruction from a wrong answer despite a present instruction. Never infer model attention from delivery.
+Use the existing versioned convention source and generator. Do not hard-code fixture answers into prompts or Python. Keep all applicable conventions and safeguards. In an isolated test, change a sample convention in a temporary copy, rebuild and verify that the intended model-facing instruction changes without hand-editing the assembled prompt. Restore the original source and verify reproducibility.
 
-## 04. Reconcile all 196 cases
+## 04. Improve validation and test the changes
 
-Reproduce the original comparison before trying changes. Reconcile 4 unflagged matches, 71 flagged matches, 113 differences and 8 unassessable cases with the 467 field comparisons. Count cases and fields separately. Assign one primary cause per case for totals and record overlapping issues separately. Distinguish economic disagreements, representation-only differences, missing comparisons, unresolved evidence and structural failures. Explain the 71 review flags. Do not count unassessed cases as errors, matches or empty predictions.
+Keep a shared first response for Direct and Hybrid. Preserve their existing distinction. The three completion rules MC07, MC39 and MC40 found no eligible blanks. Add a separately measured check for populated values that contradict unambiguous evidence. Surface the conflict and preserve the original prediction. Never silently reverse a populated side, fill an unsupported value or count a warning as a correction.
 
-- Trace all nine reported size discrepancies involving mm and scale=1 from source through numeric conversion. Check the frozen unit definitions, distinguish dollars from contracts and test for omitted or double scaling. Include the 15/30/15mm fly.
-- Trace the unsupported 1,015 TY sale, the 15mm to 26mm correction and the 11mm acceptance. For each of the 14 expected executions, locate any loss between raw extraction, evidence validation and the event result. Explain the five matches, six unknowns and three absences. Keep the 15 comparable negative controls separate.
-- For MC07, MC39 and MC40, count applicable opportunities, eligible inputs, blocked triggers by reason, actual changes and resulting benefit or damage. Check whether a populated but wrong value prevents a completion rule from firing. Use the earlier scripted positive controls to distinguish an inactive rule from missing live opportunities. Preserve abstention where evidence is insufficient.
+Isolate the earlier candidate changes that reduced differences from 113 to 108. Retain only independently supported fixes. Check the lost 11mm acceptance, the corrected 26mm inquiry and the 1,015 TY quantity with unknown direction. Trace each recovered execution to explicit evidence. Recheck all 14 positive expectations and 15 comparable negatives, plus newly constructed hard negatives.
 
-## 05. Give a decision supported by the saved evidence
+Replay compatible changes over all 196 saved responses. Separate individual and combined effects. Record gains, losses, unchanged cases, missing evidence and new flags. Report prior failures that still fail. If the new schema is incompatible, retain the original replay and test the new contract separately. Never manufacture a new model response from the expected answer.
 
-Replay the same saved responses through the original logic with network access disabled. For demonstrated deterministic defects, test minimal candidate fixes in an isolated copy against all available cases, including previously matching and negative cases. Report before and after counts, newly introduced errors and unresolved cases. Keep original validation intact. Do not hard-code fixture answers or change expected values to produce a pass. Describe proposed instruction changes separately. Their effect requires fresh inference.
+Add independent paired examples varying bid versus offer, instrument order, speaker perspective, explicit overrides and ambiguous hedges. Include legal and illegal field combinations and previously correct controls. Keep new test cases and their answers outside the frozen live set. Test startup and request assembly only as needed for changed code.
 
-Return a short owner summary and a restricted case-level diagnostic file. Lead with the causes of the vetoes and reversals. Show which convention families worked, failed or lacked evidence, with applicable denominators. Rank fixes by economic impact and list only decisions that genuinely need desk judgment. Recommend whether the original design can continue or a changed version needs a fresh first repeat. Stop after the offline analysis.
+## 05. Deliver the candidate and a decision
+
+Return a short owner summary, implementation and test locations, and a before-and-after table. Separate demonstrated replay improvements, scripted tests and hypotheses requiring fresh inference. For each reported reversal and veto, say whether it is corrected, merely detected, still unresolved, or requires new model output.
+
+Prepare a reproducible launch plan for a fresh first repeat using the same 196 synthetic inputs, frozen A2 model settings, shared Direct and Hybrid responses, review checkpoint and comparable measurements. Keep results separate from the original run. Report readiness, estimated new calls and any concrete remaining defect. Do not spend the old budget or start live work.
