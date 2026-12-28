@@ -62,38 +62,36 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Run the first synthetic repeat with V3
+# R03 Part 2 | Diagnose the first live synthetic repeat offline
 
-## 01. Continue the existing assignment
+## 01. Use the completed run
 
-I authorize the first live synthetic repeat within existing institutional permissions and the remaining budget below. Use R03-EXPLORE/3.0.0 and the established interactive R02 A2 workflow. Correct the project instructions and proceed in this same assignment. Skip another general audit, full rehearsal or standalone diagnostic.
+Analyze R03-EXPLORE-20261227-01 in this workspace. Determine where the reported errors first appeared and which market conventions the parser applied correctly. Use the saved synthetic inputs, serialized requests, raw responses, stage records, frozen expectations, ledger and R03-EXPLORE-20261227-01_UNREVIEWED.xlsx. Use whichever artifacts are available. Identify any missing evidence and continue with the other cases.
 
-## 02. Correct the guidance for future research
+Work offline within existing research controls. Make zero authentication attempts, profile reads or inference calls. Leave the original run, workbook, ledger, expectations, VETO and UNREVIEWED status intact. No repeat 2, historical data, client conversations, access changes or outreach. Skip infrastructure work.
 
-This supersedes earlier exploratory instructions requiring fresh proof of usage and storage for every experiment. Update the active research handoff and any launch template that repeats those instructions. Keep the following rule for R03 and later research, even if this run pauses. Future runs retain their own scope and budgets.
+## 02. Subagent and Model Usage
 
-- Reuse established permissions and controls within their scope. Revisit a settled question only when something material changes, existing evidence expires or conflicts, or an applicable requirement calls for it. A revised prompt, a different case count within limits or a new run folder alone does not trigger fresh approval.
-- Use the existing A2 route and normal authentication, entitlement, logging and rate controls. Apply stricter limits where applicable. An unpublished numeric quota alone is no reason to pause. Preserve the V3 distinction between the Bedrock deployment and the Hydra database alias.
-- Use a fresh isolated run folder under the existing permitted research location with its normal access and retention controls. Preserve prior records. Do not require a new storage policy, project grant, callback or advance reviewer solely for this exploratory repeat.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns diagnosis, economic interpretation, proposed changes and verification. Limit smaller agents to bounded mechanical checks. Verify and disclose any delegation. The saved parser outputs are from M0b Sonnet 4.5.
 
-Proceed on the basis of applicable standing permissions and normal checks. There is no separate project task to reconstruct R02 calls or obtain written confirmation for this batch. Prior success and write access alone cannot establish permission. If a genuine scope or storage issue remains unresolved, pause before the affected action. Never use a live request to test permission or bypass institutional controls.
+## 03. Explain the eight vetoes and two reversals first
 
-Fix stale wording where it is used. Leave working V3 code alone unless a reproducible project defect requires a narrow, versioned correction. Test any correction offline and continue. Preserve shared infrastructure, sealed releases and the formal protocol.
+For each structural veto, show the synthetic case, relevant raw fragment, exact failing field or path, expected type or rule, observed value, earliest failure and downstream impact. Separate invalid model output from validator, schema, projection and reporting defects. Group by shared cause. Trace the rejected citation repair separately and explain which failures, if any, were eligible for repair.
 
-## 03. Subagent and Model Usage
+For the 60mm bid FN 5.5/6 switch and 60mm bid FN/G2 5.5 switch, show each leg from the client's perspective. Compare the source, applicable convention actually included in the request, frozen expectation, raw K1a side and face, validation, Direct, Hybrid and reported values. Identify the first stage that disagrees. Check quote order, party perspective, leg sorting and shared size. If a conclusion depends on an unavailable artifact, label it unresolved.
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns design, implementation, execution and economic evaluation. Limit smaller agents to bounded mechanical checks. Verify and disclose any delegation. The experimental parser stays on M0b Sonnet 4.5.
+Check the convention block in the saved requests against the version used to build them. Verify whether the relevant instructions were present, applicable and internally consistent. Distinguish a missing instruction from a wrong answer despite a present instruction. Never infer model attention from delivery.
 
-## 04. Run repeat 1 only
+## 04. Reconcile all 196 cases
 
-Reconcile V2 and V3 ledgers. Start a fresh run only if unstarted. Otherwise use verified V3 resume rules. Never replay uncertain submissions or reset spent capacity. Keep R03-P2-20261223-01 closed and live mode off by default.
+Reproduce the original comparison before trying changes. Reconcile 4 unflagged matches, 71 flagged matches, 113 differences and 8 unassessable cases with the 467 field comparisons. Count cases and fields separately. Assign one primary cause per case for totals and record overlapping issues separately. Distinguish economic disagreements, representation-only differences, missing comparisons, unresolved evidence and structural failures. Explain the 71 review flags. Do not count unassessed cases as errors, matches or empty predictions.
 
-Preserve the corrected full role, frozen A2 profile, temperature 0.0, maxTokens 64000, omitted thinking field, 48 instructions and four guards. Exclude case IDs and answer keys. Start with the run-opening G1 profile read. Retain all scheduled identity checks, receipts, drift detection and quarantine rules.
+- Trace all nine reported size discrepancies involving mm and scale=1 from source through numeric conversion. Check the frozen unit definitions, distinguish dollars from contracts and test for omitted or double scaling. Include the 15/30/15mm fly.
+- Trace the unsupported 1,015 TY sale, the 15mm to 26mm correction and the 11mm acceptance. For each of the 14 expected executions, locate any loss between raw extraction, evidence validation and the event result. Explain the five matches, six unknowns and three absences. Keep the 15 comparable negative controls separate.
+- For MC07, MC39 and MC40, count applicable opportunities, eligible inputs, blocked triggers by reason, actual changes and resulting benefit or damage. Check whether a populated but wrong value prevents a completion rule from firing. Use the earlier scripted positive controls to distinguish an inactive rule from missing live opportunities. Preserve abstention where evidence is insufficient.
 
-Run the 196 frozen synthetic cases sequentially. Share each K1a first response across Direct and Hybrid. Cumulative ceilings are 395 profile reads, 196 initial calls and 588 total inference attempts, including at most one eligible confirmed transport retry and one scoped repair per case. Respect earlier stop rules and the first owner review hold. No client data, historical work, later repeats, extra probes, alternate routes, tuning, outreach or access requests.
+## 05. Give a decision supported by the saved evidence
 
-## 05. Report the outcome
+Replay the same saved responses through the original logic with network access disabled. For demonstrated deterministic defects, test minimal candidate fixes in an isolated copy against all available cases, including previously matching and negative cases. Report before and after counts, newly introduced errors and unresolved cases. Keep original validation intact. Do not hard-code fixture answers or change expected values to produce a pass. Describe proposed instruction changes separately. Their effect requires fresh inference.
 
-Briefly identify the active instructions corrected and the last operation reached. Report actual reads, calls, retries, repairs, failures, unrun cases and tokens separately from simulations. Save results as UNREVIEWED. Summarize first-pass and final Direct versus Hybrid corrections and damage against frozen expectations. Provide the restricted report location.
-
-If blocked, finish independent corrections. Report all concrete blockers together, distinguishing an observed rejection from an unresolved fact or an earlier project assumption. Identify the controlling rule or precise uncertainty, what you tried and the smallest missing information. Avoid repeating generic permission questions.
+Return a short owner summary and a restricted case-level diagnostic file. Lead with the causes of the vetoes and reversals. Show which convention families worked, failed or lacked evidence, with applicable denominators. Rank fixes by economic impact and list only decisions that genuinely need desk judgment. Recommend whether the original design can continue or a changed version needs a fresh first repeat. Stop after the offline analysis.
