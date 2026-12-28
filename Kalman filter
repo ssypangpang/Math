@@ -62,42 +62,46 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Run K1/3 on the 196 synthetic cases
+# R03 Part 2 | Diagnose the K1/3 regressions and test a smaller revision offline
 
-## 01. Run a fresh first repeat and compare it in this assignment
+## 01. Complete the investigation and fixes in one assignment
 
-I authorize one live exploratory first repeat of K1/3 using the V4 runner, within the existing institutional permissions and limits below. Use R03_EXPLORE_V4.md, r03_explore_v4.py, the K1/3 implementation and the latest offline comparison workbook. Proceed through the first owner review checkpoint or an earlier required stop. Complete the comparison and report in the same assignment even if execution stops early.
+Explain why fresh K1/3 gained 26 agreements while losing 14, and why nine previously assessable cases became unavailable. Protect the gains in instrument direction, size and execution. Implement and test the smallest evidence-supported revision in a separate candidate. Finish with a recommendation for the next experiment.
 
-Keep R03-EXPLORE-20261227-01 and its VETO intact as the original baseline. Keep the December 23 experiment closed. This is a new candidate with separate results. No repeat two, historical or client data, extra probes, model comparisons, tuning, deployment or outreach.
+Use the December 28 V4 paired workbook with 26 sheets, the underlying saved synthetic requests, responses and stage records, the December 27 original run R03-EXPLORE-20261227-01, the K1/3 replay and the frozen fixtures, conventions and scorer. Start from R03_EXPLORE_V4.md and the actual V4 entry point. Treat the supplied counts as cross-checks. Resolve discrepancies from source records.
+
+Work offline only. Make zero Bedrock calls, profile reads or authentication attempts. Use no historical or client conversations. Preserve both VETOs, UNREVIEWED status, original ledgers, reports, releases and answer keys. Leave the working infrastructure alone. Skip access reviews, outreach, deployment, repeat two and any fresh inference.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. The primary agent owns execution, code decisions, economic analysis and conclusions. Limit smaller agents to bounded mechanical work. Verify and disclose any delegation. Prioritize accuracy and completeness. The experimental parser remains M0b Sonnet 4.5.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns diagnosis, market interpretation, design, implementation, tests and conclusions. Limit smaller agents to bounded mechanical tasks. Verify and disclose any delegation. Keep M0b Sonnet 4.5 and the same A2 settings for any proposed future comparison.
 
-## 03. Use the existing launch path
+## 03. Reconstruct the gains and losses by case
 
-Reuse the working R02 A2 route and standing controls within scope. Preserve normal authentication, entitlement, logging, storage, retention and rate controls. Revisit settled questions only for a concrete change, conflict or applicable requirement. Skip general access audits and standalone connectivity tests. Keep the Bedrock deployment distinct from the Hydra database alias. Add no project grant, approval callback or advance reviewer requirement.
+Pair all 196 cases by stable ID. Compare original live, K1/3 replay on original responses and fresh K1/3. For each pair of runs, show transitions among clean agreement, flagged agreement, difference, structural failure and undecodable output. Keep first pass and final separate. Direct and Hybrid share responses. Count each case once per view.
 
-Confirm the selected live entry point actually builds the revised K1/3 instructions. Check the request fingerprints or assembled components against the prepared candidate, including all 48 conventions and four guards. Keep the synthetic inputs, order, expected answers, scorer and A2 settings fixed. Use the full role, pinned profile, temperature 0.0, maxTokens 64000 and thinking omitted. Keep case IDs, answers and prior outputs out of model requests.
+Reconcile the 75, 80 and 87 agreements and 284, 292 and 289 matching fields out of 467. Explain why agreements rose while field matches fell versus replay. Show how many fields moved between absent, different and unassessed. Keep unavailable cases in the denominator.
 
-Reconcile existing K1/3 ledgers to avoid duplicate work. Use a new isolated run folder under the established restricted location for an unstarted repeat. Otherwise follow verified resume rules within the same cumulative limits. Never reset spent capacity or replay uncertain submissions. Leave live mode off by default.
+For every lost agreement, newly unavailable case and lost supported execution, record the source evidence, frozen expectation, relevant convention, raw model value, first stage where the result went wrong, final effect and likely remedy. Show overlaps and distinct case counts. Retain all 26 gains as regression checks. Distinguish genuine economic changes from wording, representation, missing comparisons, evidence gaps and evaluator defects. Audit the 77 flagged agreements and 97 differences for material problems. If the comparison logic appears wrong, demonstrate the effect in a separate diagnostic view.
 
-## 04. Run only this repeat
+## 04. Investigate the highest-risk failures
 
-Use the run-opening G1 read as the first Bedrock operation. Retain scheduled identity checks, receipts, drift and quarantine rules. Run sequentially, sharing each first response between Direct and Hybrid. Preserve raw output, intermediate validation, repairs and final outcomes separately.
+- Structure. Explain all 12 unavailable responses, including the undecodable one. Identify the precise failing field or decoding issue. Trace the eight prior vetoes through recovery or persistence. Check whether a valid economic fact was lost because an unrelated field failed. Preserve the original rejection and report any recoverable facts separately.
+- Direction. Trace the persistent FN 5.5/6 bid through original instrument order, client perspective, coupon sorting and reporting. Verify the three cases with recovered directions, all 62 required signs, the six unsupported signs, the missing TY sale and cash-versus-TY substitution. Count legs and cases separately.
+- Execution. Reconcile the 5, 7 and 8 matches across 14 positive expectations. Explain each gain and the three reported losses versus replay. Trace the $11mm acceptance and MC42.p from source to event-level result. Separate inquiry, acceptance, execution with us and execution away. Show the two unavailable negative controls separately from assessable negatives.
+- Size and evidence. Recheck all nine scale conflicts, the $26mm correction and the 1,015 TY contracts with unknown side. Distinguish numerical agreement from supported units. Explain speaker and evidence-link failures, including which new warnings reveal older problems.
+- Hybrid. Measure applicable opportunities, eligible blanks, writes and corrections for MC07, MC39 and MC40. Explain why no writes occurred. Keep the shared conflict detector separate. Recommend whether Hybrid should fill blanks, flag contradictions or remain unchanged. Never silently reverse populated sides.
 
-- Cap profile reads at 395, separate from inference.
-- Cap initial submissions at 196. Allow at most one eligible confirmed transport retry and one eligible scoped repair per case, with at most 588 inference attempts in total. Apply any stricter applicable limits.
-- Preserve the existing stops and owner hold. Keep results UNREVIEWED. No formal scoring credit or automatic continuation.
+## 05. Implement and isolate the smallest useful changes
 
-## 05. Show where the results changed
+Test whether simpler model instructions or fewer redundant output fields could address recurring failures. Show the exact proposed change and a contrasting example for each targeted problem. Keep the 48 conventions and four guards generated from the existing source. Check that editing a convention in a temporary copy still updates the assembled instructions. Preserve explicit overrides, uncertainty, evidence and economic meaning. Avoid fixture-specific logic, wholesale scale overrides or relaxed validation. Do not assume prompt length caused the failures. A single fresh run cannot separate instruction effects from model variability.
 
-Build one paired comparison by case across the original live results, K1/3 offline replay of those same responses, and fresh K1/3 live results. Hold processing fixed when comparing old and fresh responses where compatible. Separate model output changes, downstream changes and repairs. A single fresh repeat cannot isolate the effect of the prompt from run variability.
+Implement supported processing fixes in a separate versioned candidate. Replay each change alone and together on both saved response sets wherever compatible. Compare against unchanged K1/3 processing on the same responses. Report gains, losses, newly unavailable cases, false executions and unsupported claims. Keep diagnostic alternatives separate from the frozen scorer. Exclude harmful fixes from the recommended candidate and preserve the evidence.
 
-Lead with a short desk summary. Report the eight prior structural vetoes and four reversal cases covering eight wrong legs individually. Match legs by instrument and original quote order. Show expected versus observed sides, including missing legs, abstentions and new reversals anywhere in the suite. Count a correction only when the evidence supports the right value. Separate detection from correction.
+Test proposed prompt or schema changes through offline request assembly and independent synthetic examples covering reversed order, bid versus offer, speaker changes, explicit sides, unknown hedges, malformed ranges and execution negatives. Keep test IDs and expected answers out of model inputs. Label incompatible replays explicitly. Never manufacture a corrected model answer. Only fresh inference can establish whether Sonnet follows revised instructions.
 
-Check the nine unit conflicts, $26mm revision, 1,015 TY with unknown side, $11mm acceptance, two recovered executions, all 14 positive execution expectations and 15 negative controls. Explain the new validation issues previously flagged in 63 replay cases. Distinguish newly detected concerns from actual regressions. Report Hybrid opportunities, writes, gains and damage separately from populated-value warnings.
+## 06. Deliver the decision
 
-Reconcile all 196 cases per branch at first pass and final. Show paired gains and losses, agreements with and without flags, differences by cause, structural failures, missing comparisons, field matches and unrun cases. Keep the evaluation denominators visible. Avoid treating every discrepancy as a trading error.
+Return a short desk summary with a before-and-after table, the largest remaining economic risks, the fixes supported by replay and the hypotheses requiring live testing. Save one separate restricted workbook with case-level traces, transitions and test results. Verify readback and give the local paths for the workbook, code and tests.
 
-Save a separate restricted comparison workbook and verify readback. Give its location, actual profile reads, submissions, retries, repairs, tokens, elapsed time, failures and remaining cases. Recommend whether to revise or consider repeat two. Stop for my review. If blocked, report the exact operation reached and all concrete unresolved issues together.
+Recommend one next step based on the evidence. Explain whether the remaining risk warrants a narrower diagnostic, a fresh 196-case first repeat of a revised candidate, or further offline work. Specify what the proposed comparison would isolate, its estimated inference count and what would change the decision. Do not launch it.
