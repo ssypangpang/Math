@@ -62,44 +62,38 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Fix the environment check and continue synthetic repeat 1
+# R03 Part 2 | Run the first synthetic repeat with V3
 
-## 01. Complete the correction in this assignment
+## 01. Continue the existing assignment
 
-This replaces my previous repeat-one follow-up, including its ban on code edits. Implement and test the narrow project fix below even if live execution is unavailable. If the corrected path passes and existing permissions cover the run, continue directly to the first owner review hold. The existing repeat-one budget is cumulative. This adds no access, calls or later phases.
+I authorize the first live synthetic repeat within existing institutional permissions and the remaining budget below. Use R03-EXPLORE/3.0.0 and the established interactive R02 A2 workflow. Correct the project instructions and proceed in this same assignment. Skip another general audit, full rehearsal or standalone diagnostic.
 
-The previous attempt stopped before V2 initialization and G1. It observed no Bedrock denial. Use the R02 archive comparison and current findings. Do not repeat the general audit or reopen the unrelated 32,768 setting without conflicting evidence.
+## 02. Correct the guidance for future research
 
-## 02. Subagent and Model Usage
-s
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns the design, code, execution, economic judgments and evaluation. Limit smaller agents to bounded mechanical checks. Verify and disclose any delegation. The experimental parser remains M0b Sonnet 4.5.
+This supersedes earlier exploratory instructions requiring fresh proof of usage and storage for every experiment. Update the active research handoff and any launch template that repeats those instructions. Keep the following rule for R03 and later research, even if this run pauses. Future runs retain their own scope and budgets.
 
-## 03. Fix the check that V2 added
+- Reuse established permissions and controls within their scope. Revisit a settled question only when something material changes, existing evidence expires or conflicts, or an applicable requirement calls for it. A revised prompt, a different case count within limits or a new run folder alone does not trigger fresh approval.
+- Use the existing A2 route and normal authentication, entitlement, logging and rate controls. Apply stricter limits where applicable. An unpublished numeric quota alone is no reason to pause. Preserve the V3 distinction between the Bedrock deployment and the Hydra database alias.
+- Use a fresh isolated run folder under the existing permitted research location with its normal access and retention controls. Preserve prior records. Do not require a new storage policy, project grant, callback or advance reviewer solely for this exploratory repeat.
 
-Trace r03_explore_v2.py near lines 34 and 48 through startup, resume and any launch instructions. R02 and the current session reportedly share an inherited Hydra database alias. The A2 Bedrock deployment and credential registration are separate settings. Check what actually determines the A2 destination and whether any independent host or database restriction applies.
+Proceed on the basis of applicable standing permissions and normal checks. There is no separate project task to reconstruct R02 calls or obtain written confirmation for this batch. Prior success and write access alone cannot establish permission. If a genuine scope or storage issue remains unresolved, pause before the affected action. Never use a live request to test permission or bypass institutional controls.
 
-In a versioned project change, remove the assumption that hydra.db.openName must literally equal dev or uat to establish Bedrock eligibility. Use the existing trusted A2 route configuration and actual applicable platform checks for deployment, operator, role and profile. Preserve independent host, database and data-access controls. If the alias affects routing, validate the effective destination. If that destination cannot be established, finish the offline work and withhold live calls.
+Fix stale wording where it is used. Leave working V3 code alone unless a reproducible project defect requires a narrow, versioned correction. Test any correction offline and continue. Preserve shared infrastructure, sealed releases and the formal protocol.
 
-Do not switch databases, whitelist the current alias, infer permission from a name, add a caller override or alter shared infrastructure. Keep real authentication, logging and denials intact. Preserve frozen inputs, prior releases and the closed R03-P2-20261223-01 run.
+## 03. Subagent and Model Usage
 
-## 04. Prevent recurrence
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns design, implementation, execution and economic evaluation. Limit smaller agents to bounded mechanical checks. Verify and disclose any delegation. The experimental parser stays on M0b Sonnet 4.5.
 
-Exercise the actual entry point and resume path offline with network and credential access blocked. Reproduce the old behavior and run the relevant regression suite after the fix. Use synthetic values and show expected versus observed outcomes.
+## 04. Run repeat 1 only
 
-- Hold a valid A2 route and all independent permissions fixed. Changing only an unrelated Hydra alias between dev, uat and an R02-like nonliteral name must preserve eligibility through simulated G1 and submission.
-- Hold the alias at dev. An ineligible or unknown deployment, wrong role or profile, or actual access denial must still stop before inference. Preserve any separately applicable database restriction.
-- Confirm that invalid storage, changed inputs, exhausted limits and uncertain submissions still stop appropriately. Verify that restart cannot duplicate a submission.
+Reconcile V2 and V3 ledgers. Start a fresh run only if unstarted. Otherwise use verified V3 resume rules. Never replay uncertain submissions or reset spent capacity. Keep R03-P2-20261223-01 closed and live mode off by default.
 
-Keep these tests in the project and correct the active handoff or prompt template for future phases. For each proposed blocker, identify the rule, what it governs and the stage it affects. Distinguish platform controls, research decisions and unverified assumptions. Fix mistaken project checks at their source. Do not turn assumptions into new approval, documentation or reviewer requirements.
+Preserve the corrected full role, frozen A2 profile, temperature 0.0, maxTokens 64000, omitted thinking field, 48 instructions and four guards. Exclude case IDs and answer keys. Start with the run-opening G1 profile read. Retain all scheduled identity checks, receipts, drift detection and quarantine rules.
 
-## 05. Continue only the first synthetic repeat
+Run the 196 frozen synthetic cases sequentially. Share each K1a first response across Direct and Hybrid. Cumulative ceilings are 395 profile reads, 196 initial calls and 588 total inference attempts, including at most one eligible confirmed transport retry and one scoped repair per case. Respect earlier stop rules and the first owner review hold. No client data, historical work, later repeats, extra probes, alternate routes, tuning, outreach or access requests.
 
-Use standing workspace terms and normal controls to resolve both remaining questions together. Does the existing A2 use case cover interactive automated synthetic requests at this volume, and what limits apply? Which existing restricted parent and retention rules cover synthetic requests, responses and receipts? Use a fresh isolated child under a covered parent. Prior R02 success and local write access alone cannot establish coverage. Do not require a new parent or a bespoke approval record. No outreach or access requests.
+## 05. Report the outcome
 
-If covered, record the corrected version and check existing ledgers before starting. Use a fresh run ID only for a genuinely unstarted repeat. Never reset spent capacity or replay an uncertain attempt. Keep live mode off by default.
+Briefly identify the active instructions corrected and the last operation reached. Report actual reads, calls, retries, repairs, failures, unrun cases and tokens separately from simulations. Save results as UNREVIEWED. Summarize first-pass and final Direct versus Hybrid corrections and damage against frozen expectations. Provide the restricted report location.
 
-Use the corrected full role and frozen R02 A2 Sonnet 4.5 profile, temperature 0.0, maxTokens 64000 and thinking omitted. Preserve the 48 instructions and four guards. Exclude answer keys and case IDs. Use the run-opening G1 profile read as the first Bedrock request. Keep all scheduled identity checks, receipts, drift and quarantine rules.
-
-Run the 196 frozen synthetic cases in order. Share each K1a first response across Direct and Hybrid. Cap profile reads at 395 and initial calls at 196. Allow at most one V2-eligible confirmed transport retry and one scoped repair per case, at most 588 total inference attempts. Apply stricter applicable limits. Stop at the first review hold or earlier required stop. No extra probes, historical or client data, later repeats, tuning or alternate routes.
-
-Report the patch and test evidence separately from live counts, failures, unrun cases and observed tokens. Save live outputs as UNREVIEWED. Summarize Direct versus Hybrid corrections and damage against frozen expectations and give the restricted report location. If blocked, state the last step actually reached, distinguish a pre-run decision from a runtime rejection and list every remaining gap with its source or precise uncertainty in one reply. Ask only for the smallest missing facts together.
+If blocked, finish independent corrections. Report all concrete blockers together, distinguishing an observed rejection from an unresolved fact or an earlier project assumption. Identify the controlling rule or precise uncertainty, what you tried and the smallest missing information. Avoid repeating generic permission questions.
