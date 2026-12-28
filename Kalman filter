@@ -62,46 +62,45 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Diagnose the K1/3 regressions and test a smaller revision offline
+# R03 Part 2 | Compare K1/3 and K1/4 on 46 synthetic cases
 
-## 01. Complete the investigation and fixes in one assignment
+## 01. Run one focused diagnostic
 
-Explain why fresh K1/3 gained 26 agreements while losing 14, and why nine previously assessable cases became unavailable. Protect the gains in instrument direction, size and execution. Implement and test the smallest evidence-supported revision in a separate candidate. Finish with a recommendation for the next experiment.
+I authorize this live exploratory comparison within existing permissions and the limits below. Prepare it, run both counterbalanced blocks and report in this assignment. Test whether the shorter K1/4 instructions reduce invalid first responses while preserving supported trade details. Use synthetic data only. Keep both prior VETOs and all original results, ledgers and UNREVIEWED statuses intact.
 
-Use the December 28 V4 paired workbook with 26 sheets, the underlying saved synthetic requests, responses and stage records, the December 27 original run R03-EXPLORE-20261227-01, the K1/3 replay and the frozen fixtures, conventions and scorer. Start from R03_EXPLORE_V4.md and the actual V4 entry point. Treat the supplied counts as cross-checks. Resolve discrepancies from source records.
-
-Work offline only. Make zero Bedrock calls, profile reads or authentication attempts. Use no historical or client conversations. Preserve both VETOs, UNREVIEWED status, original ledgers, reports, releases and answer keys. Leave the working infrastructure alone. Skip access reviews, outreach, deployment, repeat two and any fresh inference.
+Start from the December 28 K1/4 offline report and 48-sheet workbook, r03_p2_k1_v4.py, its tests and the working R03_EXPLORE_V4.md workflow. Use a separate diagnostic ID and restricted output folder. No continuation of either old run, repeat two, full 196-case run, historical data, extra probes, outreach or deployment.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns diagnosis, market interpretation, design, implementation, tests and conclusions. Limit smaller agents to bounded mechanical tasks. Verify and disclose any delegation. Keep M0b Sonnet 4.5 and the same A2 settings for any proposed future comparison.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns design, implementation, execution, interpretation and conclusions. Limit smaller agents to bounded mechanical tasks. Verify and disclose any delegation. Keep the experimental parser on M0b Sonnet 4.5 throughout.
 
-## 03. Reconstruct the gains and losses by case
+## 03. Define the comparison before seeing results
 
-Pair all 196 cases by stable ID. Compare original live, K1/3 replay on original responses and fresh K1/3. For each pair of runs, show transitions among clean agreement, flagged agreement, difference, structural failure and undecodable output. Keep first pass and final separate. Direct and Hybrid share responses. Count each case once per view.
+Use the previously proposed 46 distinct synthetic cases if already specified. Otherwise include the 23 distinct priority cases from the 14 lost agreements and nine newly unavailable cases. Select 23 additional cases deterministically to cover the persistent FN 5.5/6 bid reversal, remaining old vetoes, prior gains, execution positives and negatives, size, hedge and settlement risks, and previously clean controls. Account for overlaps. Save IDs, selection reasons and coverage gaps locally. Keep the list fixed.
 
-Reconcile the 75, 80 and 87 agreements and 284, 292 and 289 matching fields out of 467. Explain why agreements rose while field matches fell versus replay. Show how many fields moved between absent, different and unassessed. Keep unavailable cases in the denominator.
+- A uses the exact K1/3 instructions from the December 28 V4 live run. B uses the proposed shorter K1/4 instructions. Verify the reported 3,879-byte reduction and summarize what changed in wording, ordering, examples or constraints. Distinguish changes in meaning from compression.
+- Pair identical source messages. Preserve the 48 conventions, four guards, model, full role, profile and frozen A2 settings. Use temperature 0.0 and maxTokens 64000. Omit the thinking field. Exclude case IDs, expectations, diagnoses and previous answers from model inputs. Use a fresh independent request for each observation.
+- Run every case under both prompts in each of two blocks. In block one, use A then B for 23 cases and B then A for 23. Reverse each case's order in block two. Save the reproducible schedule and request fingerprints before launch. Do not tune or replace cases between blocks.
 
-For every lost agreement, newly unavailable case and lost supported execution, record the source evidence, frozen expectation, relevant convention, raw model value, first stage where the result went wrong, final effect and likely remedy. Show overlaps and distinct case counts. Retain all 26 gains as regression checks. Distinguish genuine economic changes from wording, representation, missing comparisons, evidence gaps and evaluator defects. Audit the 77 flagged agreements and 97 differences for material problems. If the comparison logic appears wrong, demonstrate the effect in a separate diagnostic view.
+## 04. Execute within the existing workflow
 
-## 04. Investigate the highest-risk failures
+Reuse the working V4 path, standing permissions and standard authentication, logging, rate, storage, G1 identity and receipt controls. Skip unrelated audits and standalone lookups. If needed, add a small versioned diagnostic driver and test scheduling, request identity and accounting offline. Leave shared infrastructure and frozen runs unchanged.
 
-- Structure. Explain all 12 unavailable responses, including the undecodable one. Identify the precise failing field or decoding issue. Trace the eight prior vetoes through recovery or persistence. Check whether a valid economic fact was lost because an unrelated field failed. Preserve the original rejection and report any recoverable facts separately.
-- Direction. Trace the persistent FN 5.5/6 bid through original instrument order, client perspective, coupon sorting and reporting. Verify the three cases with recovered directions, all 62 required signs, the six unsupported signs, the missing TY sale and cash-versus-TY substitution. Count legs and cases separately.
-- Execution. Reconcile the 5, 7 and 8 matches across 14 positive expectations. Explain each gain and the three reported losses versus replay. Trace the $11mm acceptance and MC42.p from source to event-level result. Separate inquiry, acceptance, execution with us and execution away. Show the two unavailable negative controls separately from assessable negatives.
-- Size and evidence. Recheck all nine scale conflicts, the $26mm correction and the 1,015 TY contracts with unknown side. Distinguish numerical agreement from supported units. Explain speaker and evidence-link failures, including which new warnings reveal older problems.
-- Hybrid. Measure applicable opportunities, eligible blanks, writes and corrections for MC07, MC39 and MC40. Explain why no writes occurred. Keep the shared conflict detector separate. Recommend whether Hybrid should fill blanks, flag contradictions or remain unchanged. Never silently reverse populated sides.
+Cap this first-pass study at 46 cases × 2 prompts × 2 blocks = 184 inference submissions total. One submission per scheduled slot. No extra inference retries, citation repairs or replacement draws. Normal credential initialization is separate. Retain all required profile reads and report their planned and actual counts separately. Apply stricter existing limits and required stops.
 
-## 05. Implement and isolate the smallest useful changes
+Reconcile the diagnostic ledger before starting or resuming. Never replay an uncertain submission, reset spent capacity or reuse prior replies as fresh calls. Keep failures and missing observations visible. If interrupted, complete the supported analysis and report the exact stop and remaining work together.
 
-Test whether simpler model instructions or fewer redundant output fields could address recurring failures. Show the exact proposed change and a contrasting example for each targeted problem. Keep the 48 conventions and four guards generated from the existing source. Check that editing a convention in a temporary copy still updates the assembled instructions. Preserve explicit overrides, uncertainty, evidence and economic meaning. Avoid fixture-specific logic, wholesale scale overrides or relaxed validation. Do not assume prompt length caused the failures. A single fresh run cannot separate instruction effects from model variability.
+## 05. Evaluate the model and the safeguards separately
 
-Implement supported processing fixes in a separate versioned candidate. Replay each change alone and together on both saved response sets wherever compatible. Compare against unchanged K1/3 processing on the same responses. Report gains, losses, newly unavailable cases, false executions and unsupported claims. Keep diagnostic alternatives separate from the frozen scorer. Exclude harmful fixes from the recommended candidate and preserve the evidence.
+The primary outcome is an unusable first response due to decoding or structural failure. For each block show both valid, only A valid, only B valid, both invalid and missing pairs. Report failures per 46 scheduled cases per arm. Separate transport problems. Show which individual cases improved, regressed or changed between blocks under the same prompt.
 
-Test proposed prompt or schema changes through offline request assembly and independent synthetic examples covering reversed order, bid versus offer, speaker changes, explicit sides, unknown hedges, malformed ranges and execution negatives. Keep test IDs and expected answers out of model inputs. Label incompatible replays explicitly. Never manufacture a corrected model answer. Only fresh inference can establish whether Sonnet follows revised instructions.
+Use the same frozen expectations and scorer for both arms. Apply identical K1/4 processing to both sets of raw replies where compatible. Replay K1/3 processing offline on those same replies to isolate the effect of the new safeguards. Label incompatible comparisons. Direct and Hybrid share each reply. Keep raw predictions, evidence decisions, warnings, unsupported claims and corrections separate.
 
-## 06. Deliver the decision
+- Check directions by original instrument identity, sizes and units, inquiry revisions, hedges, settlement support, execution with us or away, and false fills. Include the $11mm acceptance and TY examples where selected. Show denominators, unavailable controls and any loss of supported details even where both cases disagree with expectations.
+- Distinguish genuine trade errors from representation or evidence issues. A flagged contradiction is still a prediction requiring review. Report gross gains and losses separately. Count each case once per block. Do not extrapolate these targeted results to all 196 cases.
 
-Return a short desk summary with a before-and-after table, the largest remaining economic risks, the fixes supported by replay and the hypotheses requiring live testing. Save one separate restricted workbook with case-level traces, transitions and test results. Verify readback and give the local paths for the workbook, code and tests.
+## 06. Stop for owner review
 
-Recommend one next step based on the evidence. Explain whether the remaining risk warrants a narrower diagnostic, a fresh 196-case first repeat of a revised candidate, or further offline work. Specify what the proposed comparison would isolate, its estimated inference count and what would change the decision. Do not launch it.
+Lead with a two-block comparison and one recommendation. Consider a fresh full first repeat only if B has fewer unusable first responses than A in each complete block with no loss of supported trade details and no new false executions. Flag any persistent critical reversal or unsupported execution even if both prompts make it. Report mixed or incomplete evidence as inconclusive and name the smallest useful change. A prompt comparison alone cannot isolate length from wording.
+
+Save one restricted paired workbook and verify readback. Report its location, actual calls and profile reads, tokens by arm, elapsed time, failures and remaining slots. Keep results UNREVIEWED. Stop after the diagnostic. Do not launch another experiment.
