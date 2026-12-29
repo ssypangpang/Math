@@ -62,50 +62,42 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 | Test coupon swap directions on real RFQs
+# R03 DEV74 | Find where complete RFQ terms were lost
 
-## 01. Answer two desk questions
+## 01. Answer the desk question in one offline pass
 
-Does R03 extract the client's actual trade terms more accurately than R02? On the same R03 response, does deriving coupon swap directions from the quoted instruments help more than the existing Hybrid rule? Implement and test the comparison in one assignment. Keep K1/3 as the working R03 candidate. K1/4 is diagnostic evidence only.
+Use the saved real RFQ comparison to explain why R02 retained complete terms on 20 of 26 reviewed inquiries and R03 K1/3 retained them on one. Establish how often the raw model missed the economics, how often downstream code lost supported values and how often comparison logic affected the result. Test a narrow fix on saved replies if the evidence supports one. Finish with a recommendation for the R04 full-day pilot.
 
-Use “coupon swap” throughout new documentation, reports and displays. Map existing internal identifiers at the display layer so archived data, enums, prompts and scorer keys stay compatible. Record the terminology in the active project notes.
+Start with R03_DEV74.md, the 27-sheet comparison workbook, the original 74 request/response records, the source mapping and the frozen processors and scorer. Work locally in the existing restricted environment on the 37 development windows only. Keep the 12 eval18 windows, VAL-SEL and TEST-FINAL untouched. No new authentication, profile reads, inference calls, data collection, outreach or production changes. Keep both VETOs, prior ledgers, frozen code, labels and UNREVIEWED records intact. Return only sanitized aggregates and internal artifact references in chat.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns all design, implementation, execution, economic judgments and evaluation. Limit smaller agents to bounded mechanical tasks on non-client material. Verify and disclose any delegation. The experimental model remains M0b Sonnet 4.5.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns all implementation, source interpretation, economic analysis and evaluation. Limit smaller agents to bounded mechanical tasks on non-client material. Verify and disclose any delegation. The saved experimental replies are from M0b Sonnet 4.5.
 
-## 03. Implement one narrowly scoped direction rule
+## 03. Verify the comparison and isolate the losses
 
-Add a separately versioned experimental processing path starting from the existing K1/3 Hybrid output. Keep Direct, current Hybrid and revised Hybrid as three distinct views of the same raw K1/3 reply. Only the coupon swap direction rule may differ between the two Hybrid views. Preserve raw model values and the original validation outcome.
+Reproduce the original results on the saved replies. Reconcile 37 windows, 29 reviewed inquiries, 12 reviewed zero-inquiry windows and 26 inquiries eligible for complete terms. Explain the three exclusions. List the fields actually required for complete terms by product. Keep windows, inquiries, legs and claims distinct. Use “coupon swap” and distinguish the three coupon swaps from the two agency trades.
 
-- Require one clear, active, two-leg TBA coupon swap with an established client action and two uniquely identified instruments in the original quote. Verify actor, action, message and order from cited source spans and established conventions. Bind each leg to its source occurrence before sorting. Never infer order from coupon magnitude or the model's output array.
-- A client bidding the swap buys the first quoted coupon and sells the second. A client offering does the reverse. For a client bid on FN 5.5/6, buy 5.5 and sell 6. On FN 6/5.5, buy 6 and sell 5.5. Preserve the mapping when output rows are reordered.
-- When all prerequisites hold, derive both directions together, including corrections to contradictory model values. Store old and new values, rule ID, source references and the reason for each change. Keep any unsupported values visibly flagged. Never replace explicit sourced leg instructions. If evidence conflicts, leave the baseline unchanged and flag the case.
-- Distinguish “I bid” from “show me a bid.” Exclude unclear actors, dealer quotes, reported fills, stale revisions, interleaved requests, agency trades, rolls, flies and hedge directions from this rule. Preserve separately supported facts. A direction never establishes execution. Where the saved extraction lacks a necessary fact, report the gap. Do not infer it from labels, case IDs or a guessed text pattern.
+- Reconcile the 18 inquiries with usable responses from both parsers, including R02's 14 correct, R03's one correct, one R03 win and 14 losses. Account for the other eight separately. Reconcile detection of 28 versus 18 with one paired win and one paired loss.
+- Classify all ten schema failures and the envelope failure by exact cause and affected inquiries. Check whether a single invalid field discarded valid sibling records. Retain all original failure statuses. Any partial recovery for diagnosis stays separate from accepted output.
+- Verify that both arms used the same source conversations and comparable matching and scoring. Check source IDs, actor perspective, units, settlement defaults, treatment of unknowns, event versus inquiry fields and any different evidence standards. Separate true discrepancies from measurement artifacts. Preserve the official scores.
 
-## 04. Replay saved evidence before fresh inference
+## 04. Follow each value from the chat to the score
 
-Test both quote orders, both client actions, reordered output rows, populated reversals, missing values and the exclusions above. Replay the two saved 196-case synthetic runs and the recent 64 replies where compatible. Keep draws, parser versions and repeated cases distinguishable. Trace the persistent FN 5.5/6 error and E.MC24.p individually. If a case is a reported purchase, diagnose it under its own semantics. Do not expand the rule to make a test pass.
+Start with the eight lost execution venue claims carrying source-row diagnostics. Trace each cited reference through the exact messages shown to the model, its reply, the lookup table, evidence validation and final output. Check for short IDs versus original rows, message versus citation IDs, quote IDs, offsets, repeated rows and actor mismatches. Test each hypothesis against the source. A matching dealer name alone cannot establish a fill. Report how many of the eight are actually explained by reference handling.
 
-Separately trace the eight JPM observations and the two unsupported 25mm raw fills from the 16-case test. Show the first point where an execution was asserted, lost or rejected. Distinguish a correct counterparty from evidence of acceptance. Identify model, citation, actor, schema and validator problems. Leave execution rules unchanged for this comparison.
+For each of the 14 complete-term losses and the one win, trace every required field in both arms. Show original source support, raw prediction, decoding and schema status, record and leg matching, evidence decision, normalization, stored value and scoring. Identify the first failure and any additional blockers. Distinguish a wrong value from a missing value, an unsupported claim, a valid abstention and a supported value rejected downstream. Report unresolved causes explicitly.
 
-Use the established restricted workspace and existing S1 split. Select only the 37 development windows by manifest, including the 12 reviewed zero-RFQ windows. Reconcile the 29 reviewed inquiries and five coupon swaps. Leave the 12 eval18 windows, VAL-SEL and TEST-FINAL untouched. Use existing reviewed labels only for evaluation. Use the saved R02 A2 results as historical context and test direction-rule eligibility on compatible saved evidence. A replay on R02 replies cannot measure fresh R03 extraction. Keep any unsafe revised rule diagnostic-only and continue unaffected comparisons.
+Cover client direction by quoted instrument, settlement, amount and units, hedge details, all 14 away and two JPM labels, and the three extra inquiries across two negative windows. Keep the 13 unknown outcomes and unreviewed hedge sides outside accuracy denominators. Trace the known R02 event-boundary loss separately. A missing inquiry cannot be repaired by a direction rule.
 
-## 05. Run one paired real RFQ development comparison
+## 05. Measure one narrowly justified correction
 
-By sending this full prompt I authorize up to 74 live Bedrock inference submissions on the existing development sample, within standing permissions. For this exploratory comparison I am prospectively removing the project-only prerequisite of passing all synthetic tests before examining development results, to the extent it is my research design choice. Keep both VETOs and all formal historical evaluation requirements intact. This run earns no formal passage or production clearance.
+If you demonstrate a repeatable mechanical defect, implement the smallest general fix in an isolated experimental copy and replay all 37 development windows. Prefer a source-reference fix if confirmed. Require unique evidence within the right inquiry, occurrence, actor and time context. Reject ambiguous links. Test wrong speakers, neighboring rows, reused identifiers, unsupported fills and explicit unknowns. Keep the coupon swap override diagnostic-only and hold unrelated processing fixed.
 
-Use the established internal A2 route and existing controls for eligible historical processing. Reuse the previous driver where suitable with a fresh plan and ledger. Leave the old 148-slot schedule inactive. Avoid duplicate work, unrelated permission audits and new approval mechanisms. If a binding restriction covers this exploratory use, respect it, finish all permitted offline work and report the specific restriction once. No substitute live runs.
+Use the original replies unchanged. Never use labels, case IDs, prior predictions or manual reconstruction to choose a correction. Do not relax validation globally. If the scorer is responsible, report a separate measurement sensitivity. If the model omitted information, quantify the omission. No new prompt variants or model calls.
 
-- Submit each eligible window once to the frozen R02 A2 baseline and once to December 28 K1/3. With 37 windows the cap is 37 × 2 = 74. Balance which runs first across windows. Use identical source conversations, the respective frozen builders, M0b Sonnet 4.5 and original A2 settings. Keep the 48 conventions and four guards in K1/3. Exclude labels, reference decisions and prior responses from requests.
-- Freeze inputs, matching rules, candidate code and schedule before dispatch. Test pairing and accounting locally. Retain existing profile checks, authentication, logging, storage, rate limits, receipts, drift and stop rules. Count profile reads separately. No extra inference retries, repairs, probes, tuning or replay of uncertain submissions. Keep all client content and records inside the established restricted environment.
+## 06. Return a decision with measured impact
 
-## 06. Give one decision with evidence
+Lead with before and after counts for complete terms out of 26 and on the original 18 mutually usable inquiries. Report how many whole inquiries recovered, fields recovered, correct values lost, newly unsupported claims, false executions and false-positive inquiries. Isolate overlapping causes so each recovered inquiry counts once. Give a source-supported example of a loss using invented wording only in chat.
 
-Compare fresh R02 with current R03 Hybrid to measure the end-to-end change. Compare current and revised Hybrid on identical K1/3 replies to isolate the direction rule. Include Direct for context. Keep archived comparisons separate. Use common supported fields and the unchanged scorer. Match by inquiry and instrument identity. Track every scheduled window, including missed inquiries and failed responses.
-
-Lead with all five coupon swaps, including the repeatedly missed inquiry. Show how many were detected, eligible for the rule, right on both legs, reversed, unsupported, left unknown or unavailable. Separate missing trades from direction errors. Report gross corrections, harm to previously correct values and unchanged errors. A warning alone earns no correction. Check that unrelated fields and noneligible outputs did not change.
-
-Also report false positives on negative windows, instruments, coupons, sizes and units, settlement, hedges and executions with us or away. Preserve unknown outcomes. Exclude unreviewed hedge sides from accuracy denominators. Give counts and denominators with paired wins and losses. Distinguish evidence gaps from parser errors. One draw on this small targeted sample cannot establish desk-wide accuracy.
-
-Save and verify one restricted comparison workbook with source references and before/after details. Keep results UNREVIEWED and preserve prior artifacts. Return sanitized aggregates, actual call counts, tokens, elapsed time and a recommendation to retain, narrow or reject the rule. Identify the single most useful next step. Stop before any other experiment.
+Save one compact, verified restricted workbook with the paired reconciliation, stage traces, failure inventory and replay deltas. If no safe fix is demonstrated, say so. Recommend whether to carry R02 alone or R02 alongside a revised challenger into the exploratory pilot. Identify the one change with the strongest measured benefit and any limitations. Stop after the offline result.
