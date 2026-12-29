@@ -62,41 +62,50 @@ When performing the actual calculations for the filter (as discussed below), the
 
 
 
-# R03 Part 2 | Test K1/3 and K1/4 on 16 synthetic cases
+# R03 | Test coupon swap directions on real RFQs
 
-## 01. Run the focused comparison
+## 01. Answer two desk questions
 
-I authorize up to 64 live Bedrock inference submissions within our existing synthetic research workflow. Run both blocks and report in this assignment. The decision is whether the shorter K1/4 instructions deserve a fresh full synthetic evaluation. Test whether they reduce unusable responses and preserve the economics, especially which instrument the client buys or sells and whether a trade occurred with us or away.
+Does R03 extract the client's actual trade terms more accurately than R02? On the same R03 response, does deriving coupon swap directions from the quoted instruments help more than the existing Hybrid rule? Implement and test the comparison in one assignment. Keep K1/3 as the working R03 candidate. K1/4 is diagnostic evidence only.
 
-Use the ranked 16 synthetic cases from the latest real RFQ development analysis. This replaces the unstarted 184-call proposal. Leave the 148-slot historical schedule, real chats, held-out data, full 196-case runs and repeat two untouched. Preserve both VETOs. Use a separate diagnostic ID and keep the results UNREVIEWED.
+Use “coupon swap” throughout new documentation, reports and displays. Map existing internal identifiers at the display layer so archived data, enums, prompts and scorer keys stay compatible. Record the terminology in the active project notes.
 
 ## 02. Subagent and Model Usage
 
-Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns design, implementation, execution, economic interpretation and evaluation. Smaller agents may assist only with bounded mechanical tasks on synthetic material. Verify and disclose any delegation. Keep the experimental parser on M0b Sonnet 4.5 in both arms.
+Prefer GPT-6.3 Astra at maximum available reasoning, or Opus 5.5. Prioritize accuracy and completeness. The primary agent owns all design, implementation, execution, economic judgments and evaluation. Limit smaller agents to bounded mechanical tasks on non-client material. Verify and disclose any delegation. The experimental model remains M0b Sonnet 4.5.
 
-## 03. Fix the comparison before launch
+## 03. Implement one narrowly scoped direction rule
 
-Load only the 16 ranked synthetic IDs and selection reasons from the latest selection artifact or its reproducible ranking logic. Use the original frozen synthetic messages. Record coverage of switches, execution positives and negatives, structural failures, prior gains and other controls. Identify missing coverage without claiming it was tested. Do not substitute cases based on results or send any real RFQ material to the model.
+Add a separately versioned experimental processing path starting from the existing K1/3 Hybrid output. Keep Direct, current Hybrid and revised Hybrid as three distinct views of the same raw K1/3 reply. Only the coupon swap direction rule may differ between the two Hybrid views. Preserve raw model values and the original validation outcome.
 
-- A uses the exact K1/3 instructions from the December 28 V4 live run. B uses the shorter K1/4 candidate in r03_p2_k1_v4.py. Check the actual request differences and distinguish changes in meaning from compression.
-- Keep each case's source messages identical across arms. Preserve all 48 conventions, four guards, A2 profile, full role, temperature 0.0 and maxTokens 64000. Omit thinking. Keep fixture IDs, answer keys, case rankings, diagnoses and prior responses out of parser inputs.
-- For each of two blocks, call both prompts independently on each case. In block one use A then B on eight cases and B then A on eight. Reverse each case's order in block two. Save the schedule, inputs, evaluation rules and request fingerprints before launch.
+- Require one clear, active, two-leg TBA coupon swap with an established client action and two uniquely identified instruments in the original quote. Verify actor, action, message and order from cited source spans and established conventions. Bind each leg to its source occurrence before sorting. Never infer order from coupon magnitude or the model's output array.
+- A client bidding the swap buys the first quoted coupon and sells the second. A client offering does the reverse. For a client bid on FN 5.5/6, buy 5.5 and sell 6. On FN 6/5.5, buy 6 and sell 5.5. Preserve the mapping when output rows are reordered.
+- When all prerequisites hold, derive both directions together, including corrections to contradictory model values. Store old and new values, rule ID, source references and the reason for each change. Keep any unsupported values visibly flagged. Never replace explicit sourced leg instructions. If evidence conflicts, leave the baseline unchanged and flag the case.
+- Distinguish “I bid” from “show me a bid.” Exclude unclear actors, dealer quotes, reported fills, stale revisions, interleaved requests, agency trades, rolls, flies and hedge directions from this rule. Preserve separately supported facts. A direction never establishes execution. Where the saved extraction lacks a necessary fact, report the gap. Do not infer it from labels, case IDs or a guessed text pattern.
 
-## 04. Execute on the working synthetic path
+## 04. Replay saved evidence before fresh inference
 
-Use R03_EXPLORE_V4.md and the working synthetic runner. If needed, add a small separately versioned driver and test scheduling, pairing and accounting offline. Reuse standing permissions and the established authentication, logging, storage, rate, G1 identity, drift, receipt and quarantine controls. Avoid standalone probes, new project approval mechanisms and unrelated audits. Leave shared infrastructure and frozen runs unchanged.
+Test both quote orders, both client actions, reordered output rows, populated reversals, missing values and the exclusions above. Replay the two saved 196-case synthetic runs and the recent 64 replies where compatible. Keep draws, parser versions and repeated cases distinguishable. Trace the persistent FN 5.5/6 error and E.MC24.p individually. If a case is a reported purchase, diagnose it under its own semantics. Do not expand the rule to make a test pass.
 
-The cap is 16 cases × 2 prompts × 2 blocks = 64 inference submissions total. One fresh first response per slot. No extra inference retries, citation repairs, replacements or tuning between blocks. Required profile reads are separate. Check the relevant ledgers for duplicate work before launch or resume. Never replay an uncertain submission. Respect applicable stops and report missing observations explicitly.
+Separately trace the eight JPM observations and the two unsupported 25mm raw fills from the 16-case test. Show the first point where an execution was asserted, lost or rejected. Distinguish a correct counterparty from evidence of acceptance. Identify model, citation, actor, schema and validator problems. Leave execution rules unchanged for this comparison.
 
-## 05. Measure what improved and what broke
+Use the established restricted workspace and existing S1 split. Select only the 37 development windows by manifest, including the 12 reviewed zero-RFQ windows. Reconcile the 29 reviewed inquiries and five coupon swaps. Leave the 12 eval18 windows, VAL-SEL and TEST-FINAL untouched. Use existing reviewed labels only for evaluation. Use the saved R02 A2 results as historical context and test direction-rule eligibility on compatible saved evidence. A replay on R02 replies cannot measure fresh R03 extraction. Keep any unsafe revised rule diagnostic-only and continue unaffected comparisons.
 
-Use the same frozen expectations and scorer. Apply the same compatible K1/4 processing to both prompts. Replay K1/3 processing offline on the same replies where compatible to distinguish validation effects from model behavior. Direct and Hybrid share one reply. Track raw answers and validated results separately.
+## 05. Run one paired real RFQ development comparison
 
-- For each block show how many of the 16 pairs had both responses usable, only A usable, only B usable, neither usable or missing submissions. Separate decoding failures, schema failures and transport problems. Report gross gains and losses and identify changes repeated in both blocks versus changes that also occurred under the same prompt.
-- Check missed or extra inquiries, direction by original quoted instrument, sizes, units and hedge claims. Check execution with us, away and unknown separately. Show unsupported fills, reversals, omissions and abstentions, including cases where both prompts failed the overall comparison. For each metric give the eligible denominator and unavailable count. Separate formatting changes from changes in trade meaning.
+By sending this full prompt I authorize up to 74 live Bedrock inference submissions on the existing development sample, within standing permissions. For this exploratory comparison I am prospectively removing the project-only prerequisite of passing all synthetic tests before examining development results, to the extent it is my research design choice. Keep both VETOs and all formal historical evaluation requirements intact. This run earns no formal passage or production clearance.
 
-## 06. Deliver one decision and stop
+Use the established internal A2 route and existing controls for eligible historical processing. Reuse the previous driver where suitable with a fresh plan and ledger. Leave the old 148-slot schedule inactive. Avoid duplicate work, unrelated permission audits and new approval mechanisms. If a binding restriction covers this exploratory use, respect it, finish all permitted offline work and report the specific restriction once. No substitute live runs.
 
-Lead with the paired results for each block and the most important economic gains and losses. Recommend a fresh 196-case first repeat only if B reduces unusable replies in both complete blocks while preserving supported economics and introducing no false executions. Report unresolved critical errors even if shared. If results are mixed, explain which concrete failure to address next. Treat this small targeted test as exploratory. It cannot establish real-chat accuracy or satisfy formal synthetic passage.
+- Submit each eligible window once to the frozen R02 A2 baseline and once to December 28 K1/3. With 37 windows the cap is 37 × 2 = 74. Balance which runs first across windows. Use identical source conversations, the respective frozen builders, M0b Sonnet 4.5 and original A2 settings. Keep the 48 conventions and four guards in K1/3. Exclude labels, reference decisions and prior responses from requests.
+- Freeze inputs, matching rules, candidate code and schedule before dispatch. Test pairing and accounting locally. Retain existing profile checks, authentication, logging, storage, rate limits, receipts, drift and stop rules. Count profile reads separately. No extra inference retries, repairs, probes, tuning or replay of uncertain submissions. Keep all client content and records inside the established restricted environment.
 
-Save one restricted, verified comparison workbook. Return sanitized aggregates, synthetic case IDs, actual submissions, profile reads, token usage by arm, elapsed time and remaining slots. In one sentence state the next step to reach the prepared real RFQ comparison under the current research protocol. Distinguish any project design condition from a platform restriction. Stop after this diagnostic for my review.
+## 06. Give one decision with evidence
+
+Compare fresh R02 with current R03 Hybrid to measure the end-to-end change. Compare current and revised Hybrid on identical K1/3 replies to isolate the direction rule. Include Direct for context. Keep archived comparisons separate. Use common supported fields and the unchanged scorer. Match by inquiry and instrument identity. Track every scheduled window, including missed inquiries and failed responses.
+
+Lead with all five coupon swaps, including the repeatedly missed inquiry. Show how many were detected, eligible for the rule, right on both legs, reversed, unsupported, left unknown or unavailable. Separate missing trades from direction errors. Report gross corrections, harm to previously correct values and unchanged errors. A warning alone earns no correction. Check that unrelated fields and noneligible outputs did not change.
+
+Also report false positives on negative windows, instruments, coupons, sizes and units, settlement, hedges and executions with us or away. Preserve unknown outcomes. Exclude unreviewed hedge sides from accuracy denominators. Give counts and denominators with paired wins and losses. Distinguish evidence gaps from parser errors. One draw on this small targeted sample cannot establish desk-wide accuracy.
+
+Save and verify one restricted comparison workbook with source references and before/after details. Keep results UNREVIEWED and preserve prior artifacts. Return sanitized aggregates, actual call counts, tokens, elapsed time and a recommendation to retain, narrow or reject the rule. Identify the single most useful next step. Stop before any other experiment.
